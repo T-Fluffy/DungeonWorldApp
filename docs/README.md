@@ -15,6 +15,7 @@ tooling.
 | [`frontend/README.md`](frontend/README.md) | React app structure: context, hooks, views, components, API client, combat engine |
 | [`operations.md`](operations.md) | Docker Compose, storage layout, how to run the Ingestor and DataCleaner, ML tooling, secrets |
 | [`fighting-system.md`](fighting-system.md) | Fighting Fantasy rules extracted from the *FF16 Seas of Blood* book (game rules reference) |
+| [`remediation-plan.md`](remediation-plan.md) | Sequenced plan for the known gaps: file/DB freshness, OCR text quality, illustrations, gameplay depth, CI and deployment hardening |
 
 ## Quick orientation
 
