@@ -32,7 +32,13 @@ public class BookStructureSanityTests
     public static IEnumerable<object[]> CleanedBooks()
     {
         var dir = FindCleanedDir();
-        if (dir is null) yield break;
+        if (dir is null)
+        {
+            // xUnit fails a theory whose data source is empty ("No data found"), so the
+            // absent-data case is one null marker the test body passes on vacuously.
+            yield return new object[] { null! };
+            yield break;
+        }
         foreach (var f in Directory.GetFiles(dir, "*.json").OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.GetFileName(f);
@@ -43,8 +49,9 @@ public class BookStructureSanityTests
 
     [Theory]
     [MemberData(nameof(CleanedBooks))]
-    public void BookBody_IsStructurallySane(string cleanedFileName)
+    public void BookBody_IsStructurallySane(string? cleanedFileName)
     {
+        if (cleanedFileName is null) return; // no local book output: nothing to compare
         string? path = FindCleanedBook(cleanedFileName);
         if (path is null) return; // no local book output: nothing to compare
 

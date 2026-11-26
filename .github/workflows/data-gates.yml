@@ -23,24 +23,32 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # The secrets context is not available in step-level `if`, so the key's presence
+      # is probed once here and every later step branches on this output.
+      - name: Detect whether the data deploy key is configured
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        run: echo "has=$HAS_KEY" >> "$GITHUB_OUTPUT"
 
       - name: Skip loudly when the data deploy key is not configured
-        if: ${{ secrets.DATA_REPO_DEPLOY_KEY == '' }}
+        if: steps.key.outputs.has != 'true'
         run: |
           echo "::warning::DATA_REPO_DEPLOY_KEY is not configured — skipping the book-data gates (verify_books, golden check). See the 'Continuous integration' section of docs/operations.md."
           echo "DATA GATES SKIPPED (missing deploy key)"
 
       - name: Check out the private data repository
-        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
-        uses: actions/checkout@v4
+        if: steps.key.outputs.has == 'true'
+        uses: actions/checkout@v5
         with:
           repository: T-Fluffy/DungeonWorldApp-Data
           ssh-key: ${{ secrets.DATA_REPO_DEPLOY_KEY }}
           path: data-repo
 
       - name: Stage the cleaned book data
-        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        if: steps.key.outputs.has == 'true'
         run: |
           mkdir -p backend/Storage/Books/CleanedData
           src=$(find data-repo -type d -name CleanedData | head -n 1)
@@ -52,9 +60,9 @@ jobs:
           echo "Staged $(ls backend/Storage/Books/CleanedData | wc -l) cleaned book(s) from $src"
 
       - name: Graph and structure gate
-        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        if: steps.key.outputs.has == 'true'
         run: python tools/verify_books.py --gate
 
       - name: Golden snapshot gate
-        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        if: steps.key.outputs.has == 'true'
         run: python tools/make_golden.py --check
