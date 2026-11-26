@@ -68,12 +68,18 @@ public static partial class TurnToRepair
 
     private static readonly Dictionary<char, char> DigitMap = new()
     {
-        ['o'] = '0', ['O'] = '0',
-        ['l'] = '1', ['I'] = '1',
-        ['z'] = '2', ['Z'] = '2',
-        ['s'] = '5', ['S'] = '5',
-        ['B'] = '8', ['b'] = '8',
-        ['g'] = '9', ['G'] = '9',
+        ['o'] = '0',
+        ['O'] = '0',
+        ['l'] = '1',
+        ['I'] = '1',
+        ['z'] = '2',
+        ['Z'] = '2',
+        ['s'] = '5',
+        ['S'] = '5',
+        ['B'] = '8',
+        ['b'] = '8',
+        ['g'] = '9',
+        ['G'] = '9',
     };
 
     /// <summary>

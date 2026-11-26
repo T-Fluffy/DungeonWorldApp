@@ -52,7 +52,12 @@ public sealed class ContentSyncServiceTests : IDisposable
 
         summary.Should().BeEquivalentTo(new
         {
-            Imported = 1, Unchanged = 0, Deleted = 0, Failed = 0, Sections = 1, Choices = 1
+            Imported = 1,
+            Unchanged = 0,
+            Deleted = 0,
+            Failed = 0,
+            Sections = 1,
+            Choices = 1
         });
         var row = await _db.Books.AsNoTracking()
             .Include(b => b.Sections).ThenInclude(s => s.Choices)

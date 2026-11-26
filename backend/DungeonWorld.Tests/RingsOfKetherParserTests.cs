@@ -17,7 +17,6 @@ public sealed class RingsOfKetherParserTests
     [InlineData(11, "navigator (fun to 284)?", "turn to 284)")]
     [InlineData(2, "meet him (fur to 395)", "turn to 395")]
     [InlineData(236, "room {hum to 158)", "turn to 158)")]
-    [InlineData(236, "room {hum to 158)", "turn to 158)")]
     [InlineData(41, "address {iurn tn 256)", "turn to 256)")]
     [InlineData(217, "outside (turn to 288)7", "turn to 188)")]
     [InlineData(188, "the left (146)", "the left (turn to 146)")]

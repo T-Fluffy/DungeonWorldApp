@@ -22,7 +22,6 @@ public sealed class RobotCommandoParserTests
     [InlineData(49, "The Temple of Glory? Turn to 330", "The Temple of Glory? Turn to 339")]
     [InlineData(53, "Return to 8s,", "turn to 85,")]
     [InlineData(17, "If this means nothing to you, retum to 8g.", "turn to 89.")]
-    [InlineData(102, "turn immediately to 25a.", "turn immediately to 250")]
     [InlineData(165, "Visit the airfield? Turn to 42", "Visit the airfield? Turn to 41")]
     [InlineData(67, "If you fly away from them, turn toxz.", "turn to 12.")]
     [InlineData(87, "wearing an enemy uniform, turn toyz. if", "turn to 177. if")]

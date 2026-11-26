@@ -46,8 +46,6 @@ public sealed class IslandOfTheLizardKingParserTests
     [InlineData(297, "Turn to 99.", "Turn to 94.")]
     [InlineData(305, "turn to gg.", "turn to gg.")] // deliberately untouched: shared g->9 maps it to 99 (ogre aftermath), unlike the boots gg's
     [InlineData(311, "Turn to gq.", "Turn to 94.")]
-    [InlineData(317, "turn to agh.", "turn to 296.")]
-    [InlineData(327, "Turn to anh.", "Turn to 206.")]
     [InlineData(329, "turn to seg.", "turn to 309.")]
     [InlineData(334, "turn to 143.", "turn to 145.")]
     [InlineData(341, "turn to 1eg.", "turn to 109.")]

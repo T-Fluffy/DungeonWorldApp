@@ -116,7 +116,7 @@ public static class HardScanReconstruction
             }
 
             result.Add(line);
-        next: ;
+        next:;
         }
 
         Console.WriteLine($"HardScan: recovered {upgraded} lost exit(s) across {result.Count} transcript lines.");

@@ -67,7 +67,7 @@ public sealed class RingsOfKetherParser : ManifestDungeonWorldParser
     {
         // Ghost sections whose slices resolve empty: restore the sol14-proven
         // exit so the graph connects. Fires only on empty content.
-if (string.IsNullOrWhiteSpace(content))
+        if (string.IsNullOrWhiteSpace(content))
         {
             return sectionNumber switch
             {

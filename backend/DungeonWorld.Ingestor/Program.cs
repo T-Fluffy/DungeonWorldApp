@@ -430,7 +430,8 @@ static int ReconstructApply(string dumpDir, string overridesPath, string outFile
     var textHalves = entries.Select(e => (e.page, e.side)).ToHashSet();
     var wordyCount = lineStream
         .GroupBy(l => (l.page, l.side))
-        .ToDictionary(g => g.Key, g => g.Count(l => {
+        .ToDictionary(g => g.Key, g => g.Count(l =>
+        {
             var words = l.text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Where(w => w.Length >= 4 && w.Any(char.IsLetter));
             return words.Count() >= 3;
