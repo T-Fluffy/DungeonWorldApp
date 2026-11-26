@@ -67,8 +67,10 @@ public class OcrTypographyTests
     {
         const string text = "tum to 1a and turn to 45, then 1f vou are Lucky turn to 200.";
 
+        // The "1f" sits mid-sentence ("…, then 1f …"), so the sentence-initial rule
+        // leaves it lowercase — exactly like the "wait and 1f it stops" case above.
         OcrTypography.Repair(text).Should().Contain("turn to 45")
             .And.Contain("turn to 200")
-            .And.Contain("If you are Lucky");
+            .And.Contain("if you are Lucky");
     }
 }
