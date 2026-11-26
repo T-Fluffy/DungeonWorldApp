@@ -1,145 +1,120 @@
 using System.Text.Json;
 using DungeonWorld.Cleaning.Model;
 using DungeonWorld.Core.Entities;
-using DungeonWorld.Core.Options;
 using DungeonWorld.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 
 namespace DungeonWorld.API;
 
 /// <summary>
-/// Imports the cleaned book JSON (<c>Storage/Books/CleanedData/*.json</c>) into the relational
+/// Imports one cleaned book JSON (<c>Storage/Books/CleanedData/*.json</c>) into the relational
 /// content tables so the API can serve books from PostgreSQL instead of re-reading files.
 ///
-/// <para>Idempotent: a book already present is skipped unless <paramref name="replace"/> is set,
-/// in which case its row is deleted first (sections and choices cascade).</para>
+/// <para><see cref="ContentSyncService"/> decides <i>which</i> files to import and when; this
+/// class only knows how to turn one file into up-to-date rows. The upsert deletes the previous
+/// row for this source file or title before inserting, so an import always lands on fresh rows
+/// and sections/choices cascade away with the old book.</para>
 /// </summary>
 public static class BookContentImporter
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
 
-    public sealed record ImportSummary(int Imported, int Skipped, int Sections, int Choices);
-
-    /// <summary>Imports if the Books table is empty — used at startup so a fresh database fills itself.</summary>
-    public static async Task<ImportSummary?> SeedIfEmptyAsync(IServiceProvider services, ILogger? logger = null)
+    /// <summary>
+    /// Imports a single cleaned JSON file. Returns the stored book, or <c>null</c> when the file
+    /// could not be read or carries no title (the caller decides how to report that).
+    /// </summary>
+    /// <param name="contentHash">Pre-computed SHA-256 of the file; stored so unchanged files can be skipped later.</param>
+    public static async Task<StoredBook?> ImportFileAsync(
+        DungeonWorldDbContext db, string filePath, string? contentHash = null, ILogger? logger = null)
     {
-        using var scope = services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<DungeonWorldDbContext>();
-        var storage = scope.ServiceProvider.GetRequiredService<IOptions<FileStorageOptions>>().Value;
-
-        if (await db.Books.AnyAsync())
+        CleanedBook? book;
+        try
         {
-            logger?.LogInformation("Book content tables already populated; skipping import.");
+            var json = await File.ReadAllTextAsync(filePath);
+            book = JsonSerializer.Deserialize<CleanedBook>(json, JsonOptions);
+        }
+        catch (Exception ex)
+        {
+            logger?.LogError(ex, "Could not read cleaned book {File}", Path.GetFileName(filePath));
             return null;
         }
 
-        var cleanedDir = Path.Combine(Path.GetFullPath(storage.PdfUploadPath), "CleanedData");
-        return await ImportAsync(db, cleanedDir, replace: false, logger);
-    }
-
-    public static async Task<ImportSummary> ImportAsync(
-        DungeonWorldDbContext db, string cleanedDir, bool replace, ILogger? logger = null)
-    {
-        if (!Directory.Exists(cleanedDir))
-            return new ImportSummary(0, 0, 0, 0);
-
-        var existingTitles = await db.Books.Select(b => b.Title).ToListAsync();
-        var existing = new HashSet<string>(existingTitles, StringComparer.OrdinalIgnoreCase);
-
-        int imported = 0, skipped = 0, sections = 0, choices = 0;
-
-        foreach (var file in Directory.GetFiles(cleanedDir, "*.json").OrderBy(f => f, StringComparer.Ordinal))
+        if (book?.Meta is null || string.IsNullOrWhiteSpace(book.Meta.Title))
         {
-            CleanedBook? book;
-            try
-            {
-                var json = await File.ReadAllTextAsync(file);
-                book = JsonSerializer.Deserialize<CleanedBook>(json, JsonOptions);
-            }
-            catch (Exception ex)
-            {
-                logger?.LogError(ex, "Could not read cleaned book {File}", Path.GetFileName(file));
-                continue;
-            }
-
-            if (book?.Meta is null || string.IsNullOrWhiteSpace(book.Meta.Title))
-                continue;
-
-            var title = book.Meta.Title!;
-            if (existing.Contains(title))
-            {
-                if (!replace)
-                {
-                    skipped++;
-                    continue;
-                }
-
-                var stale = await db.Books.FirstOrDefaultAsync(b => b.Title == title);
-                if (stale is not null) db.Books.Remove(stale);
-                await db.SaveChangesAsync();
-            }
-
-            var stored = new StoredBook
-            {
-                Title = title,
-                Author = book.Meta.Author,
-                Introduction = book.Meta.Introduction,
-                MapPath = book.Meta.MapPath,
-                AdventureSheetPath = book.Meta.AdventureSheetPath,
-                SectionCount = book.Meta.SectionCount,
-                PresentSectionCount = book.Meta.PresentSectionCount,
-                MissingSectionCount = book.Meta.MissingSectionCount,
-                CombatSectionCount = book.Meta.CombatSectionCount,
-                EnemyCount = book.Meta.EnemyCount,
-                RulesJson = JsonSerializer.Serialize(book.Rules),
-                ImportedAtUtc = DateTime.UtcNow,
-            };
-
-            foreach (var section in book.Sections)
-            {
-                var row = new StoredSection
-                {
-                    Number = section.Number,
-                    ImagePath = section.ImagePath,
-                    Raw = section.Raw ?? string.Empty,
-                    Clean = section.Clean ?? string.Empty,
-                    HasCombat = section.Features?.HasCombat ?? false,
-                    MissingText = section.Features?.MissingText ?? false,
-                    IsEnd = section.Features?.IsEnd ?? false,
-                    DeathEnd = section.Features?.DeathEnd ?? false,
-                    VictoryEnd = section.Features?.VictoryEnd ?? false,
-                    FeaturesJson = JsonSerializer.Serialize(section.Features ?? new CleanedFeatures()),
-                    ReferencesCsv = string.Join(',', section.References),
-                };
-
-                foreach (var choice in section.Choices)
-                {
-                    row.Choices.Add(new StoredChoice
-                    {
-                        Target = choice.Target,
-                        Label = choice.Label,
-                        Text = choice.Text,
-                        Kind = choice.Kind,
-                        IsDiceRoll = choice.IsDiceRoll,
-                    });
-                }
-
-                stored.Sections.Add(row);
-                sections += 1;
-                choices += row.Choices.Count;
-            }
-
-            db.Books.Add(stored);
-            await db.SaveChangesAsync();
-            existing.Add(title);
-            imported++;
+            logger?.LogError("Cleaned book {File} has no title; not imported.", Path.GetFileName(filePath));
+            return null;
         }
 
-        logger?.LogInformation(
-            "Book content import: {Imported} imported, {Skipped} skipped, {Sections} sections, {Choices} choices.",
-            imported, skipped, sections, choices);
+        var fileName = Path.GetFileName(filePath);
+        var title = book.Meta.Title!;
 
-        return new ImportSummary(imported, skipped, sections, choices);
+        // Upsert by both keys: the row this file produced last time (SourceFile), and any row
+        // carrying the same title (e.g. a pre-sync row, or a differently-named duplicate output).
+        var stale = await db.Books
+            .Where(b => b.SourceFile == fileName || b.Title == title)
+            .ToListAsync();
+        if (stale.Count > 0)
+        {
+            db.Books.RemoveRange(stale);
+            await db.SaveChangesAsync();
+        }
+
+        var stored = new StoredBook
+        {
+            Title = title,
+            Author = book.Meta.Author,
+            Introduction = book.Meta.Introduction,
+            MapPath = book.Meta.MapPath,
+            AdventureSheetPath = book.Meta.AdventureSheetPath,
+            SectionCount = book.Meta.SectionCount,
+            PresentSectionCount = book.Meta.PresentSectionCount,
+            MissingSectionCount = book.Meta.MissingSectionCount,
+            CombatSectionCount = book.Meta.CombatSectionCount,
+            EnemyCount = book.Meta.EnemyCount,
+            RulesJson = JsonSerializer.Serialize(book.Rules),
+            ContentHash = contentHash,
+            SourceFile = fileName,
+            ImportedAtUtc = DateTime.UtcNow,
+        };
+
+        foreach (var section in book.Sections)
+        {
+            var row = new StoredSection
+            {
+                Number = section.Number,
+                ImagePath = section.ImagePath,
+                Raw = section.Raw ?? string.Empty,
+                Clean = section.Clean ?? string.Empty,
+                HasCombat = section.Features?.HasCombat ?? false,
+                MissingText = section.Features?.MissingText ?? false,
+                IsEnd = section.Features?.IsEnd ?? false,
+                DeathEnd = section.Features?.DeathEnd ?? false,
+                VictoryEnd = section.Features?.VictoryEnd ?? false,
+                FeaturesJson = JsonSerializer.Serialize(section.Features ?? new CleanedFeatures()),
+                ReferencesCsv = string.Join(',', section.References),
+            };
+
+            foreach (var choice in section.Choices)
+            {
+                row.Choices.Add(new StoredChoice
+                {
+                    Target = choice.Target,
+                    Label = choice.Label,
+                    Text = choice.Text,
+                    Kind = choice.Kind,
+                    IsDiceRoll = choice.IsDiceRoll,
+                });
+            }
+
+            stored.Sections.Add(row);
+        }
+
+        db.Books.Add(stored);
+        await db.SaveChangesAsync();
+
+        logger?.LogInformation("Imported {Title} from {File}: {Sections} sections, {Choices} choices.",
+            title, fileName, stored.Sections.Count, stored.Sections.Sum(s => s.Choices.Count));
+
+        return stored;
     }
 }

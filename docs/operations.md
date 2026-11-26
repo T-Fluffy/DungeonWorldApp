@@ -50,8 +50,13 @@ below).
 ### Ingest one book via the API (admin)
 
 1. `POST /api/admin/upload` (multipart `.pdf`).
-2. `POST /api/admin/ingest?fileName=<title>.pdf` — parses and cleans the book.
-3. Check `Storage/Books/ProcessedBooks/` and `Storage/Books/CleanedData/`.
+2. `POST /api/admin/ingest?fileName=<title>.pdf` — parses and cleans the book, then syncs
+   the new file into the database immediately: the reader serves the new text on the next
+   request, with no restart or manual import. Stale suffixed copies
+   (`CleanedData/<Title> (n).json`) are removed so exactly one file per book remains.
+3. Check `Storage/Books/ProcessedBooks/` and `Storage/Books/CleanedData/`, and
+   `GET /api/admin/content-status` for per-book freshness (`staleCount: 0` means the
+   database matches the files).
 
 ### Batch ingest all books (Ingestor CLI)
 
@@ -78,7 +83,9 @@ dotnet run --project backend/DungeonWorld.DataCleaner
 ```
 
 Re-reads every `ProcessedBooks/*.json` and rewrites `CleanedData/<Title>.json`.
-Run after ingesting a new book or to repair existing output.
+Run after ingesting a new book or to repair existing output. The next API startup (or
+`POST /api/admin/import-books`) hash-detects the changed files and refreshes the database
+projection; `GET /api/admin/content-status` shows which books are stale until then.
 
 ### Reconstruct a scan-heavy book (manual workflow)
 

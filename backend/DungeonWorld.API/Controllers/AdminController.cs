@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using DungeonWorld.Core.Options;
 using DungeonWorld.Cleaning;
 using DungeonWorld.Infrastructure.Parsing;
@@ -12,7 +13,7 @@ namespace DungeonWorld.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Roles = "Admin")]
-public class AdminController : ControllerBase
+public partial class AdminController : ControllerBase
 {
     private readonly IParserFactory _parserFactory; // Changed from IBookParser
     private readonly FileStorageOptions _storageOptions;
@@ -32,14 +33,16 @@ public class AdminController : ControllerBase
     }
 
     /// <summary>
-    /// Imports (or re-imports) the cleaned book JSON into the Books/Sections/Choices tables.
-    /// Runs automatically on an empty database; this endpoint forces a refresh after re-ingesting.
+    /// Synchronises the cleaned book JSON into the Books/Sections/Choices tables: new or
+    /// changed files are imported (hash-compared), vanished files have their rows deleted, and
+    /// unchanged books are skipped. With <paramref name="replace"/> every file is re-imported
+    /// regardless of its hash.
     /// </summary>
     [HttpPost("import-books")]
     public async Task<IActionResult> ImportBooks([FromQuery] bool replace = false)
     {
         var cleanedDir = Path.Combine(Path.GetFullPath(_storageOptions.PdfUploadPath), "CleanedData");
-        var summary = await BookContentImporter.ImportAsync(_db, cleanedDir, replace, _logger);
+        var summary = await ContentSyncService.SyncAsync(_db, cleanedDir, force: replace, logger: _logger);
 
         var totals = new
         {
@@ -51,10 +54,31 @@ public class AdminController : ControllerBase
         return Ok(new
         {
             imported = summary.Imported,
-            skipped = summary.Skipped,
+            skipped = summary.Unchanged,
+            deleted = summary.Deleted,
+            failed = summary.Failed,
             sectionsTouched = summary.Sections,
             choicesTouched = summary.Choices,
             totals
+        });
+    }
+
+    /// <summary>
+    /// Per-book sync state: which cleaned files have a matching row (hash-compared), which are
+    /// stale, and which stored rows have no file left. Read-only; run <c>import-books</c> or
+    /// re-ingest to repair a stale entry.
+    /// </summary>
+    [HttpGet("content-status")]
+    public async Task<IActionResult> ContentStatus()
+    {
+        var cleanedDir = Path.Combine(Path.GetFullPath(_storageOptions.PdfUploadPath), "CleanedData");
+        var status = await ContentSyncService.StatusAsync(_db, cleanedDir, _logger);
+
+        return Ok(new
+        {
+            staleCount = status.StaleCount,
+            files = status.Files,
+            orphanRows = status.OrphanRows
         });
     }
 
@@ -116,7 +140,15 @@ public class AdminController : ControllerBase
             var cleaned = BookCleaner.Clean(book, $"{book.Title}.json");
             var cleanedDataDir = Path.Combine(
                 Path.GetFullPath(_storageOptions.PdfUploadPath), "CleanedData");
-            BookCleaner.WriteCleanedBook(cleaned, cleanedDataDir);
+            var cleanedPath = BookCleaner.WriteCleanedBook(cleaned, cleanedDataDir);
+            RemoveStaleCleanedOutputs(cleanedDataDir, book.Title, Path.GetFileName(cleanedPath));
+
+            // The database is what the reader serves, so sync this file immediately: the new
+            // text is readable without a restart or a manual import. The command catalog
+            // follows because combat sections may have changed.
+            var sync = await ContentSyncService.SyncAsync(
+                _db, cleanedDataDir, Path.GetFileName(cleanedPath), logger: _logger);
+            await AdventureCommandCatalog.SyncAsync(_db, _logger);
 
             return Ok(new
             {
@@ -124,9 +156,16 @@ public class AdminController : ControllerBase
                 ParserUsed = parser.ParserId,
                 BookTitle = book.Title,
                 ProcessedFile = $"{book.Title}.json",
-                CleanedFile = $"{book.Title}.json",
+                CleanedFile = Path.GetFileName(cleanedPath),
                 Sections = book.Sections.Count,
-                MapFound = book.MapPath != null
+                MapFound = book.MapPath != null,
+                ContentSync = new
+                {
+                    sync.Imported,
+                    sync.Sections,
+                    sync.Choices,
+                    StaleAfter = (await ContentSyncService.StatusAsync(_db, cleanedDataDir)).StaleCount
+                }
             });
         }
         catch (Exception ex)
@@ -165,4 +204,28 @@ public class AdminController : ControllerBase
             return StatusCode(500, new { error = "Layout analysis failed." });
         }
     }
+
+    /// <summary>
+    /// Deletes other cleaned outputs of the same title (<c>Title.json</c>, <c>Title (n).json</c>)
+    /// so exactly one file — the one just written — remains. The cleaner never overwrites, and a
+    /// second copy would leave the content sync syncing the stale one forever.
+    /// </summary>
+    private static void RemoveStaleCleanedOutputs(string cleanedDir, string title, string keepFileName)
+    {
+        foreach (var file in Directory.GetFiles(cleanedDir, "*.json"))
+        {
+            var name = Path.GetFileName(file);
+            if (string.Equals(name, keepFileName, StringComparison.Ordinal)) continue;
+
+            var stem = Path.GetFileNameWithoutExtension(name);
+            var isDuplicate = string.Equals(stem, title, StringComparison.OrdinalIgnoreCase) ||
+                              (stem.StartsWith(title, StringComparison.OrdinalIgnoreCase) &&
+                               SuffixRegex().IsMatch(stem[title.Length..]));
+            if (isDuplicate) System.IO.File.Delete(file);
+        }
+    }
+
+    /// <summary>Matches the " (n)" tail of a suffixed cleaned output name.</summary>
+    [GeneratedRegex(@"^ \(\d+\)$")]
+    private static partial Regex SuffixRegex();
 }

@@ -273,6 +273,9 @@ namespace DungeonWorld.Infrastructure.Persistence.Migrations
                     b.Property<int>("CombatSectionCount")
                         .HasColumnType("integer");
 
+                    b.Property<string>("ContentHash")
+                        .HasColumnType("text");
+
                     b.Property<int>("EnemyCount")
                         .HasColumnType("integer");
 
@@ -297,11 +300,16 @@ namespace DungeonWorld.Infrastructure.Persistence.Migrations
                     b.Property<int>("SectionCount")
                         .HasColumnType("integer");
 
+                    b.Property<string>("SourceFile")
+                        .HasColumnType("text");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SourceFile");
 
                     b.HasIndex("Title")
                         .IsUnique();

@@ -229,9 +229,13 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
 
 ## Tracking
 
-- [ ] P0.1 `ContentHash` + migration
-- [ ] P0.2 `ContentSyncService` + startup hook
-- [ ] P0.3 ingest triggers sync; `content-status` endpoint
+- [x] P0.1 `ContentHash` + migration (`AddBookContentSync`, with `SourceFile` so rows map to
+      their exact file and pre-sync rows fall back to title matching)
+- [x] P0.2 `ContentSyncService` + startup hook (hash-aware, deletes vanished rows, zero
+      writes when unchanged; `ContentSyncServiceTests` covers add/modify/delete/unchanged/
+      bootstrap/single-file/duplicates/force on SQLite)
+- [x] P0.3 ingest triggers sync (single-file mode, stale `Title (n).json` copies removed,
+      command catalog refreshed); `content-status` endpoint added
 - [ ] W4.1–W4.3 workflows
 - [ ] W4.4 data-gate job + `make_golden --check`
 - [ ] W1.1 `text_audit.py` baseline
@@ -246,3 +250,6 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
 - [ ] W3.4 `LUCK` command
 - [ ] W3.5 combat persistence
 - [ ] W5.1–W5.7 hardening checklist
+
+Outstanding from P0: the API-level end-to-end test (ingest → read new text over HTTP) needs a
+live PostgreSQL; it belongs with W4's CI job, which runs one as a service container.

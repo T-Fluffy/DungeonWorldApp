@@ -80,6 +80,9 @@ public class DungeonWorldDbContext : DbContext
         modelBuilder.Entity<StoredBook>(entity =>
         {
             entity.HasIndex(b => b.Title).IsUnique();
+            // The content sync looks rows up by their source file; pre-sync rows have null
+            // and are matched by title instead.
+            entity.HasIndex(b => b.SourceFile);
             entity.HasMany(b => b.Sections)
                   .WithOne(s => s.Book)
                   .HasForeignKey(s => s.BookId)

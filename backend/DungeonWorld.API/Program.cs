@@ -189,11 +189,18 @@ using (var scope = app.Services.CreateScope())
     await CatalogSeeder.SeedAsync(scope.ServiceProvider);
 }
 
-// 6. Populate the playable-content tables from the cleaned JSON on a fresh database.
-//    Skipped once the Books table has rows; /api/admin/import-books re-runs it on demand.
-await BookContentImporter.SeedIfEmptyAsync(
-    app.Services,
-    app.Services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(BookContentImporter)));
+// 6. Keep the playable-content tables in step with the cleaned JSON: hash-compared, so an
+//    unchanged catalogue performs zero writes and a changed book is refreshed on the next boot.
+using (var contentScope = app.Services.CreateScope())
+{
+    var contentDb = contentScope.ServiceProvider.GetRequiredService<DungeonWorldDbContext>();
+    var contentStorage = contentScope.ServiceProvider
+        .GetRequiredService<Microsoft.Extensions.Options.IOptions<FileStorageOptions>>().Value;
+    var cleanedDir = Path.Combine(Path.GetFullPath(contentStorage.PdfUploadPath), "CleanedData");
+    var contentLogger = app.Services.GetRequiredService<ILoggerFactory>()
+        .CreateLogger(nameof(ContentSyncService));
+    await ContentSyncService.SyncAsync(contentDb, cleanedDir, logger: contentLogger);
+}
 
 // 7. Give each adventure its own command set (combat verbs only where the book has fights).
 using (var commandScope = app.Services.CreateScope())

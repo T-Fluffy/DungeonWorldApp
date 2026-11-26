@@ -32,9 +32,10 @@ ASP.NET Core Web API in `backend/DungeonWorld.API`. Composition root is
 | Route | Purpose |
 | --- | --- |
 | `POST upload` | Save an uploaded PDF to `Storage/Books/` (200 MB limit, `.pdf` only) |
-| `POST ingest?fileName=` | Resolve the parser via `IParserFactory`, `ParseAsync`, then `BookCleaner.Clean` + write `CleanedData/<Title>.json`; returns parser used, section count, map found |
+| `POST ingest?fileName=` | Resolve the parser via `IParserFactory`, `ParseAsync`, then `BookCleaner.Clean` + write `CleanedData/<Title>.json`; removes the stale suffixed copies, syncs that one file into the content tables (reader sees the new text immediately) and refreshes the adventure's command set. Returns parser used, section count, map found, sync summary |
 | `POST analyze-layout?fileName=` | Diagnostic: `PdfPigLayoutAnalyzer.IsDoublePageLayout` → report double/single layout |
-| `POST import-books?replace=` | Project the cleaned JSON into the `Books`/`Sections`/`Choices` tables; `replace=true` re-imports existing titles |
+| `POST import-books?replace=` | Hash-based sync of every cleaned file into the `Books`/`Sections`/`Choices` tables: imports new/changed books, deletes rows whose file vanished, skips the rest; `replace=true` forces a full re-import |
+| `GET content-status` | Per-book freshness: each cleaned file with `present`/`hashMatches`/`importedAtUtc`/`storedSections`, plus `staleCount` (0 after a sync) and `orphanRows` (rows without a file) |
 
 ### `GameController` — `api/game`
 
@@ -80,11 +81,14 @@ Seeded game catalog (admin CRUD + public reads):
 
 - **`AdminSeeder`** — creates the initial admin from `Admin:Username` / `Admin:Email`
   / `Admin:Password` configuration.
-- **`BookContentImporter`** — projects the cleaned JSON into `Books`/`Sections`/`Choices`
-  when the tables are empty (or on demand through the admin endpoint).
+- **`ContentSyncService`** — every startup, hash-compares each cleaned file with the stored
+  `ContentHash`, imports new/changed books through `BookContentImporter`, deletes rows whose
+  file disappeared, and leaves everything else untouched (zero writes on an unchanged
+  catalogue). `POST /api/admin/ingest` runs it for the single file it just wrote.
 - **`AdventureCommandCatalog`** — recomputes each adventure's `CommandsCsv` from its
   imported book: navigation/lore/system verbs always, `FIGHT`/`FLEE`/`ROLL` only when the
   book has combat sections, `CAST` only when the catalog holds spells for that title.
+  Runs at startup and after each ingest.
 - **`CatalogSeeder`** — seeds commands (the Chronicle command vocabulary), adventures
   (from cleaned book metadata), and heuristic items/spells extracted from processed
   book prose via **`GameContentExtractor`**.
