@@ -10,9 +10,12 @@ const PARTING_WORDS = [
   'The pact is paused, never broken. We shall speak again.',
 ];
 
-export function LogoutLoading() {
-  const phrase = PARTING_WORDS[Math.floor(Math.random() * PARTING_WORDS.length)];
+// Chosen once at module load: render must stay deterministic (react-hooks/purity),
+// and the parting words are the session's farewell rather than a per-render dice roll.
+const PARTING_PHRASE =
+  PARTING_WORDS[Math.floor(Math.random() * PARTING_WORDS.length)];
 
+export function LogoutLoading() {
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black">
       {/* Fading gate / rising gate of ember */}
@@ -62,7 +65,7 @@ export function LogoutLoading() {
           exit={{ opacity: 0 }}
           className="mt-4 font-serif italic text-gray-400 text-sm md:text-base text-center px-8 max-w-xl"
         >
-          {phrase}
+          {PARTING_PHRASE}
         </motion.p>
       </AnimatePresence>
     </div>
