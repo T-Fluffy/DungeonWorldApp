@@ -189,6 +189,12 @@ The suite uses **xUnit** with **FluentAssertions**:
 dotnet test DungeonWorldBackend.sln
 ```
 
+The CI format gate is the same command with `--verify-no-changes` over each project (the `.sln` is git-ignored, and `CA1416` is excluded because it has no code fix):
+
+```bash
+dotnet format DungeonWorld.Tests/DungeonWorld.Tests.csproj --verify-no-changes --exclude-diagnostics CA1416
+```
+
 ## 🧠 ML_Pipeline
 
 A Python companion (`pdf_to_images.py`) that renders PDF pages to 300-DPI images using **PyMuPDF**, producing training datasets (see `ML_Pipeline/dataset`) for CNN-based layout/OCR models (torch, torchvision, ultralytics).

@@ -8,6 +8,7 @@ loses an edge fails the build.
     python tools/make_golden.py "FF21 Trial of Champions"      # by cleaned name
     python tools/make_golden.py --all                          # every cleaned book
     python tools/make_golden.py "FF21 Trial of Champions" --out path/custom.refs.json
+    python tools/make_golden.py --check                        # verify goldens, exit 1 on drift
 
 The slug is the cleaned file name lower-cased with runs of non-alphanumerics
 collapsed to a single underscore ("FF21 Trial of Champions" -> ff21_trial_of_champions),
@@ -62,29 +63,79 @@ def write_golden(cleaned_path: str, out_path: str) -> None:
           f"({len(golden['sections'])} sections, {edges} edges)")
 
 
+def check_golden(cleaned_path: str, golden_path: str) -> list[str]:
+    """Keys the golden test actually pins; extras (e.g. a legacy 'book' field) are ignored."""
+    expected = build_golden(cleaned_path)
+    with open(golden_path, encoding="utf-8") as f:
+        committed = json.load(f)
+    return [key for key in ("file", "maxSection", "sections")
+            if committed.get(key) != expected.get(key)]
+
+
+def run_check(cleaned_files: list[str], golden_dir: str) -> int:
+    # Goldens are matched by their 'file' field (the cleaned book's file name), mirroring
+    # BookGraphGoldenTests; the golden file names themselves use two slug conventions.
+    golden_by_file = {}
+    for path in sorted(glob.glob(os.path.join(golden_dir, "*.refs.json"))):
+        with open(path, encoding="utf-8") as f:
+            committed = json.load(f)
+        if committed.get("file"):
+            golden_by_file[committed["file"]] = (path, committed)
+
+    drifted = []
+    for cleaned_path in cleaned_files:
+        name = os.path.basename(cleaned_path)
+        expected = build_golden(cleaned_path)
+        entry = golden_by_file.get(name)
+        if entry is None:
+            print(f"DRIFT  {name}: golden missing")
+            drifted.append(f"{name}: golden missing (run: "
+                           f"python tools/make_golden.py \"{name[:-len('.json')]}\")")
+            continue
+        golden_path, committed = entry
+        issues = [key for key in ("file", "maxSection", "sections")
+                  if committed.get(key) != expected.get(key)]
+        if issues:
+            print(f"DRIFT  {name}: {', '.join(issues)}")
+            drifted.append(f"{name}: {', '.join(issues)} (run: "
+                           f"python tools/make_golden.py \"{name[:-len('.json')]}\")")
+        else:
+            print(f"OK     {name}")
+
+    print(f"\ngolden check: {len(cleaned_files) - len(drifted)} OK, {len(drifted)} drifted")
+    if drifted:
+        print("\n".join(drifted))
+        return 1
+    return 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Generate BookGraphGoldenTests refs snapshots.")
     ap.add_argument("book", nargs="?", help="cleaned file name or path (without extension ok)")
     ap.add_argument("--all", action="store_true", help="regenerate every cleaned book")
     ap.add_argument("--out", help="explicit output path (single book only)")
+    ap.add_argument("--check", action="store_true",
+                    help="verify committed goldens against the cleaned data; exit 1 on drift")
     args = ap.parse_args()
 
     root = repo_root()
     cleaned_dir = os.path.join(root, "backend", "Storage", "Books", "CleanedData")
     golden_dir = os.path.join(root, "backend", "DungeonWorld.Tests", "GoldenGraphs")
 
-    if args.all:
+    if args.all or args.check:
         if args.out:
             raise SystemExit("--out is only valid for a single book.")
         files = sorted(glob.glob(os.path.join(cleaned_dir, "*.json")))
         if not files:
             raise SystemExit("No cleaned books found.")
+        if args.check:
+            raise SystemExit(run_check(files, golden_dir))
         for f in files:
             write_golden(f, os.path.join(golden_dir, f"{slugify(os.path.basename(f)[:-5])}.refs.json"))
         return
 
     if not args.book:
-        ap.error("provide a book name or --all")
+        ap.error("provide a book name, --all or --check")
     name = os.path.basename(args.book)
     if not name.endswith(".json"):
         name += ".json"
@@ -92,6 +143,8 @@ def main() -> None:
     if not os.path.isfile(cleaned_path):
         raise SystemExit(f"cleaned book not found: {cleaned_path}")
     out_path = args.out or os.path.join(golden_dir, f"{slugify(name[:-5])}.refs.json")
+    if args.check:
+        raise SystemExit(run_check([cleaned_path], golden_dir))
     write_golden(cleaned_path, out_path)
 
 

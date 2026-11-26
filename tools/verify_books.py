@@ -21,7 +21,8 @@ Body-structure guard (catches collapsed manifests that merge/blank sections):
 - max_body    = longest Raw body in the book
 - oversized   = max_body >= MAX_BODY_CHARS (a section that swallowed neighbours)
 
-Exit code is always 0; this script reports, it does not gate. Gating lives in
+Exit code is 0 unless --gate is passed and a book has structure issues (empty or
+oversized bodies). Graph gates (dangling refs, choices == references) live in
 backend/DungeonWorld.Tests/BookGraphGoldenTests.cs and BookStructureSanityTests.cs.
 """
 import json
@@ -49,6 +50,7 @@ def find_cleaned_dir() -> str | None:
 
 
 def main() -> None:
+    gate = "--gate" in sys.argv[1:]
     cleaned = find_cleaned_dir()
     if cleaned is None:
         print("CleanedData not found. Run from inside the repo.")
@@ -92,6 +94,11 @@ def main() -> None:
         print("STRUCTURE ISSUES: " + ", ".join(structure_issues))
     else:
         print("STRUCTURE OK")
+    # --gate: fail the run unless every book is clean. Used by CI; the default remains a
+    # pure report (dangling/mismatch/deadends are informational, and the authoritative
+    # gates are the BookGraphGoldenTests/BookStructureSanityTests suites).
+    if gate and structure_issues:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

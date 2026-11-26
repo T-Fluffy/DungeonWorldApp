@@ -1,0 +1,76 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "tools/**"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "tools/**"
+      - ".github/workflows/backend.yml"
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    # PostgreSQL stands by on the app's default port (5433) for database-backed tests
+    # (the content sync suite runs on SQLite; an HTTP-level ingest test will use this).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dw_user
+          POSTGRES_PASSWORD: dw_password
+          POSTGRES_DB: dungeonworld
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U dw_user"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      ConnectionStrings__DefaultConnection: "Host=localhost;Port=5433;Database=dungeonworld;Username=dw_user;Password=dw_password"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore backend/DungeonWorld.Tests/DungeonWorld.Tests.csproj
+
+      - name: Build
+        run: dotnet build backend/DungeonWorld.Tests/DungeonWorld.Tests.csproj --no-restore
+
+      - name: Test
+        run: >
+          dotnet test backend/DungeonWorld.Tests/DungeonWorld.Tests.csproj
+          --no-restore --no-build --nologo
+
+      # The .sln is git-ignored, so the format gate walks the projects instead.
+      # CA1416 (System.Drawing is Windows-only) has no code fix and would otherwise
+      # flag the MediaArt/ArtRegion files forever.
+      - name: Format
+        run: |
+          set -e
+          for name in \
+            DungeonWorld.Core \
+            DungeonWorld.Cleaning \
+            DungeonWorld.Infrastructure \
+            DungeonWorld.API \
+            DungeonWorld.Ingestor \
+            DungeonWorld.DataCleaner \
+            DungeonWorld.MediaArt \
+            DungeonWorld.Tests
+          do
+            echo "::group::dotnet format $name"
+            dotnet format "backend/$name/$name.csproj" \
+              --verify-no-changes --exclude-diagnostics CA1416
+            echo "::endgroup::"
+          done

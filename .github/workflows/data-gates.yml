@@ -1,0 +1,60 @@
+name: data-gates
+
+# Gates that need the git-ignored book data: the graph report (verify_books --gate)
+# and the golden snapshot check (make_golden --check). The cleaned JSON lives in the
+# private DungeonWorldApp-Data repository and is checked out with a deploy key; when
+# the key is not configured the run emits a visible warning and skips instead of
+# vacuously passing. Configure the secret as described in docs/operations.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "tools/**"
+      - ".github/workflows/data-gates.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "tools/**"
+      - ".github/workflows/data-gates.yml"
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip loudly when the data deploy key is not configured
+        if: ${{ secrets.DATA_REPO_DEPLOY_KEY == '' }}
+        run: |
+          echo "::warning::DATA_REPO_DEPLOY_KEY is not configured — skipping the book-data gates (verify_books, golden check). See the 'Continuous integration' section of docs/operations.md."
+          echo "DATA GATES SKIPPED (missing deploy key)"
+
+      - name: Check out the private data repository
+        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: T-Fluffy/DungeonWorldApp-Data
+          ssh-key: ${{ secrets.DATA_REPO_DEPLOY_KEY }}
+          path: data-repo
+
+      - name: Stage the cleaned book data
+        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        run: |
+          mkdir -p backend/Storage/Books/CleanedData
+          src=$(find data-repo -type d -name CleanedData | head -n 1)
+          if [ -z "$src" ]; then
+            echo "::error::No CleanedData directory found in DungeonWorldApp-Data"
+            exit 1
+          fi
+          cp "$src"/*.json backend/Storage/Books/CleanedData/
+          echo "Staged $(ls backend/Storage/Books/CleanedData | wc -l) cleaned book(s) from $src"
+
+      - name: Graph and structure gate
+        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        run: python tools/verify_books.py --gate
+
+      - name: Golden snapshot gate
+        if: ${{ secrets.DATA_REPO_DEPLOY_KEY != '' }}
+        run: python tools/make_golden.py --check

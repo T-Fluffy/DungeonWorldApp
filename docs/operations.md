@@ -143,6 +143,39 @@ of the copyrighted gamebooks) is kept out of this **public** repository. It live
 with the Ingestor or DataCleaner, then push them to the private repo (it has no access
 control from this repo; the app repo and the data repo are independent).
 
+## Continuous integration
+
+Four workflows live in `.github/workflows/`:
+
+| Workflow | Runs | Checks |
+| --- | --- | --- |
+| `backend.yml` | pushes/PRs touching `backend/**` or `tools/**` | restore, build, `dotnet test` (Postgres 16 service standing by on :5433), `dotnet format --verify-no-changes` over all eight projects |
+| `frontend.yml` | pushes/PRs touching `frontend/**` | `npm ci`, `npm run lint`, `npm run build` (`tsc -b` + Vite) |
+| `docker.yml` | Dockerfile/compose changes and `v*` tags | builds the API image; pushes `ghcr.io/t-fluffy/dungeonworld-api` on `v*` tags |
+| `data-gates.yml` | pushes/PRs touching `backend/**` or `tools/**` | `verify_books.py --gate` and `make_golden.py --check` against the private data repo |
+
+The **data gates** need one secret:
+
+- `DATA_REPO_DEPLOY_KEY` — an SSH **deploy key with read access** to
+  `T-Fluffy/DungeonWorldApp-Data`. Create one (`ssh-keygen -t ed25519 -C dw-ci`), add the
+  public half as a deploy key in the private repo (Settings → Deploy keys), and the
+  private half as a repository secret here. Without it the job emits a visible warning and
+  skips — it never fails on forks, and it never *vacuously passes* silently.
+
+The `--gate`/`--check` flags exist so the same gates run locally:
+
+```bash
+python tools/verify_books.py --gate    # exit 1 unless every book is structurally clean
+python tools/make_golden.py --check     # exit 1 when a golden would change
+```
+
+Two notes:
+
+- The backend format gate excludes `CA1416` (System.Drawing is Windows-only): the
+  analyzer has no code fix and would otherwise flag the art-detection files on every run.
+- Branch protection (require these checks on `main`) is a repository-settings action, not
+  a file: Settings → Branches → protect `main`, require the four workflows.
+
 ## Book reconstruction status
 
 Per-book completion is tracked in [`PLANNING.md`](../PLANNING.md), with the audit snapshot in

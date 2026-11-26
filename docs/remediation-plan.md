@@ -236,8 +236,12 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
       bootstrap/single-file/duplicates/force on SQLite)
 - [x] P0.3 ingest triggers sync (single-file mode, stale `Title (n).json` copies removed,
       command catalog refreshed); `content-status` endpoint added
-- [ ] W4.1–W4.3 workflows
-- [ ] W4.4 data-gate job + `make_golden --check`
+- [x] W4.1–W4.3 workflows (`backend.yml` build+test+format with a Postgres service,
+      `frontend.yml` lint+build, `docker.yml` image build + GHCR on tags)
+- [x] W4.4 data-gate job + `make_golden --check` (`data-gates.yml` checks out the private
+      repo with the `DATA_REPO_DEPLOY_KEY` deploy key, warns and skips when it is absent;
+      `verify_books.py --gate` added alongside)
+- [ ] W4.7 branch protection (repository settings: require the four workflows on `main`)
 - [ ] W1.1 `text_audit.py` baseline
 - [ ] W1.2 dictionary + proper-noun whitelist
 - [ ] W1.3–W1.4 correction waves + tests
