@@ -243,8 +243,15 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
       `verify_books.py --gate` added alongside)
 - [x] W4.7 branch protection (main requires the four workflow checks; workflows run on
       every push/PR so the contexts always exist)
-- [ ] W1.1 `text_audit.py` baseline
-- [ ] W1.2 dictionary + proper-noun whitelist
+- [x] W1.1 `text_audit.py` baseline (measured: **2.26% unknown tokens** catalogue-wide,
+      19,162 of 848,044; per-book in `tools/data/text_baseline.json`; ~2,600 hyphen
+      line-breaks inventoried as wave 1's target; 11,266 of 13,779 distinct unknowns are
+      one-off noise, so the damage mass is concentrated in repeated tokens)
+- [x] W1.2 dictionary + proper-noun whitelist (95,641 words vendored at
+      `tools/data/english_words.txt` from wordfreq's en list at frequency ≥ 1e-7 — OCR junk
+      fragments like `moun`/`vour` excluded, real rare words like `gremlin`/`crypt` kept;
+      267 curated names at `tools/data/proper_nouns.txt`; capitalised damage such as
+      misread `Lhe` and stat garbles like `STAMINAS` deliberately stay counted)
 - [ ] W1.3–W1.4 correction waves + tests
 - [ ] W2.1 `art_coverage.py`
 - [ ] W2.2 `Ingestor --images-only`
