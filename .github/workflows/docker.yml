@@ -1,20 +1,13 @@
 name: docker
 
+# No path filters: branch protection requires this job's check on every push/PR,
+# and a missing context would leave a required-status PR permanently red.
 on:
   push:
     branches: [main]
-    paths:
-      - "backend/Dockerfile"
-      - "backend/docker-compose.yml"
-      - "compose.yaml"
-      - ".github/workflows/docker.yml"
     tags:
       - "v*"
   pull_request:
-    paths:
-      - "backend/Dockerfile"
-      - "backend/docker-compose.yml"
-      - "compose.yaml"
 
 jobs:
   build:

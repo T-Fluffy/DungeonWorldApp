@@ -149,18 +149,24 @@ Four workflows live in `.github/workflows/`:
 
 | Workflow | Runs | Checks |
 | --- | --- | --- |
-| `backend.yml` | pushes/PRs touching `backend/**` or `tools/**` | restore, build, `dotnet test` (Postgres 16 service standing by on :5433), `dotnet format --verify-no-changes` over all eight projects |
-| `frontend.yml` | pushes/PRs touching `frontend/**` | `npm ci`, `npm run lint`, `npm run build` (`tsc -b` + Vite) |
-| `docker.yml` | Dockerfile/compose changes and `v*` tags | builds the API image; pushes `ghcr.io/t-fluffy/dungeonworld-api` on `v*` tags |
-| `data-gates.yml` | pushes/PRs touching `backend/**` or `tools/**` | `verify_books.py --gate` and `make_golden.py --check` against the private data repo |
+| `backend.yml` | every push/PR on `main` | restore, build, `dotnet test` (Postgres 16 service standing by on :5433), `dotnet format --verify-no-changes` over all eight projects |
+| `frontend.yml` | every push/PR on `main` | `npm ci`, `npm run lint`, `npm run build` (`tsc -b` + Vite) |
+| `docker.yml` | every push/PR on `main`, plus `v*` tags | builds the API image; pushes `ghcr.io/t-fluffy/dungeonworld-api` on `v*` tags |
+| `data-gates.yml` | every push/PR on `main` | `verify_books.py --gate` and `make_golden.py --check` against the private data repo |
+
+All four run on every push and pull request (no path filters): `main` is protected with
+these four checks required, and a path-filtered workflow would leave a required-status PR
+permanently waiting for a context that never reports.
 
 The **data gates** need one secret:
 
 - `DATA_REPO_DEPLOY_KEY` — an SSH **deploy key with read access** to
-  `T-Fluffy/DungeonWorldApp-Data`. Create one (`ssh-keygen -t ed25519 -C dw-ci`), add the
-  public half as a deploy key in the private repo (Settings → Deploy keys), and the
-  private half as a repository secret here. Without it the job emits a visible warning and
-  skips — it never fails on forks, and it never *vacuously passes* silently.
+  `T-Fluffy/DungeonWorldApp-Data` (the current key is `dw-ci data-gates (read-only)`).
+  Create one (`ssh-keygen -t ed25519 -C dw-ci -N ""`), add the public half as a deploy
+  key in the private repo (Settings → Deploy keys), and the private half as a repository
+  secret here. Without it the job emits a visible warning and skips — it never fails on
+  forks, and it never *vacuously passes* silently. Keep the private data repo's
+  `CleanedData/` in step with the local output before expecting the gates to pass.
 
 The `--gate`/`--check` flags exist so the same gates run locally:
 

@@ -1,17 +1,11 @@
 name: backend
 
+# No path filters: branch protection requires this job's check on every push/PR,
+# and a missing context would leave a required-status PR permanently red.
 on:
   push:
     branches: [main]
-    paths:
-      - "backend/**"
-      - "tools/**"
-      - ".github/workflows/backend.yml"
   pull_request:
-    paths:
-      - "backend/**"
-      - "tools/**"
-      - ".github/workflows/backend.yml"
 
 jobs:
   build-test:

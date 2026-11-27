@@ -1,15 +1,11 @@
 name: frontend
 
+# No path filters: branch protection requires this job's check on every push/PR,
+# and a missing context would leave a required-status PR permanently red.
 on:
   push:
     branches: [main]
-    paths:
-      - "frontend/**"
-      - ".github/workflows/frontend.yml"
   pull_request:
-    paths:
-      - "frontend/**"
-      - ".github/workflows/frontend.yml"
 
 jobs:
   lint-build:

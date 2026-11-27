@@ -5,19 +5,14 @@ name: data-gates
 # private DungeonWorldApp-Data repository and is checked out with a deploy key; when
 # the key is not configured the run emits a visible warning and skips instead of
 # vacuously passing. Configure the secret as described in docs/operations.md.
+#
+# No path filters: branch protection requires this job's check on every push/PR, and
+# a missing context would leave a required-status PR permanently red.
 
 on:
   push:
     branches: [main]
-    paths:
-      - "backend/**"
-      - "tools/**"
-      - ".github/workflows/data-gates.yml"
   pull_request:
-    paths:
-      - "backend/**"
-      - "tools/**"
-      - ".github/workflows/data-gates.yml"
 
 jobs:
   gates:

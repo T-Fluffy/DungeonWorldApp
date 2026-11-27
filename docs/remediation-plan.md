@@ -241,7 +241,8 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
 - [x] W4.4 data-gate job + `make_golden --check` (`data-gates.yml` checks out the private
       repo with the `DATA_REPO_DEPLOY_KEY` deploy key, warns and skips when it is absent;
       `verify_books.py --gate` added alongside)
-- [ ] W4.7 branch protection (repository settings: require the four workflows on `main`)
+- [x] W4.7 branch protection (main requires the four workflow checks; workflows run on
+      every push/PR so the contexts always exist)
 - [ ] W1.1 `text_audit.py` baseline
 - [ ] W1.2 dictionary + proper-noun whitelist
 - [ ] W1.3–W1.4 correction waves + tests
