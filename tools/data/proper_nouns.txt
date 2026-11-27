@@ -11,6 +11,11 @@
 # Matched case-insensitively against whole tokens; possessives are handled by the
 # audit's clitic rule ("Yaztromo's" -> base "yaztromo"). Extend from the audit's
 # candidate feed as books are re-cleaned.
+#
+# The final block also carries attested below-floor English words (wordfreq frequency
+# between ~1e-9 and the 1e-7 cut) that the repair wave's frequency rule would otherwise
+# "fix" into damage: they are real words, not OCR errors (see OcrMisreadRepair's
+# ProtectedRealWords, which mirrors this list).
 
 abail
 adolpho
@@ -279,3 +284,24 @@ zagoulan
 zanbar
 zark
 zharradan
+
+# --- Attested below-floor English (never OCR damage; see OcrMisreadRepair) --------
+clatters
+cowled
+croaks
+gaoler
+gibes
+heaths
+hurtles
+kopecks
+lumbers
+lurches
+muskets
+poisoner
+scuttles
+scurries
+sheathe
+slithers
+thrashes
+thuds
+truncheon

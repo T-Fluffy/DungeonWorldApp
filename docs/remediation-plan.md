@@ -258,10 +258,24 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
       diff (Raw byte-identical, every Clean change is exactly a simulated join), all 28
       goldens unchanged, unknown rate 2.26% -> **2.18%**. Baseline re-recorded and the
       data-gates workflow now runs `text_audit.py --check-baseline` on every push
-- [ ] W1.3 waves 2-4 (collapsed words, digit/letter fixes in numeric contexts,
-      frequency-ranked substitutions) + tests
+- [x] W1.3 wave 2 — single-character misreads (`OcrMisreadRepair`): fires on a lowercase
+      unknown token with exactly one strong frequency-backed candidate within one
+      length-preserving edit. 2,525 repairs across 1,867 sections (`oul`->`out`,
+      `vourself`->`yourself`, `retum`->`return`, `belore`->`before`, `staminas`->`stamina`),
+      same strict-diff verification, goldens unchanged, rate 2.18% -> **1.85%**. The
+      frequency evidence is an embedded Raw-text corpus map (stable across waves,
+      `tools/make_corpus_counts.py`); every replacement is logged in
+      `tools/data/replacements_misread.csv`; attested below-floor real words (`gibes`,
+      `thuds`) are protected. Measurement note: the plan's original wave 2 ("collapse
+      split words") was REJECTED by its own dry run - the "unambiguous" merges were
+      mostly misreads, fragments and below-floor real words, so splitting would have
+      created damage; the misread repair consumed that mass instead
+- [ ] W1.3 wave 3 — digit/letter confusion in numeric contexts (small measured mass so
+      far; re-evaluate after the misread repair)
 - [ ] W1.4 curated per-book name list (OCR variants like 'Yartromo' -> 'Yaztromo',
-      misreads like 'Lhe' -> 'The' in capitalised positions)
+      misreads like 'Lhe' -> 'The' in capitalised positions, stat-block garbles like
+      'STAMINAS'/'SEILL', fragment tails behind non-ASCII hyphens) - the audit shows
+      these are now the dominant remaining block
 - [ ] W2.1 `art_coverage.py`
 - [ ] W2.2 `Ingestor --images-only`
 - [ ] W2.3 extract 10 books + FF16 pages

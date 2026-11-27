@@ -34,18 +34,23 @@ public static class OcrHyphenJoin
         return HyphenBreakRe.Replace(text, Join);
     }
 
+    /// <summary>
+    /// The shared English word list (embedded gzipped resource, see the csproj note).
+    /// Public so <see cref="OcrMisreadRepair"/> judges tokens against the same
+    /// dictionary the audit uses, and both waves stay in step.
+    /// </summary>
+    public static HashSet<string> LoadWordList() => _words ??= LoadWords();
+
     private static string Join(Match match)
     {
         var left = match.Groups[1].Value;
         var right = match.Groups[2].Value;
 
         // A fragment that is itself a word is a printed compound break: leave it.
-        if (Words.Contains(left.ToLowerInvariant())) return match.Value;
+        if (LoadWordList().Contains(left.ToLowerInvariant())) return match.Value;
 
-        return Words.Contains((left + right).ToLowerInvariant()) ? left + right : match.Value;
+        return LoadWordList().Contains((left + right).ToLowerInvariant()) ? left + right : match.Value;
     }
-
-    private static HashSet<string> Words => _words ??= LoadWords();
 
     private static HashSet<string> LoadWords()
     {
