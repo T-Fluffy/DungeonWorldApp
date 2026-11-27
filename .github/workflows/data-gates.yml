@@ -61,3 +61,7 @@ jobs:
       - name: Golden snapshot gate
         if: steps.key.outputs.has == 'true'
         run: python tools/make_golden.py --check
+
+      - name: Text quality gate
+        if: steps.key.outputs.has == 'true'
+        run: python tools/text_audit.py --check-baseline tools/data/text_baseline.json --top 0

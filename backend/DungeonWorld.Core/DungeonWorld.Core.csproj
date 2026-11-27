@@ -6,4 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Word list for the OCR readability repairs (see Core/Text/OcrHyphenJoin.cs).
+       Same file as tools/data/english_words.txt (wordfreq 'en' at freq >= 1e-7, MIT):
+       keeping one gzipped copy embedded keeps the parser and the audit in step while
+       letting the cleaner run self-contained, e.g. inside the Docker image. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Text\english_words.txt.gz" />
+  </ItemGroup>
+
 </Project>

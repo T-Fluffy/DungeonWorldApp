@@ -252,7 +252,16 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
       fragments like `moun`/`vour` excluded, real rare words like `gremlin`/`crypt` kept;
       267 curated names at `tools/data/proper_nouns.txt`; capitalised damage such as
       misread `Lhe` and stat garbles like `STAMINAS` deliberately stay counted)
-- [ ] W1.3–W1.4 correction waves + tests
+- [x] W1.3 wave 1 — hyphen line-break joins (`OcrHyphenJoin`): a join only fires when
+      the left fragment is not a word and the concatenation is one, so printed compounds
+      keep their hyphens. 544 joins across 514 sections, verified by a strict old-vs-new
+      diff (Raw byte-identical, every Clean change is exactly a simulated join), all 28
+      goldens unchanged, unknown rate 2.26% -> **2.18%**. Baseline re-recorded and the
+      data-gates workflow now runs `text_audit.py --check-baseline` on every push
+- [ ] W1.3 waves 2-4 (collapsed words, digit/letter fixes in numeric contexts,
+      frequency-ranked substitutions) + tests
+- [ ] W1.4 curated per-book name list (OCR variants like 'Yartromo' -> 'Yaztromo',
+      misreads like 'Lhe' -> 'The' in capitalised positions)
 - [ ] W2.1 `art_coverage.py`
 - [ ] W2.2 `Ingestor --images-only`
 - [ ] W2.3 extract 10 books + FF16 pages
