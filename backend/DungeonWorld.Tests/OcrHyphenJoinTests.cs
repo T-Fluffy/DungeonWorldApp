@@ -12,6 +12,18 @@ namespace DungeonWorld.Tests;
 public class OcrHyphenJoinTests
 {
     [Theory]
+    [InlineData("the hut for some- thing useful", "the hut for something useful")]
+    [InlineData("but can- not hear anything", "but cannot hear anything")]
+    [InlineData("reveals no- thing of interest", "reveals nothing of interest")]
+    [InlineData("some- what relieved", "somewhat relieved")]
+    [InlineData("How- ever, it has", "However, it has")]
+    [InlineData("crawl out backwards from under- neath", "crawl out backwards from underneath")]
+    public void Repair_JoinsNeverHyphenatedWordsEvenWhenHalvesAreWords(string input, string expected)
+    {
+        OcrHyphenJoin.Repair(input).Should().Be(expected);
+    }
+
+    [Theory]
     [InlineData("ponder your situa- tion", "ponder your situation")]
     [InlineData("More Skele- tons! Four of them", "More Skeletons! Four of them")]
     [InlineData("a magnifi- cent bow", "a magnificent bow")]

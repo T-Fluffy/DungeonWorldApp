@@ -23,6 +23,14 @@
 # the Power Drainer, SAROS). Damage tokens reviewed in the same sweep
 # live in curated_replacements.txt instead.
 
+# Wave 5: real below-floor words dropped from the wave-4 array by a
+# hand-listing slip (pentacle was named in that commit message but never
+# added) - restored by mechanical probe.
+
+# Wave 5: real below-floor words dropped from the wave-4 array by a
+# hand-listing slip (pentacle was named in that commit message but never
+# added) - restored by mechanical probe.
+
 abail
 abates
 abjul
@@ -42,6 +50,7 @@ anteroom
 antherica
 apollyon
 apothecus
+apprehensively
 arana
 arcadians
 arcadion
@@ -60,6 +69,7 @@ barracudas
 bataar
 bataars
 batfish
+battleaxe
 battlement
 battlemented
 beany
@@ -241,6 +251,8 @@ heaths
 hefting
 hefts
 heimdol
+helijet
+helijets
 hellhound
 hever
 hiang
@@ -362,6 +374,7 @@ orvium
 paralyses
 parries
 peals
+pentacle
 petrifaction
 petrifying
 phial
@@ -477,6 +490,7 @@ stubb
 sukumvit
 sullenly
 supertank
+surcoat
 sweepertron
 swivelling
 symm
@@ -487,6 +501,7 @@ tamal
 tangler
 tangleweed
 telessa
+tentacled
 terryal
 terryals
 tersely
@@ -559,6 +574,7 @@ vaporous
 vatos
 villians
 viodblad
+visiphone
 vivisect
 wakizashi
 wazi

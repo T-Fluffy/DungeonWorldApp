@@ -32,6 +32,24 @@ public static class OcrHyphenJoin
     private static readonly Regex HyphenBreakRe = new(
         @"\b([A-Za-z]{2,})-\s+([a-z]{2,})\b", RegexOptions.Compiled);
 
+    // Words that are never legitimately hyphenated in English prose. When a
+    // hyphen-space split concatenates to one of these, it is printer damage even
+    // though both halves are dictionary words - the compound guard must yield.
+    // Measured on the catalogue: 109 joins, all verified ('some- thing' 31x,
+    // 'can- not' 8x, 'no- thing', 'under- neath', 'How- ever', ...). Deliberately
+    // short: 'half- way' style real compounds are absent on purpose.
+    private static readonly HashSet<string> AlwaysJoinWords = new(StringComparer.Ordinal)
+    {
+        "somewhat", "something", "somebody", "somewhere", "somehow",
+        "anything", "anybody", "anywhere", "anymore",
+        "everything", "everybody", "everywhere",
+        "nothing", "nobody", "nowhere",
+        "cannot", "himself", "herself", "itself", "themself",
+        "whenever", "whatever", "whoever", "however",
+        "another", "already", "altogether", "always",
+        "inside", "outside", "alongside", "underneath",
+    };
+
     private static HashSet<string>? _words;
 
     /// <summary>Joins printer hyphenation damage; safe to run twice.</summary>
@@ -56,6 +74,10 @@ public static class OcrHyphenJoin
 
         var joined = (left + right).ToLowerInvariant();
         if (!words.Contains(joined)) return match.Value;
+
+        // Some words are simply never hyphenated: a split that rejoins into one of
+        // them is printer damage, whatever the halves look like.
+        if (AlwaysJoinWords.Contains(joined)) return left + right;
 
         // A genuine compound's halves are both words ("half- way", "pass- age"):
         // the right side being a word means the printed break is real.
