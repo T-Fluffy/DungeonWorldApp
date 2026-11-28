@@ -112,3 +112,136 @@ Tsictsin	Tsietsin
 Tsielsin	Tsietsin
 Isietsin	Tsietsin
 Svmm	Symm
+
+# --- Wave 4 (context-reviewed sweep) --------------------------------------
+donot	do not
+havea	have a
+Atlast	At last
+butin	But in
+alarge	a large
+alow	a low
+toits	to its
+pointand	point and
+Thave	I have
+agamst	against
+destroved	destroyed
+morming	morning
+voung	young
+doser	closer
+jook	look
+leck	Luck
+scote	score
+tind	find
+rool	roof
+cose	close
+nide	ride
+leat	leaf
+tunned	tunnel
+thir	third
+inta	into
+intr	into
+laking	taking
+ailed	failed
+lall	fall
+arain	again
+hile	hole
+sull	still
+sels	sets
+fust	just
+kurn	turn
+yill	Will
+afer	After
+soth	South
+quist	quiet
+zoon	soon
+tucky	Lucky
+carmot	cannot
+tushing	rushing
+ouf	out
+fashes	flashes
+secre	secret
+liny	tiny
+fores	forest
+eveless	eyeless
+dutching	clutching
+Guld	Gold
+Soom	Soon
+Hies	flies
+Tike	like
+Waler	Water
+Bult	Bolt
+Teave	leave
+lwo	two
+swith	with
+fumi- tute	furniture
+Theow- ing	Throwing
+Shi- kome	Shikome
+man- cating	man-eating
+sation	station
+staminas	stamina
+sKILLO	SKILL
+
+# --- Wave 4b (capitalised residue + split names) -------------------------
+STAMIN a	STAMINA
+Vour	Your
+Lry	Try
+Aght	Fight
+Belore	Before
+Srough	Through
+Meces	Pieces
+Ske	Take
+Leck	Luck
+Hght	Fight
+Retum	Return
+Thev	They
+Whal	What
+Fieces	Pieces
+Dhwarf	Dwarf
+Advenfure	Adventure
+Clueen	Queen
+Cutside	Outside
+Teast	Feast
+Thereis	There is
+Tdon't	I don't
+Tnside	Inside
+Ifthe	If the
+Gght	Tight
+Altack	Attack
+Tralmaster	Trialmaster
+Soor	Door
+Jarge	Large
+Twn	Turn
+Hoats	Floats
+Sefore	Before
+Husion	Illusion
+Dwart	Dwarf
+Sheis	She is
+Lhat	That
+I'urn	Turn
+Atlack	Attack
+Hower	Flower
+Sheef	Sheet
+Butit	But it
+Jook	Look
+Cood	Good
+Itisa	It is a
+Withoot	Without
+Yoor	Your
+Butby	But by
+Gime	Time
+Irom	From
+Lheir	Their
+Lhis	This
+Tknow	I know
+Whatam	What am
+Thatis	That is
+Unlocky	Unlucky
+Eoll	Roll
+Foor	Floor
+Flves	Elves
+Cargantis	Gargantis
+Ikirn	Ikiru
+Lopst	Lopsti
+Anar- chil	Anarchil
+Gargan- tus	Gargantus
+Ophi- diotaur	Ophidiotaur
