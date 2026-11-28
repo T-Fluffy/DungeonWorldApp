@@ -31,6 +31,10 @@
 # hand-listing slip (pentacle was named in that commit message but never
 # added) - restored by mechanical probe.
 
+# Wave 6: fantasy vocabulary confirmed by full-context review
+# (dilibrium is FF04's fuel crystal, glowstone is FF24's tunnel
+# lights, splashings is real English below the frequency floor).
+
 abail
 abates
 abjul
@@ -158,6 +162,7 @@ devilry
 dextrous
 diabolus
 dilane
+dilibrium
 dimness
 direst
 disintegrator
@@ -216,6 +221,7 @@ glints
 glistens
 gloats
 glowfish
+glowstone
 glowstones
 gluevines
 gonchong
@@ -472,6 +478,7 @@ sourbelly
 spasmodical
 spearmen
 spidery
+splashings
 splutter
 splutters
 spriggans

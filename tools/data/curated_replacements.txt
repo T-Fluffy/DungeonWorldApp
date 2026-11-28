@@ -744,3 +744,36 @@ xcept	except
 xplore	explore
 yourelf	yourself
 yoursel	yourself
+
+# --- Wave 6: ambiguity resolution under full-context evidence ----------
+# --- (every row verified against ALL its contexts, not samples) -------------
+# --- youl/mest rejected: genuinely mixed even under full evidence ----------
+luen	turn
+Luen	Turn
+dedde	decide
+sume	some
+buming	burning
+tuen	turn
+Tuen	Turn
+dimb	climb
+foor	floor
+nght	right
+vellow	yellow
+joumey	journey
+voursell	yourself
+vears	years
+commer	corner
+olf	off
+thie	the
+butit	but it
+bvo	two
+furm	turn
+furm wf a shell	form of a shell
+pre. sume	presume
+
+# --- Wave 6b: rows that slipped through wave 6 --------------------------
+# --- (buta analysed but row forgotten; comdor never had a row; vours new) ---
+# --- 2nd/1a documented as SKIP: mixed readings incl. exit phrases ----------
+buta	but a
+comdor	corridor
+vours	yours
