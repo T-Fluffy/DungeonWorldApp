@@ -6,11 +6,18 @@ namespace DungeonWorld.Core.Text;
 /// <summary>
 /// Wave 1 of the OCR readability repair: joins words the printer hyphenated at a line
 /// end, which the scan preserved as a fragment followed by hyphen-space
-/// (<c>moun- tain</c>). A join happens only when the left fragment is not a word of
-/// its own and the concatenation is a dictionary word, so printed compounds
-/// (<c>half- way</c>, <c>row- ing</c>) and genuinely hyphen-spelled words keep their
-/// hyphen, and an exit number can never move: the pattern only ever merges two
-/// letter-runs around a hyphen-space, and exits are digits.
+/// (<c>moun- tain</c>). A join happens when the concatenation is a dictionary word and
+/// the break is printer damage rather than a printed compound:
+/// <list type="bullet">
+/// <item>the right side is not a word of its own (<c>tion</c>, <c>gineering</c>) — the
+/// decisive signal, since a genuine compound's halves are both words;</item>
+/// <item>or the left side is not a word either (<c>moun</c>, <c>con</c> as a fragment of
+/// <c>continue</c>), which covers syllable breaks of stems that happen to be
+/// words (<c>row- ing</c> is printer damage of <c>rowing</c>, not a compound).</item>
+/// </list>
+/// Printed compounds keep their hyphen (<c>half- way</c>, <c>Ape-Dog</c>, unbroken
+/// hyphens are never matched), and an exit number can never move: the pattern only
+/// ever merges two letter-runs around a hyphen-space, and exits are digits.
 ///
 /// <para>The dictionary is the same word list the audit uses
 /// (<c>tools/data/english_words.txt</c>, 95,641 words from wordfreq's <c>en</c> list at
@@ -45,11 +52,17 @@ public static class OcrHyphenJoin
     {
         var left = match.Groups[1].Value;
         var right = match.Groups[2].Value;
+        var words = LoadWordList();
 
-        // A fragment that is itself a word is a printed compound break: leave it.
-        if (LoadWordList().Contains(left.ToLowerInvariant())) return match.Value;
+        var joined = (left + right).ToLowerInvariant();
+        if (!words.Contains(joined)) return match.Value;
 
-        return LoadWordList().Contains((left + right).ToLowerInvariant()) ? left + right : match.Value;
+        // A genuine compound's halves are both words ("half- way", "pass- age"):
+        // the right side being a word means the printed break is real.
+        var rightIsWord = words.Contains(right.ToLowerInvariant());
+        if (rightIsWord && words.Contains(left.ToLowerInvariant())) return match.Value;
+
+        return left + right;
     }
 
     private static HashSet<string> LoadWords()

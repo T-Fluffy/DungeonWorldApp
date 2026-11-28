@@ -1,0 +1,114 @@
+# Curated OCR repairs (W1.4): damage the automatic waves deliberately refuse.
+#
+# Every row is TAB-separated (source TAB replacement), matched case-sensitively with
+# word boundaries, and was admitted only after its catalogue contexts were eyeballed
+# (three agreeing contexts, or two for unambiguous stat garbles). Rows may contain
+# spaces: those are phrase repairs for damage the tokenizer sees as two tokens
+# ("STAMIN A" is a space-split STAMINA, "sTAMI- NA" a hyphen-split one).
+#
+# What deliberately does NOT live here: anything with mixed targets in evidence
+# ("youl" is you/you'll/your in different sections, "Fach" is Each/time, "Fle" is
+# He/File), real words misclassified by the frequency cut (whitelisted in
+# proper_nouns.txt instead), and per-section garbles below the review threshold.
+#
+# Embedded (gzipped) as DungeonWorld.Core.Text.curated_replacements.txt.gz and
+# applied by OcrCuratedRepair after the automatic waves.
+
+# --- Capitalised misreads ---------------------------------------------------------
+Lhe	The
+Hme	Time
+I'he	The
+T'm	I'm
+Tord	Lord
+Tose	Lose
+Ttis	It's
+Hoor	Floor
+Aoor	Floor
+Wilh	With
+Allack	Attack
+Sheel	Sheet
+Aftera	After a
+VOUT	YOUR
+
+# --- All-caps stat garbles ---------------------------------------------------------
+SEILL	SKILL
+SETLL	SKILL
+EKILL	SKILL
+SKIL	SKILL
+SKILLE	SKILL
+SKILLG	SKILL
+SKILLY	SKILL
+SKILLT	SKILL
+SKILLQ	SKILL
+SKILLZ	SKILL
+SRILL	SKILL
+SEILLG	SKILL
+SEILLE	SKILL
+STAMINAS	STAMINA
+ETAMINA	STAMINA
+CTAMINA	STAMINA
+ETAMIMA	STAMINA
+STAMINAG	STAMINA
+STAMINAD	STAMINA
+STAMINAID	STAMINA
+STAMIMA	STAMINA
+STAMINAR	STAMINA
+STAMINAE	STAMINA
+STAMINAT	STAMINA
+STAMI	STAMINA
+FOWER	POWER
+FIREFOWER	FIREPOWER
+CUARD	GUARD
+DEAGON	DRAGON
+SAMURAT	SAMURAI
+CEEATURE	CREATURE
+SHAEK	SHARK
+ARMOURS	ARMOUR
+ARMOURG	ARMOUR
+
+# --- Space- and hyphen-split stat labels (phrase rows; bare rows would corrupt) ---
+STAMIN A	STAMINA
+sTAMIN A	stamina
+sTaMIN A	stamina
+sTAMI- NA	stamina
+
+# --- Mixed-case stat garbles ---------------------------------------------------------
+sTaAMINA	stamina
+sTamMINa	stamina
+sTamMINA	stamina
+sTaminNa	stamina
+sTaMInNa	stamina
+sEILL	skill
+sHll	skill
+skrLL	skill
+skicL	skill
+sKILE	skill
+skiLr	skill
+skivL	skill
+sxkiLL	skill
+skirL	skill
+skiILL	skill
+scoTe	score
+fAght	fight
+
+# --- Lowercase misreads the frequency rule refused (ambiguous there, clear here) ----
+wilh	with
+wath	with
+moming	morning
+wour	your
+comidor	corridor
+hwo	two
+fime	time
+znd	and
+1o	to
+
+# --- Name variants (canonical printed elsewhere in the same book) --------------------
+Yartromo	Yaztromo
+Yaziromo	Yaztromo
+Raraak	Razaak
+Micodemus	Nicodemus
+Newburg	Neuburg
+Tsictsin	Tsietsin
+Tsielsin	Tsietsin
+Isietsin	Tsietsin
+Svmm	Symm

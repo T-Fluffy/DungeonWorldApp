@@ -272,10 +272,20 @@ Total: roughly **4–5 weeks** of focused work, with a shippable increment at ev
       created damage; the misread repair consumed that mass instead
 - [ ] W1.3 wave 3 — digit/letter confusion in numeric contexts (small measured mass so
       far; re-evaluate after the misread repair)
-- [ ] W1.4 curated per-book name list (OCR variants like 'Yartromo' -> 'Yaztromo',
-      misreads like 'Lhe' -> 'The' in capitalised positions, stat-block garbles like
-      'STAMINAS'/'SEILL', fragment tails behind non-ASCII hyphens) - the audit shows
-      these are now the dominant remaining block
+- [x] W1.4 curated repair table (`OcrCuratedRepair` + `tools/data/curated_replacements.txt`):
+      capitalised misreads (`Lhe`->`The`, `Hme`->`Time`, `T'm`->`I'm`, `Tord`->`Lord`),
+      stat garbles (`SEILL`->`SKILL`, `STAMINAS`->`STAMINA`), space/hyphen-split stat
+      labels as phrase rows (`STAMIN A`->`STAMINA`), name variants (`Yartromo`->
+      `Yaztromo`, `Svmm`->`Symm`, three `Tsietsin` wobbles), and frequency-refused
+      lowercase misreads (`wilh`->`with`, `wour`->`your`, `1o`->`to`). Every row admitted
+      after its contexts were eyeballed; mixed-target tokens (`youl`, `Fach`, `Fle`)
+      deliberately excluded. The hyphen joiner also gained the right-fragment test
+      (`con- tinue`->`continue`, `En- gineering`->`engineering`). 1,257 sections changed,
+      verified by post-hoc reconstruction (zero unexplained changes), rate 1.85% ->
+      **1.66%**; 22 context-confirmed real names added to the whitelist
+- [ ] W1.4b residual batches: genuine merged words with space-adds (`donot`->`do not`,
+      `havea`->`have a`, `Atlast`->`At last`) and whatever the next candidate review
+      admits; the residue beyond that is one-off noise (11,000+ single occurrences)
 - [ ] W2.1 `art_coverage.py`
 - [ ] W2.2 `Ingestor --images-only`
 - [ ] W2.3 extract 10 books + FF16 pages

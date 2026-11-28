@@ -11,12 +11,15 @@
        keeping one gzipped copy embedded keeps the parser and the audit in step while
        letting the cleaner run self-contained, e.g. inside the Docker image.
        proper_nouns.txt.gz mirrors tools/data/proper_nouns.txt (curated names the
-       repairs must never touch), and corpus_counts.txt.gz is the Raw-text frequency
-       map that gates OcrMisreadRepair (regenerate: tools/make_corpus_counts.py). -->
+       repairs must never touch), corpus_counts.txt.gz is the Raw-text frequency
+       map that gates OcrMisreadRepair (regenerate: tools/make_corpus_counts.py),
+       and curated_replacements.txt.gz mirrors tools/data/curated_replacements.txt
+       (the reviewed repair rows OcrCuratedRepair applies). -->
   <ItemGroup>
     <EmbeddedResource Include="Text\english_words.txt.gz" />
     <EmbeddedResource Include="Text\proper_nouns.txt.gz" />
     <EmbeddedResource Include="Text\corpus_counts.txt.gz" />
+    <EmbeddedResource Include="Text\curated_replacements.txt.gz" />
   </ItemGroup>
 
 </Project>

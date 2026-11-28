@@ -17,18 +17,22 @@ public class OcrHyphenJoinTests
     [InlineData("a magnifi- cent bow", "a magnificent bow")]
     [InlineData("the sorcer- er pulls a scimitar", "the sorcerer pulls a scimitar")]
     [InlineData("moving indepen- dently of the wind", "moving independently of the wind")]
+    [InlineData("You may con- tinue either way", "You may continue either way")]
+    [InlineData("your En- gineering Officer on board", "your Engineering Officer on board")]
+    [InlineData("the effigy im- mediately jerks its limbs", "the effigy immediately jerks its limbs")]
     public void Repair_JoinsPrinterHyphenationWhenTheJoinIsAWord(string input, string expected)
     {
         OcrHyphenJoin.Repair(input).Should().Be(expected);
     }
 
     [Theory]
-    [InlineData("a half- way house")]              // left is a word: a printed compound break
-    [InlineData("your pass- age onward")]           // left is a word: leave the break
-    [InlineData("the row- ing boat")]              // left is a word and the join is a word: still leave
+    [InlineData("a half- way house")]              // both halves are words: a printed compound break
+    [InlineData("your pass- age onward")]           // right "age" is a word: leave the break
+    [InlineData("them- selves are watching")]       // right "selves" is a word: leave the break
+    [InlineData("the row- ing boat capsizes")]       // right "ing" is a dictionary word: leave the break
     [InlineData("the brast- ulation stumbles")]    // the join is not a word: leave
     [InlineData("an Ape-Dog howls")]                // no space after the hyphen: never matched
-    [InlineData("turn to 33- 40 at once")]         // digits cannot match: exits are safe
+    [InlineData("turn to 33- 40 at once")]          // digits cannot match: exits are safe
     [InlineData("half-way through")]
     public void Repair_LeavesCompoundsAndNonWordsAlone(string input)
     {
