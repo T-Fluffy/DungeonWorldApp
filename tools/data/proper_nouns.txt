@@ -39,6 +39,11 @@
 # analysis (marrangha is FF11's plant, ziridium is FF04's mineral,
 # vidilink/vidiphone are FF15's ship systems, zplaran is FF20's).
 
+# Wave 9b: real English inflections and in-world names the
+# wordfreq list lacks (singeing = both OCR passes misread it
+# as 'singing'; Chon is FF23's snow creature; T'annum is
+# FF24's tree, already correctly spelled in the text).
+
 abail
 abates
 abjul
@@ -121,6 +126,7 @@ cernic
 chameleonite
 chameleonites
 chattermatter
+Chon
 chrabats
 clangs
 clatters
@@ -156,6 +162,7 @@ dai
 dapple
 darkwood
 darramouss
+deaden
 dematerialize
 despairingly
 despondently
@@ -240,6 +247,7 @@ grompols
 groms
 gromulan
 gronar
+grovels
 gruffly
 grus
 guardedly
@@ -373,6 +381,7 @@ necromancers
 neighing
 nekros
 neuburg
+nibbed
 nimbleness
 nippur
 northman
@@ -432,6 +441,7 @@ roue
 sandworm
 saros
 satophil
+savaging
 savak
 sawfish
 scabbards
@@ -468,6 +478,7 @@ shurrupak
 sightless
 sigils
 silverhound
+singeing
 skarlos
 skewering
 skulks
@@ -515,6 +526,7 @@ talsu
 tamal
 tangler
 tangleweed
+tappings
 telessa
 tentacled
 terryal
@@ -562,6 +574,7 @@ tumbledown
 tusked
 tuskers
 tyutchev
+T’annum
 unbolt
 unbreathing
 unbuckle
@@ -612,6 +625,7 @@ xakhas
 xakhaz
 xoroa
 yaztromo
+yelpings
 zagor
 zagoula
 zagoulan

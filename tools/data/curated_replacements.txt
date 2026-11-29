@@ -4845,3 +4845,619 @@ zrin	grin
 zyg	zag
 zyo	zoo
 zze	zee
+
+# --- Wave 9: 600-dpi re-OCR cross-referenced corrections ---
+# --- (validated: edit distance <=2, real word or stat) ---------
+Neoburs	Neuburg
+SramMiNAgB	STAMINA
+STAMINLS	STAMINA
+Alsalian	Alsatian
+Honse's	House's
+Fowers	Powers
+Crant	Grant
+STAMIKAQ	STAMINA
+STAMINAIT	STAMINA
+STAMIMAS	STAMINA
+STAMINAILO	STAMINA
+Othenvise	Otherwise
+LURGANM	LURGAN
+
+# --- Wave 9b: 600-dpi fresh-OCR window-aligned corrections ---
+# --- (two-sided anchors, span agreement, edit-distance guard) ---
+Asvpu	As you
+Credtune	creature
+Dhearf	Dhar
+Ganjess	Ganjees
+Ithits	It hits
+Lheze	these
+Lluen	turn
+aboutim	about in
+authoniby	authority
+baluomy	balcony
+cutetly	quietly
+deepinto	deep into
+dogsn’t	doesn't
+excrudating	excruciating
+fromowithin	from within
+gaciment	garment
+hitile	little
+hkely	likely
+ivwo	two
+mastos	masters
+mentand	ment and
+ontat	out at
+outof	out of
+paclicular	particular
+porlrail	portrait
+silairs	stairs
+simnilar	similar
+sitike	strike
+sorceree’s	sorcerer’s
+sraMIinNA	STAMINA
+ucxy	lucky
+vutof	out of
+wharcks	whacks
+whilethe	while the
+Babhet	Babbet
+Ceoms	Cross
+Eabbet's	Babbet's
+GROE5	GROSS
+Hcket	ticket
+RKether	Kether
+Tuosceles	Isosceles
+aszain	again
+atbenton	attention
+brutishdooking	brutish looking
+chiefaround	chief around
+contermptuously	contemptuously
+endsin	ends in
+greenhousesin	greenhouses in
+helfijet	helijet
+kepecks	kopecks
+labaratosy	laboratory
+mabbish	rubbish
+merdless	merciless
+notjust	not just
+parbcular	particular
+prociors	proctors
+resultis	result is
+shutbng	shutting
+starportin	starport in
+suspidous	suspicious
+syshms	systems
+technidans	technicians
+that'sit	that's it
+thatit	that it
+widilink	vidilink
+zporis	sports
+Alchemizls	Alchemists
+Alleyes	All eves
+Amom	Amon
+Asitis	Asis
+Cirenit	Circuit
+Creabure’s	Creatures
+Crusaderand	Crusader and
+EGYPTIAKR	EGYPTIAN
+Eeincamnation	Reincarnation
+Flangar	Hangar
+Frain	Brain
+Herp	Fer
+Jurches	lurches
+Manirapper's	Mantrapper's
+Maoo	Macro
+Mext	Next
+Moevertheless	Nevertheless
+Mormnents	Moments
+Polsoner	Poisoner
+RATITATION	RATA TION
+Reincamation	reincarnation
+Seach	beach
+Soke	Smoke
+Tomorrosy	Tomorrow
+Undemeath	Underneath
+Warnors	Warriors
+Yhen	hen
+Youu	You
+aLarwy	alarm
+acadeniic	academic
+adivities	activities
+alecady	already
+amabeur	amateur
+aped	aged
+argumentaboul	argument about
+blesding	bleeding
+blosy	blow
+bosvs	boss
+cainip	catnip
+cdanking	clanking
+chermistry	chemistry
+comcenfrate	concentrate
+comd	come
+coud	cloud
+damer	lamer
+decams	dreams
+dilemmal	dilemma
+distreszed	distressed
+ditky	dirty
+droplels	droplets
+eitherleave	either leave
+encogh	enough
+fastetully	tastefully
+fesing	fleeing
+fht	fret
+foendly	friendly
+fririous	furious
+hishead	his head
+incomigible	incorrigible
+iohead	to head
+lonight’s	tonight's
+mesting	meeting
+mustchange	must change
+nauscaling	nauseating
+noles	notes
+nvlon	nylon
+pefure	before
+pendl	penal
+premeonitions	premonitions
+properiy	properly
+refenenoe	reference
+scaaping	scraping
+seatin	seat in
+situaled	situated
+swhole	whole
+swimnm	swim
+thicd	third
+toattack	to attack
+tommorrow	tomorrow
+tooms	rooms
+toswn	town
+tumand	turn and
+vacht	yacht
+vilkin	villain
+villaing	villains
+villin	villain
+visice	voice
+vver	over
+waterand	water and
+whatis	what is
+Arlast	At last
+Elemendtal’s	Elemental’s
+Fnoughl	Enough
+Lueck	LUCK
+Porlune	Fortune
+Toannot	I cannot
+Tritsl	Tribal
+buildmg	building
+bwisling	twisting
+cotlasses	cutlasses
+deaswn	drawn
+figtht	fight
+freacherons	treacherous
+frighbemed	frightened
+garnble	gamble
+growvls	growls
+iwelf	self
+memenl	moment
+miylt	might
+mnarked	marked
+ocfore	before
+sloswly	slowly
+sulstract	subtract
+surniunded	surrounded
+throwigh	through
+unharined	unharmed
+voumust	you must
+vournose	your nose
+BMoichi	Moichi
+Chuickly	Quickly
+Enhghtenment	Enlightenment
+Erzken’s	Kraken’s
+GHIKOME	SHIKOME
+Hasvkawa	Hasekawa
+Hyer	Heer
+IMoans	moans
+Iethreshes	It threshes
+Karumijulsu	Karumijutsu
+Kihel	Kihei
+Kizng	Kiang
+Leuly	truly
+Luomes	comes
+Meichd	Moichi
+Pitof	Pit of
+Sarmuarai	Samurai
+Sger	tiger
+Shikeme	Shikome
+Shogon's	Shogun's
+Shugun’s	Shogun's
+Smging	Singing
+TOOTHELD	TOOTHED
+Teould	I could
+Tlasekawa	Hasekawa
+Tsietsing	Tsietsin
+acceptthis	accept this
+aiiention	attention
+allecting	affecting
+arcaccurate	arc accurate
+atenhion	attention
+bnmediately	immediately
+brimze	bronze
+chatches	clutches
+comidors	corridors
+emnall	small
+execistes	executes
+floabng	floating
+fzken	taken
+gisanlic	gigantic
+hambers	lumbers
+helinet	helmet
+himsall	himself
+horiles	hurtles
+imialice	malice
+infoils	into its
+jeecingly	jeeringly
+lalsu	Tatsu
+lirnestone	limestone
+livou	If you
+lkiru	Ikiru
+lowval	loyal
+lusked	tusked
+mscrutable	inscrutable
+pathwhich	path which
+rident’s	trident’s
+rothng	rotting
+s8ll	still
+sTaMminNa	STAMINA
+sivord	sword
+slatuc	statue
+srasina	STAMINA
+ssvimming	swimming
+swhen	when
+talomed	taloned
+toinvestigate	to investigate
+tolife	to life
+umiil	until
+upsireamand	upstream and
+upsvard	upward
+yourlegs	your legs
+A2ee	Adventure
+Batsinto	Bats into
+Bonecrisher	Bonecrusher
+Frialmaster	Trialmaster
+Indesperation	In desperation
+Thevil	Devil
+Tqunction	T junction
+Trialinaster	Trialmaster
+aronndg	around
+aveld	avoid
+beltand	belt and
+broadsweord	broadsword
+broughtinto	brought into
+butitis	but itis
+cecape	escape
+chitching	clutching
+combnoes	combines
+cxecube	execute
+dismemberued	dismembered
+dosvn	down
+dreadifol	dreadful
+durmg	during
+fuall	full
+gircctly	directly
+gquizzically	quizzically
+miterest	interest
+mscription	inscription
+muwement	movement
+nestbya	nest by a
+orcollapses	or collapses
+petish'in	perish in
+siirvive	survive
+spithng	spitting
+ssword	sword
+swithout	without
+thatha	that he
+to2	to 2
+tomormow’s	tomorrow's
+totalis	total is
+unnsl	tunnel
+unwane	unwary
+vigoronshy	vigorously
+whiohad	who had
+withoutit	without it
+wncork	uncork
+youar	your
+yvour	your
+Adlen	Alien
+Antifrecse	Antifreeze
+Bleodhawk	Bloodhawk
+Chion	Chon
+Krsken's	Kraken's
+Moedidas	Mordidas
+Qurlittle	Our little
+SK1LE	SKILL
+afterleaving	after leaving
+anvithing	anything
+bvwone	bygone
+drawshing	drawstring
+ebvicusly	obviously
+espedally	especially
+forestshrouded	forest shrouded
+friendbr	friendly
+herlast	her last
+manosuyres	manoeuvres
+menadng	menacing
+nomatter	no matter
+pusaling	puzzling
+reluens	returns
+slaluette	statuette
+srnell	smell
+strefiched	stretched
+svoman	woman
+thenit	then it
+unsventiul	uneventful
+vourselfbe	yourself be
+wouonded	wounded
+Calleykeep	Galleykeep
+Gualleykeep	Galleykeep
+aclien	action
+impessibie	impossible
+leftand	left and
+mterrupted	interrupted
+stTaAMINA	STAMINA
+youmay	you may
+Advertture	Adventure
+Aesh	flesh
+Asthey	As they
+Asvou	As you
+Cheabats	Chrabats
+Chuarter	Quarter
+Dhyarf	Dhar
+Dwarl’s	Dwarf's
+Hgures	figures
+Iivou	If you
+LLURCHER	LURCHER
+Meuburg	Neuburg
+Nakhaz	Xakhaz
+SWONISmen	swordsmen
+Sause	cause
+Senyakhae	Senyakhaz
+Shekisses	She kisses
+Shest	Sheet
+Skaros	Skarlos
+Sutters	utters
+Thaoldur's	Tholdur's
+Theldur	Tholdur
+Tuminous	luminous
+Tzir	Tier
+Unwithngly	Unwittingly
+WEAPT	WEAPON
+Yhat	What
+Zoor	floor
+addibon	addition
+alechol	alcohol
+alomy	along
+aments	filaments
+anieroom	anteroom
+arate	crate
+arnmund	around
+atiracting	attracting
+atternpting	attempting
+beauhifully	beautifully
+bitterdy	bitterly
+brecee	breeze
+brving	trying
+calolate	calculate
+carthenware	earthenware
+chuming	churning
+comiact	contact
+commidor	corridor
+corled	curled
+courivard	courtyard
+depraves	depraved
+difficali	difficult
+dlusory	illusory
+doorand	door and
+doos	door
+downsvards	downwards
+ejecls	ejects
+enormens	enormous
+eorion	POTION
+erwds	ends
+evesight	eyesight
+ezpon	weapon
+ferodous	ferocious
+flagstomes	flagstones
+flalang	flaking
+follinwed	followed
+forthevith	forthwith
+frue	true
+fumace	furnace
+gifl	gift
+gmiesome	gruesome
+grosely	grossly
+heas	head
+hovenng	hovering
+hurtes	hurtles
+idss	idea
+iik	silk
+intercepl	intercept
+ithears	it bears
+ithere	it here
+keoks	looks
+lfvou	If you
+lzst	last
+mamey	money
+mck	sick
+mindlescly	mindlessly
+mvestigate	investigate
+mvine	ravine
+nammow	narrow
+nextcorner	next corner
+nthe	in the
+obliped	obliged
+oppoeste	opposite
+pasy	easy
+pegwed	pegged
+peruliarly	peculiarly
+pirls	girls
+plirwing	plowing
+porizl	portal
+rarden	garden
+restof	rest of
+scle	sole
+sguiniing	squinting
+slair	stair
+spedal	special
+stainvay	stairway
+stancd	stand
+subfle	subtle
+tesling	feeling
+threepronged	three pronged
+tinwn	town
+tmes	times
+tooches	touches
+tootstops	footsteps
+turhip	turnip
+turmel	tunnel
+upswards	upwards
+vimces	vices
+whele	whole
+youu	your
+zaeden	garden
+zzen	seen
+Darkewood	Darkwood
+Darlowood	Darkwood
+Enosws	knows
+Fazaak	Razaak
+Florses	Horses
+Helleat's	Hellcat's
+Itthen	It then
+Iycan	lycan
+Mirewaler	Mirewater
+Razask	Razaak
+S5ymm	Symm
+Strengthis	Strength is
+Tsort	I sort
+Yartrome's	Yaztromo's
+apnbush	ambush
+aslity	agility
+buthave	but have
+furtrapper	fur trapper
+mstil	instil
+nnties	unties
+pression	expression
+ratfiesnakes	rattlesnakes
+ski1LL	SKILL
+srmedl	smell
+suoits	suits
+thedl	theft
+tointerject	to interject
+tojoin	to join
+uncontrelfably	uncontrollably
+yourselfina	yourself in a
+zcond	second
+Calchman	Catchman
+Chromagraph	Chronograph
+Comlerm	ComTerm
+Cromulan	Gromulan
+Eghts	lights
+Enis	Ents
+Faza	Plaza
+Fxeel	Excel
+GromP'ol	GromPol
+Gromes	Groms
+Sibverhound	Silverhound
+Silverheund	Silverhound
+Tuli	Julio
+airdess	airless
+amund	around
+ashing	flashing
+asmall	a small
+badk	back
+canfion	cannon
+cnminals	criminals
+comnect	connect
+conveved	conveyed
+damour	clamour
+drouit	droit
+eatand	eat and
+flavonred	flavoured
+fusta	just a
+galaxoyr	galaxy
+gunand	gun and
+icllow	follow
+intercepled	intercepted
+logneal	logical
+modernin	modern in
+morthemn	northern
+nowrth	north
+phammet	plummet
+reacha	reach a
+rescme	rescue
+scli	self
+somie	some
+stapping	stopping
+sttended	attended
+thelt	theft
+tirthe	to the
+vouwr	your
+youare	you are
+yruess	guess
+Atffen	Affen
+Hoatzn	Hoatzin
+Ishima's	Ishira’s
+Ishita’s	Ishira’s
+Ishitra's	Ishira's
+Itishard	It is hard
+Tshtra	Ishira
+asuzlly	usually
+bloodthinety	bloodthirsty
+bodore	before
+dentsen	denizen
+dvilized	civilized
+emongh	enough
+frosyns	frowns
+halfleft	half left
+itdives	it dives
+keepiis	keep is
+lievienant	lieutenant
+lshira	Ishira
+mfected	infected
+msignia	insignia
+noxdows	noxious
+omgue	tongue
+overnsome	overcome
+questis	quest is
+reahiee	realize
+rowEeR	POWER
+rowWER	POWER
+seoomds	seconds
+siraster	sinister
+swprising	surprising
+turmels	tunnels
+turnmel	tunnel
+whowere	who were
+winmver	winner
+withinit	within it
+wrmg	wrong
+yvoumust	you must
+yvowhave	you have
+
+# --- Wave 9b addendum: dictionary-noise families -------------------
+# --- wordfreq's web list had absorbed OCR misreads as 'words':   ---
+# --- tum 99x 'Turn to NNN', vou 41x 'you', bere, Bim, ap-phrases. ---
+# --- Removed from english_words.txt; lowercase vou/tum auto-     ---
+# --- repair via the frequency rule, the rest are curated here.    ---
+Tum	Turn
+tum	turn
+Vou	you
+VOU	you
+bere	here
+Bim	him
+conjure ap	conjure up
+pick ap	pick up
+catch ap	catch up
+wells ap	wells up
+swim ap	swim up
+Tum fu	Turn to
+Turn fu	Turn to
+sta rships	starships
