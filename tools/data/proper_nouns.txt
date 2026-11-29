@@ -35,6 +35,10 @@
 # (dilibrium is FF04's fuel crystal, glowstone is FF24's tunnel
 # lights, splashings is real English below the frequency floor).
 
+# Wave 8a: real words and in-world terms from the top-30 residue
+# analysis (marrangha is FF11's plant, ziridium is FF04's mineral,
+# vidilink/vidiphone are FF15's ship systems, zplaran is FF20's).
+
 abail
 abates
 abjul
@@ -341,7 +345,9 @@ marad
 marcher
 marketeer
 marr
+marrangha
 martu
+medikits
 medlar
 mehita
 merchantman
@@ -433,6 +439,7 @@ scabrok
 scampers
 scimitars
 scorches
+scornfully
 scowls
 scrabbles
 scraggy
@@ -485,6 +492,7 @@ spriggans
 squelching
 squinn
 squirms
+starcruiser
 stardate
 starport
 stencilled
@@ -531,6 +539,7 @@ tkiru
 toadman
 toadmen
 toecaps
+togas
 tooki
 toolfish
 toroid
@@ -567,6 +576,7 @@ unlatch
 unnerve
 unnerves
 unshackle
+unsheathe
 unshielded
 unsteady
 unstopper
@@ -579,6 +589,8 @@ vacantly
 vandervecken
 vaporous
 vatos
+vidilink
+vidiphone
 villians
 viodblad
 visiphone
@@ -607,3 +619,5 @@ zanbar
 zark
 zera
 zharradan
+ziridium
+zplaran
