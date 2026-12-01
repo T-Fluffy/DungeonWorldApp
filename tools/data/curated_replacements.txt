@@ -5797,7 +5797,6 @@ before the fight. Turn to 36a	before the fight. Turn to 361
 4-6, horn to 18g	4-6, turn to 189
 Ln fo 2g	turn to 29
 If you win, turn to 2a	If you win, turn to 212
-the helmet (turn to 1a)	the helmet (turn to 111)
 ignore you. Turn to 2a	ignore you. Turn to 22
 Lucky, turn to5	Lucky, turn to 5
 wish 1a be	wish to be
@@ -5805,13 +5804,13 @@ wish 1a be	wish to be
 # --- Wave 10h: fresh-page exit/stat display fixes ---------------------
 # --- verified against durable 600-dpi transcripts; graph fields remain ---
 # --- unchanged by design.                                               ---
-fight {turn to 1a)	fight {turn to 16)
+fight {turn to 1a	fight {turn to 16
 you are Unlucky, turn to 7a	you are Unlucky, turn to 72
 turn tn 18g	turn to 184
-press onwards [turn to 28g)	press onwards [turn to 285)
+press onwards [turn to 28g	press onwards [turn to 285
 If not, buen to 18g	If not, turn to 184
 your SO's SKILL, turn to 25a	your SO's SKILL, turn to 251
-gate (Hirn to g7)	gate (turn to 97)
+gate (Hirn to g7	gate (turn to 97
 Clog Street, turn 7a	Clog Street, turn to 216
 innkeeper, turn to 27a	innkeeper, turn to 270
 If you have, turn to 20a	If you have, turn to 294
@@ -7068,3 +7067,6 @@ tocast	to cast
 highin	high in
 Youshout	You shout
 thathe	that he
+
+# --- Wave 10p: punctuation-boundary fixes for curated regex rows ---
+# --- Sources stop before the non-word closing parenthesis so \b can fire.

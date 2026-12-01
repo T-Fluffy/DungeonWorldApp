@@ -27,7 +27,6 @@ FF02 Citadel of Chaos	1	possibihifies	uld even be a nomad. seeking shelter for t
 FF02 Citadel of Chaos	1	muefiled	he gates. Two lanterns bum on either side of the portcullis. You hear muefiled grunting as you approach, and two rms-shape creatures step forward, O	NO_CANDIDATE	
 FF02 Citadel of Chaos	1	powsthal	ature with the head of a doy and the body of a great ape, flexing its powsthal atms, Ths opposite number is indeed ils apposite, with the head of an	NO_CANDIDATE	
 FF02 Citadel of Chaos	8	eritrance	 some distance away from you, allowing you to mn io the Citadel's man eritrance. Turn to 218,	NO_CANDIDATE	
-FF02 Citadel of Chaos	11	1a	ve none of these, you will have to draw your sword and fight {turn to 1a).	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF02 Citadel of Chaos	13	scoofing	lenty of activity. Three ugly old women with long noses and chins are scoofing around the room — which seems to be a kitchen of some sort — taking v	CANDIDATES: scoffing(0), scooping(0), scooting(0)	
 FF02 Citadel of Chaos	15	Ttowall	 Tn a future combat, you may use this dagger to throw at an opponent. Ttowall automatically inflict = stamina points of damage without the need to 	NO_CANDIDATE	
 FF02 Citadel of Chaos	15	Atfuck	cally inflict = stamina points of damage without the need to roll for Atfuck strength. But you may ise it only once, You pul the dagger into your	NO_CANDIDATE	
@@ -260,7 +259,6 @@ FF02 Citadel of Chaos	374	voursel	ora CLAWBE CLAWBEAST laughs dire. Will you Dra
 FF02 Citadel of Chaos	375	lanjees	 listing of all sorts of creatures. Will you {urn bo the section on: {lanjees? Turn 1063	NO_CANDIDATE	
 FF02 Citadel of Chaos	377	Iurmioazz	 up and concentrate, What wall your next attack be? A Weakness Spell? Iurmioazz	NO_CANDIDATE	
 FF02 Citadel of Chaos	378	ibunbl	onument, which will provide shelter, You leap forward and duck behind ibunbl the arrows cease, Turn to 209.	NO_CANDIDATE	
-FF02 Citadel of Chaos	382	28g	hey calm down and stare at you. You may either press onwards [turn to 28g), or talk to them (fom io	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF02 Citadel of Chaos	383	Carjees	from your Spells), He tells you he was beaten about the head by cruel Carjees, v who delight in thuggery- You bring the conversation round to the g	NO_CANDIDATE	
 FF02 Citadel of Chaos	385	Runestones	freshing. Then they invite you to join in their games. Will you play: Runestones? Turn to 27H Six Pick? Turntoi7i	NO_CANDIDATE	
 FF02 Citadel of Chaos	385	27H	invite you to join in their games. Will you play: Runestones? Turn to 27H Six Pick? Turntoi7i	DIGIT_JUNK (stat/reference mixed letters and digits)	
@@ -362,7 +360,6 @@ FF04 Starship Traveller	319	demur	ll you assign your Engineering Officer to her 
 FF04 Starship Traveller	323	YOUF	tal, and you must deduct 3 points from either YOU WEAPONS STRENGTH OF YOUF SHIELDS score,	CANDIDATES: you(45549), your(14165), yous(32)	
 FF04 Starship Traveller	326	mspect	he smells unpleasant. You rock him backwards into his chair while you mspect the computer console. As you do so, his eyes flick open! The three of	CANDIDATES: aspect(2)	
 FF04 Starship Traveller	329	Hisimage	lf as Com- mander Domm, head of the space navy on the planet Dar-Vil. Hisimage flicks up on the screen. He is humanoid in shape although somewhat gr	NO_CANDIDATE	
-FF04 Starship Traveller	331	Hirn	e on its surface, Would you like to beam down anyway to invest- gate (Hirn to g7) or ignore this planet and proceed towards another (turn to 104	CANDIDATES: him(1998), horn(65), hire(20)	
 FF04 Starship Traveller	333	fernale	s a multi-coloured tunic and introduces herself - she appears to be a fernale — as Dilane, Extra-Terrestrial Communications Officer of the planet M	CANDIDATES: fernald(0), ferndale(0)	
 FF04 Starship Traveller	334	jabberings	ange you cannot miss, and the creature slumps over its table. Excited jabberings at the door indicate that you have been observed and whatever was wat	CANDIDATES: jabbering(0)	
 FF04 Starship Traveller	342	sgiLL	t you have chosen to fight against the Roll two dice, Add the alien's sgiLL score to the roll, The resulting total is the alien's Attack Strength	CANDIDATES: skill(1476), still(682), shill(22)	
