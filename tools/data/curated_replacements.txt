@@ -1535,7 +1535,6 @@ disinlegrate	disintegrate
 oocupied	occupied
 anbiseptic	antiseptic
 filkering	filtering
-glasshouses	glasshouse
 atate	state
 safeby	safely
 Paszed	passed
@@ -2231,7 +2230,6 @@ kalana	katana
 bunds	bends
 casy	cast
 lloeds	lloyds
-thwacks	thwack
 prsoner	prisoner
 unceremoniousky	unceremoniously
 pursuil	pursuit
@@ -2334,7 +2332,6 @@ burf	burn
 orate	crate
 crafled	crafted
 musually	mutually
-fletched	fletcher
 gpirits	spirits
 shyman	shaman
 dissalve	dissolve
@@ -2614,7 +2611,6 @@ nivers	rivers
 assails	assail
 walet	wallet
 pariially	partially
-quietens	quieten
 slighlly	slightly
 Mekros	metros
 elarm	alarm
@@ -4163,7 +4159,6 @@ Trumble	tremble
 Tummaging	rummaging
 Tvice	twice
 Twenky	twenty
-VDU	vou
 ViM1	vim
 Viadimir	vladimir
 Vilriol	vitriol
@@ -4179,7 +4174,6 @@ Yision	vision
 Yoro	yor
 Zarks	marks
 ZeTo	zero
-ZipCars	zipcar
 ZipUar	zipcar
 Zloom	gloom
 Zppears	appears
@@ -5461,3 +5455,1616 @@ swim ap	swim up
 Tum fu	Turn to
 Turn fu	Turn to
 sta rships	starships
+
+# --- Wave 10a: phrase-scoped + uniform digit-garble fixes -------------
+# --- every row verified per-occurrence against its context.        ---
+# --- youl was 33x 'you' + 2x 'your' (phrase rows win by length);    ---
+# --- mest splits meet/must/mate; Fle splits He/File; 2nd is 'and'    ---
+# --- but '2nd Avenue' is real print; digit confusions 1<->I, 5<->S,  ---
+# --- 0<->O, 2<->A verified uniform (a5/s0/2s/4s/15a/...). Exit-number ---
+# --- garbles (1a, 7a, 18g, 28g, T1, 1G...) deferred to fresh pages. ---
+a5	as
+s0	so
+2s	as
+4s	As
+1am	I am
+t0	to
+0r	or
+2t	at
+500m	soon
+5TAMINA	STAMINA
+1STAMINA	1 STAMINA
+SK1LL	SKILL
+SKILL7	SKILL 7
+15a	is a
+5cope	Scope
+Fach	Each
+COMBATBONUSO	COMBAT BONUS 0
+youl	you
+Youl	You
+in youl backpack	in your backpack
+and youl velocity	and your velocity
+and vou show	and you show
+dulled vou sword	dulled your sword
+know vou spell	know your spell
+vou Way	your way
+wrap vou coal	wrap your coat
+Do vou	Do you
+missing mest	missing mate
+to mest Mrs	to meet Mrs
+you mest the owner	you meet the owner
+you mest Test	you must Test
+to mest the shopkeeper's	to meet the shopkeeper's
+to mest your	to meet your
+You mest fight all four	You must fight all four
+to mest him in the dream	to meet him in the dream
+then Mest me	then Meet me
+Fle takes the money	He takes the money
+Fle gathers	He gathers
+Fle gives	He gives
+Fle is a lithe	He is a lithe
+Fle is scattered	He is scattered
+Computer Fle Centre	Computer File Centre
+2nd you look round	and you look round
+climb them 2nd find	climb them and find
+coin 2nd a	coin and a
+day 2nd then	day and then
+grand 2nd rigorously	grand and rigorously
+left 2nd arms	left and arms
+tunnel 2nd to your	tunnel and to your
+yours, 2nd vice versa	yours, and vice versa
+thick 2nd hairy	thick and hairy
+2s the Orc	As the Orc
+2s you step into the gloomy	As you step into the gloomy
+manage 1a reach	manage to reach
+Wish 1a be	Wish to be
+proceed 1a the	proceed to the
+continues 1a fly	continues to fly
+is 1a.or less	is 12 or less
+in 2a wood	in a wood
+at 2a moment's	at a moment's
+of 2a lon's	of a lion's
+It 3s the	It is the
+It 3s totally	It is totally
+attention 3s immediately	attention is immediately
+Tt 3s fletcher with	It is fletched with
+find Sat 3s soon	find that as soon
+your 1D	your ID
+SKILL 1D	SKILL 10
+in a2 mad frenzy	in a mad frenzy
+slow down a2 you	slow down as you
+on you a8 you pass	on you as you pass
+a8 You progress	as you progress
+as tall a8 Yaztromo's	as tall as Yaztromo's
+1E you opt	If you opt
+worth 9g Gold	worth 9 Gold
+2ll the way back	all the way back
+and 2ll is calm	and all is calm
+your 50s skill	your SO's skill
+your 50s SKILL	your SO's SKILL
+and 5c wheels	and he wheels
+Galac- 5c Ents	Galactic Ents
+hammer- m2 sound	hammering sound
+
+# --- Wave 10b: uniform 4+-occurrence forms ----------------------------
+# --- wvour=your, ium=turn (exit soup), doorin, drcle, yoursword,   ---
+# --- cormdor, mformation, dothes, yourselfin, homibly - all        ---
+# --- verified uniform per occurrence.                               ---
+wvour	your
+ium	turn
+doorin	door in
+drcle	circle
+yoursword	your sword
+cormdor	corridor
+mformation	information
+dothes	clothes
+yourselfin	yourself in
+homibly	horribly
+
+# --- Wave 10c: the 3-occurrence tier -------------------------------
+# --- vestigate/miormation/tosvards/ophon/isnot/mner/corndor/...     ---
+# --- all uniform per occurrence; 'acceler gates' is 'accelerates'    ---
+# --- split; the tunate rows repair an OCR-doubled hyphen split.    ---
+vestigate	investigate
+miormation	information
+tosvards	towards
+ophon	option
+isnot	is not
+mner	inner
+corndor	corridor
+openit	open it
+whichis	which is
+acceler	accelerate
+amived	arrived
+orequal	or equal
+svhich	which
+shghtly	slightly
+gogeles	goggles
+overa	over a
+allacks	attacks
+amows	arrows
+direchon	direction
+litby	lit by
+acceler gates	accelerates
+unfortunate- tunate	unfortunate
+unfoe- tunate	unfortunate
+
+# --- Wave 10d: the 2-occurrence tier, full per-occurrence review ----
+# --- Uniform garbles (5x11=SKILL, Madnd=Madrid, nchly=richly,      ---
+# --- Crvium=Orvium, oxvorn/oxveen=oxygen, Tahsman=Talisman,        ---
+# --- Yastromo=Yaztromo, Borris/Symum=Borri/Symm...), phrase rows   ---
+# --- for hyphen-gap and space-split repairs. Deferred to the agent  ---
+# --- pass: leratsu, Gwe, drole, flurn, 8B, and the exit-number      ---
+# --- garbles (fresh pages pending).                                ---
+Balthuos	Balthus
+vourselfin	yourself in
+Ulusion	Illusion
+exatedly	excitedly
+mjuring	injuring
+deleal	defeat
+Thisisa	This is a
+Mlusion	Illusion
+cveniually	eventually
+Chitside	Outside
+Shength	Strength
+authonty	authority
+msects	insects
+mtruder	intruder
+amoment	a moment
+talland	tall and
+putitin	put it in
+Linlucky	Unlucky
+GEANNIT	GRANNIT
+Gonehong	Gonchong
+sg1LL	SKILL
+yourolla	you roll a
+omately	ornately
+THusion	Illusion
+higuid	liquid
+Atheck	Attack
+Atfock	Attack
+comida	corridor
+Asifin	As if in
+dilibrum	dilibrium
+hutand	hut and
+Tean’t	I can’t
+noreply	no reply
+2STAMINA	2 STAMINA
+itinstead	it instead
+haven’talready	haven’t already
+to193	to 193
+itequals	it equals
+to9	to 9
+5till	Still
+pointif	point if
+nveted	riveted
+THunction	T-junction
+Tjunction	T-junction
+cormdors	corridors
+mteresting	interesting
+combinue	continue
+slipinto	slip into
+oxveen	oxygen
+bitand	bit and
+outot	out of
+gethng	getting
+chairin	chair in
+Chutside	Outside
+Chueen	Queen
+restand	rest and
+vichms	victims
+culside	outside
+ellorls	efforts
+evervihing	everything
+mcident	incident
+s6ll	still
+poing	going
+5x11	SKILL
+withouta	without a
+sx1iL	SKILL
+secunty	security
+STAMINASR	STAMINA
+STAMINADG	STAMINA
+4o	40
+patrolis	patrol is
+bollom	bottom
+Sawtish	Sawfish
+yourleg	your leg
+miroduces	introduces
+Toollish	Toolfish
+inveshgate	investigate
+sumender	surrender
+sietsin	Tsietsin
+Tkiro	Ikiru
+EOKURO	ROKURO
+againsta	against a
+yvoursell	yourself
+1k	It
+ozken	oaken
+Eyujutsu	Kyujutsu
+Flonour	Honour
+Uvou	If you
+tovour	to your
+caphve	captive
+Muoichi	Moichi
+Bloichi	Moichi
+nosinls	nostrils
+outinto	out into
+bventy	twenty
+youroll	you roll
+Sukumyil	Sukumyvit
+Karpssean	Karossean
+ARMOUR1z	ARMOUR 12
+STAMINAGQ	STAMINA
+MYRMIDOMN	MYRMIDON
+Fornow	For now
+500n	soon
+Adzenlure	Adventure
+Tahsman	Talisman
+2re	are
+permed	penned
+curs	cursing
+Tholdor	Tholdur
+1tis	It is
+refums	returns
+Allanss	Allansia
+Allansa	Allansia
+Gargants	Gargantis
+s4ll	still
+tomove	to move
+Yastromo	Yaztromo
+toride	to ride
+Eboured	laboured
+Borris	Borri
+Symum	Symm
+msane	insane
+ETAMIMNA	STAMINA
+nchly	richly
+Crvium	Orvium
+oxvorn	oxygen
+Madnd	Madrid
+Tsivtsin’s	Tsietsin’s
+sramin a	STAMINA
+bis litonly by your torch	It is lit only by your torch
+Yaztro- mo	Yaztromo
+dilib- rium	dilibrium
+dilib- riutn	dilibrium
+op ator	operator
+Gener ator	Generator
+ambu- lance	ambulance
+ambu- Ence	ambulance
+nee- vously	nervously
+nes vously	nervously
+parbicu- early	particularly
+parbicu- try	particularly
+2ome- thing	something
+orig nally	originally
+you nally find	you finally find
+sk11.L and love	SKILL and Luck
+sk11.Land 2	SKILL and 2
+Tsiet- sin	Tsietsin
+Ankylo- saurus	Ankylosaurus
+im mediately	immediately
+ignom nious	ignominious
+ignom:- nious	ignominious
+of the z=rden	of the garden
+satisfac tion	satisfaction
+satisfac- Son	satisfaction
+investiga- Son	investigation
+investiga- tons	investigations
+the Intercep behind	the Interceptor behind
+
+# --- Wave 10e: damage-row removal + rekeyed forms ---------------------
+# --- VDU->vou and fletched->fletcher were wave-7 agent rows that    ---
+# --- broke correct text (FF04's VDU, 'fletched with eagle feathers');---
+# --- dead \b patterns rekeyed; straight-apostrophe duplicates added; ---
+# --- phrase rows rekeyed to the raw-garbage forms the single pass    ---
+# --- actually sees (second curated pass now completes the unblocked).---
+Yom mest high	You must fight
+rden	garden
+vouand	you and
+allack	attack
+allacked	attacked
+Tt 3s fletched with	It is fletched with
+# --- Wave 10e addendum: straight-apostrophe duplicates (the applier
+# --- is form-sensitive; both curly and straight spellings occur). ---
+Tean't	I can't
+haven'talready	haven't already
+Tsivtsin's	Tsietsin's
+
+# --- Wave 10f: verified stragglers -------------------------------------
+# --- Poomchukker (FF08 wizard), Atits=At its, Soth=Both,            ---
+# --- Scence=Science Officer, Ener splits know/energy.               ---
+Poomchuk- ker	Poomchukker
+Atits	At its
+Soth	Both
+Scence	Science
+Ener who	know who
+Ener Blast	Energy Blast
+
+# --- Wave 10g: exit-garble display fixes, targets verified by the     ---
+# --- section's own References or a clean re-read echo in the raw.     ---
+# --- Phrase-scoped: the same garbled form maps to different numbers ---
+# --- per book (36a->369 FF02, 361 FF28). Graph untouched by design.  ---
+continue flurn le 7g	continue (turn to 79)
+barn bo 8g	turn to 89
+horn bo 20g	turn to 209
+Otherwise tom to 8a	Otherwise turn to 82
+Turn fir 20g	Turn to 209
+cannot see him. Turn to 36a	cannot see him. Turn to 369
+before the fight. Turn to 36a	before the fight. Turn to 361
+4-6, turn (fo 18g	4-6, turn to 189
+4-6, horn to 18g	4-6, turn to 189
+Ln fo 2g	turn to 29
+If you win, turn to 2a	If you win, turn to 212
+the helmet (turn to 1a)	the helmet (turn to 111)
+ignore you. Turn to 2a	ignore you. Turn to 22
+Lucky, turn to5	Lucky, turn to 5
+wish 1a be	wish to be
+
+# --- Wave 10h: fresh-page exit/stat display fixes ---------------------
+# --- verified against durable 600-dpi transcripts; graph fields remain ---
+# --- unchanged by design.                                               ---
+fight {turn to 1a)	fight {turn to 16)
+you are Unlucky, turn to 7a	you are Unlucky, turn to 72
+turn tn 18g	turn to 184
+press onwards [turn to 28g)	press onwards [turn to 285)
+If not, buen to 18g	If not, turn to 184
+your SO's SKILL, turn to 25a	your SO's SKILL, turn to 251
+gate (Hirn to g7)	gate (turn to 97)
+Clog Street, turn 7a	Clog Street, turn to 216
+innkeeper, turn to 27a	innkeeper, turn to 270
+If you have, turn to 20a	If you have, turn to 294
+One or two Amulets? Turntoy	One or two Amulets? Turn to 194
+If you are Unlucky, turn to 20a	If you are Unlucky, turn to 299
+last junction, turn to 25a	last junction, turn to 250
+open the bottle, wm to 18g	open the bottle, turn to 184
+DAL-ONI SKILL 10 STAMINA 1a	DAL-ONI SKILL 10 STAMINA 10
+Tom to 9g	Turn to 99
+
+# --- Wave 10h: fresh-page exit/stat display fixes ---------------------
+# --- verified against durable 600-dpi transcripts; graph fields remain ---
+# --- unchanged by design.                                               ---
+If do not know which ones bo pall, turn to 2g	If do not know which ones to pull, turn to 291
+has ended it begins to self-destruct. Turn toyz	has ended it begins to self-destruct. Turn to 72
+
+# --- Wave 10i: singleton corrections independently confirmed by the ---
+# --- fresh 600-dpi page OCR at every worksheet occurrence; replacements ---
+# --- are all in the trusted dictionary/proper-noun lists.             ---
+gpporunity	opportunity
+dofenoe	defence
+doorleads	door leads
+baleimy	balcony
+mustbe	must be
+wnsuccesstul	unsuccessful
+rth	mouth
+yourmind	your mind
+enwerge	emerge
+downwardslike	downwards like
+aleather	a leather
+knony	know
+exclanmes	exclaims
+EXZMEne	examine
+fowands	towards
+dizmaved	dismayed
+peisitions	positions
+farcoener	far corner
+twistsand	twists and
+yourarm	your arm
+oLik	out
+tooisleps	footsteps
+lastmemory	last memory
+ligmd	liquid
+follonag	following
+rightup	right up
+Hghtens	tightens
+cocalure	creature
+ilscl	itself
+fleatmg	floating
+teclh	teeth
+ENOTMOoUE	ENORMOUS
+Youchance	You chance
+onils	on its
+Calacoem	Calacorm
+vouTt	your
+nobmuch	not much
+handkerchict	handkerchief
+saysthelast	says the last
+atiyms	atoms
+pulllong	pull long
+metodo	me to do
+yourlocker	your locker
+retemm	return
+Yotirs	Yours
+unhapaly	unhappily
+acddentally	accidentally
+svarehouse	warehouse
+aronmd	around
+itsqueals	it squeals
+Federabiom	Federation
+pozacss	possess
+chaguie	cheque
+Hebegins	He begins
+oiztol	pistol
+Feturmng	Returning
+YWith	With
+immoriz	immortal
+iterns	items
+vidinesws	vidinews
+kopedks	kopecks
+shipand	ship and
+prowdamity	proximity
+saibbling	scribbling
+noteven	not even
+Egyplian	Egyptian
+spomg	spring
+THATNSAW	CHAINSAW
+toase	to use
+shoulderand	shoulder and
+eripping	gripping
+crosvd	crowd
+electnomic	electronic
+sguane	SQUARE
+thiscould	this could
+HTAMIMA	STAMINA
+anote	a note
+SKILLDG	SKILL
+polsteps	footsteps
+gratetulif	grateful if
+Thegun	The gun
+penciland	pencil and
+fromtall	front all
+Strimgth	Strength
+sxiLLg	SKILL
+AtRpPor	AIRPORT
+lrampolines	trampolines
+Stremgih	Strength
+anoxpos	an exposé
+skitLg	SKILL
+STAMIKAS	STAMINA
+catcha	catch a
+senice	senior
+onedie	one die
+thak	that
+forsome	for some
+conese	course
+farniliar	familiar
+ofall	of all
+Freryy	Energy
+cinous	circus
+comternptucus	contemptuous
+eliecis	effects
+Unfort	Unfortunately
+lnow	know
+Carmnage	Carnage
+Youlisten	You listen
+mendmg	mending
+REIMCARNATION	REINCARNATION
+STAMINAILZ	STAMINA
+Poeoers	Powers
+centmetre	centimetre
+superherois	superhero is
+MAMNTRATPER	MANTRAPPER
+empiv	empty
+anotheraddress	another address
+deverly	cleverly
+Chiel	Chief
+Cockrail	Cocktail
+boaed	board
+taxding	taxiing
+Mumuny	Mummy
+enorning	morning
+rolates	rotates
+mstanily	instantly
+advennme	adventure
+youcrush	you crush
+Borerfizh	Borerfish
+DEAGOXN	DRAGON
+contimoe	continue
+justahead	just ahead
+scalteeed	scattered
+alomyg	along
+reduoces	reduces
+willnever	will never
+shinald	should
+garmovies	gargoyles
+Tealine	realize
+Bemuised	Bemused
+comscionsness	consciousness
+sepamie	separate
+Scorpiorn	Scorpion
+niocmial	normal
+dinvnstream	downstream
+Pohon	Potion
+Swittstinger	Swiftstinger
+Sawhsh	Sawfish
+woorsef	yourself
+fashum	fashion
+smallestorack	smallest crack
+Skeletims	skeletons
+vourleg	your leg
+growsintoa	grows into a
+pnicon	prison
+wakirzashi	wakizashi
+shorbsword	shortsword
+thatare	that are
+RBokuro	Rokuro
+lIndead	Undead
+orless	or less
+Youmust	You must
+fightthe	fight the
+sirelchesinlo	stretches into
+Atlength	At length
+Atlact	At last
+SAMURATHORSERMAMN	SAMURAI HORSEMAN
+Karumnijutst	Karumijutsu
+ncholy	melancholy
+liziening	glistening
+godesguely	grotesquely
+Hizng	Hiang
+obwvions	obvious
+Tsietzin	Tsietsin
+ouisiretc	outstretched
+hehareen	between
+bedecom	bedroom
+corriclors	corridors
+guickhy	quickly
+earthyoake	earthquake
+mitiabive	initiative
+mimates	minutes
+Adwemture	Adventure
+tworeyes	two eyes
+Tstetsin	Tsietsin
+SEILLT	SKILL
+aldours	colours
+sKIILy	SKILL
+lentenant	lieutenant
+Grimmdhog	Groundhog
+yourally	your ally
+belomized	belonged
+aroina	aroma
+mostof	most of
+righlt	right
+leavethe	leave the
+Levernumber	Lever number
+tobend	to bend
+Heldding	Holding
+SKEILLQ	SKILL
+begmins	begins
+Lscorne	SKILL score
+dluminated	illuminated
+narmny	narrow
+agoss	across
+nexEmove	next move
+noaltemative	no alternative
+Tthas	It has
+unamscious	unconscious
+paperinside	paper inside
+swalline	swallow
+berieath	beneath
+signabove	sign above
+pmction	junction
+Sukumyit	Sukumyvit
+sechon	section
+Setone	Set one
+conpty	empty
+pertume	perfume
+smufiling	snuffling
+pazzage	passage
+svhen	when
+turnitand	turn it and
+STAKIMNA	STAMINA
+swWoRrRDSMAN	SWORDSMAN
+presentan	present an
+ireitate	irritate
+STARITIRKA	STAMINA
+mmobey	motley
+tonich	touch
+tojudge	to judge
+rebum	return
+thereisa	there is a
+Hridige	Bridge
+soffe	some
+Neverlook	Never look
+noway	no way
+Slargrave	Margrave
+strangesl	strangest
+acons	aeons
+battlerment	battlement
+tosver	tower
+goed	goad
+croular	circular
+longersure	longer sure
+seurryiner	scurrying
+swholesome	wholesome
+sunthem	southern
+narnnw	narrow
+thelighl	the light
+vrhile	while
+Enow	know
+buth	both
+sSTAMIK	STAMINA
+outsitelched	outstretched
+phugs	plugs
+spiritfora	spirit for a
+smaoke	smoke
+extremilies	extremities
+bools	boots
+yvou	you
+TIITEF	THIEF
+retwn	return
+vourselfup	yourself up
+establishmentin	establishment in
+luirn	turn
+inadmiration	in admiration
+fashumed	fashioned
+Dedud	Deduct
+Sitverhound	Silverhound
+sSTAMIN	STAMINA
+dedsion	decision
+Tequests	requests
+pullsouta	pulls out a
+Boxyrama	Roxyrama
+chanoe	chance
+CHANMNEL	CHANNEL
+divwn	down
+altemats	alternate
+sickiening	sickening
+buat	but
+wanled	wanted
+Presidentin	President in
+Lomduom	London
+stiw	stow
+atourdd	around
+somecme	someone
+wionmian	woman
+
+# --- Wave 10i: singleton corrections independently confirmed by the ---
+# --- fresh 600-dpi page OCR at every worksheet occurrence; replacements ---
+# --- are all in the trusted dictionary/proper-noun lists.             ---
+Chherwise	Otherwise
+waARNING	warning
+lndi	Indi
+evenan	even an
+drocl	drool
+girderand	girder and
+corddor	corridor
+PORTAEOT	PORTABOT
+deop	drop
+sideofa	side of a
+twoidenteal	two identical
+scufiling	scuffling
+pierin	pier in
+orany	or any
+fimelessness	timelessness
+probablya	probably a
+difappesns	disappears
+despenin	deepening
+honourat	honour at
+poesling	puzzling
+ETAMINAG	STAMINA
+Sprggans	Spriggans
+advenhore	adventure
+Youmanage	You manage
+yourback	your back
+monmitains	mountains
+Aviom	Arion
+cvenbfually	eventually
+astraightline	a straight line
+Droragars	Doragars
+anmoundings	surroundings
+getinto	get into
+fnvards	towards
+ETAMINATE	STAMINA
+orysial	crystal
+DORAGCAR	DORAGAR
+delidous	delicious
+materiahze	materialize
+figght	fight
+knvards	towards
+pricduce	produce
+horrorand	horror and
+Gargaritis	Gargantis
+armouor	armour
+inthative	initiative
+onveer	over
+termow	terror
+arotind	around
+suliocating	suffocating
+whoare	who are
+mornenit	moment
+bekmged	belonged
+swrounded	surrounded
+utenant	lieutenant
+drde	circle
+cedainty	certainty
+fruttiess	fruitless
+voubegin	you begin
+Sfece	Steve
+
+# --- Wave 10j: rare words/names confirmed at every 600-dpi occurrence ---
+# --- corrections are independently page-confirmed; targets added to ---
+# --- the whitelist because the base wordfreq list does not contain them. ---
+Calacpems	Calacorms
+fonthole	foothole
+Eniley	Enifey
+foothnles	footholes
+extricaling	extricating
+vidicamen	vidicamera
+uwlulating	ululating
+countenamnces	countenances
+alasshouses	glasshouses
+reedylooking	reedy-looking
+vidicamer	vidicamera
+noisclessly	noiselessly
+Farquarsom	Farquarson
+Tetune	retune
+guietens	quietens
+unmelbing	unmelting
+Braziess	Braziers
+Hapakure	Hagakure
+mistcoverad	mist-covered
+fawnin	fawningly
+lacerabe	lacerate
+muorderously	murderously
+thevacks	thwacks
+benevolenily	benevolently
+seductrasses	seductresses
+nuiselessly	noiselessly
+zombitied	zombified
+moresely	morosely
+aenellated	crenellated
+Chrabatl	Chrabat
+Ordsh	Orcish
+fouksmelling	foul-smelling
+bowsiring	bowstring
+FipCars	ZipCars
+speedboand	speedboard
+Videcreen	Vidscreen
+reasseris	reasserts
+oufrace	outrace
+Forkliffron	Forkliftron
+Visamalic	Visamatic
+
+# --- Wave 10k: FF20 lieutenant's name confirmed by the printed-page
+# --- transcript and reference listings (Ieratsu).
+leratsu	Ieratsu
+
+# --- Wave 10i: singleton corrections independently confirmed by the ---
+# --- fresh 600-dpi page OCR at every worksheet occurrence; replacements ---
+# --- are all in the trusted dictionary/proper-noun lists.             ---
+itlooks	it looks
+uptoseea	up to see a
+pathleads	path leads
+box'in	box in
+atyou	at you
+laboursin	labours in
+appearall	appear all
+Attackyyour	Attack your
+forgetabout	forget about
+getlouder	get louder
+dematedalize	dematerialize
+investgabe	investigate
+sugizests	suggests
+theirnerve	their nerve
+anHdote	antidote
+bledical	Medical
+Afteran	After an
+swhich	which
+cofitinue	continue
+vagaboends	vagabonds
+oljels	objets
+thatin	that in
+makeris	maker is
+canmok	cannot
+sTamIiNa	STAMINA
+cononoe	continue
+lirmer	firmer
+eatets	eaters
+GRAMNNIT	GRANNIT
+Granniks	Grannits
+Hrmly	firmly
+Meased	Pleased
+inountain	mountain
+acbons	actions
+tiseless	useless
+thata	that a
+Perhapsthe	Perhaps the
+velled	yelled
+Redawift	Redswift
+Grube	Grubs
+Fedswift	Redswift
+toinflate	to inflate
+Aduventtre	Adventure
+TEMNTACLED	TENTACLED
+weoeid	world
+Yazirome	Yaztromo
+youcontnue	you continue
+movementin	movement in
+stagingpost	staging post
+sidedoor	side door
+treetrunks	tree trunks
+gamblingdebt	gambling debt
+craftis	craft is
+helogram	hologram
+civihan	civilian
+mtently	intently
+hillto	hill to
+clearit	clear it
+ityour	it your
+WASF	WASP
+Karoseean	Karossean
+Prerancdon	Pteranodon
+scienfifically	scientifically
+wWarRNING	WARNING
+acHvate	activate
+Tooslow	Too slow
+footnoke	footnote
+mertally	mortally
+Hehtly	tightly
+
+# --- Wave 10j: rare words/names confirmed at every 600-dpi occurrence ---
+# --- corrections are independently page-confirmed; targets added to ---
+# --- the whitelist because the base wordfreq list does not contain them. ---
+neatlooking	neat-looking
+ochrecoloured	ochre-coloured
+closetlike	closet-like
+ablebodied	able-bodied
+Iguancdon	Iguanodon
+
+# --- Wave 10i: singleton corrections independently confirmed by the ---
+# --- fresh 600-dpi page OCR at every worksheet occurrence; replacements ---
+# --- are all in the trusted dictionary/proper-noun lists.             ---
+yousit	you sit
+itasitis	it as it is
+foritand	for it and
+metresawayisa	metres away is a
+atleasta	at least a
+Thersis	There is
+Toweritsell	Tower itself
+doorisa	door is a
+atyour	at your
+Sutinstead	But instead
+Banglesitself	tangles itself
+gaspsin	gasps in
+casleilher	cast either
+smashil	smash it
+vouwaltch	you watch
+BALTHLUS	BALTHUS
+snecrat	sneer at
+ladywife	lady wife
+VOour	your
+thisisnot	this is not
+vourarm	your arm
+involvedina	involved in a
+lostinterest	lost interest
+Twould	I would
+anditsitsup	and it sits up
+glassjaron	glass jar on
+the'sand	the sand
+whatyoushould	what you should
+Thenitlooks	Then it looks
+adog	a dog
+arollof	a roll of
+innewspaper	in newspaper
+tellthe	tell the
+floorspace	floor space
+ifitequalss	if it equals
+Telaughs	It laughs
+Thelastthing	The last thing
+youhearor	you hear or
+itsays	it says
+shipis	ship is
+resaliis	result is less
+they'reright	they're right
+detectany	detect any
+yoursxiit	your SKILL
+Tmightlet	I might let
+Youshmmpintua	You slump into a
+Ithowls	It howls
+withits	with its
+o'cdock	o'clock
+butnotbroken	but not broken
+Adirect	A direct
+Anewsilash	A newsflash
+STAMINALG	STAMINA
+TFvou	If you
+Younipinside	You nip inside
+I'mjustotf	I'm just off
+don'Ewank	don't want
+SITLE	SKILL
+Teopens	It opens
+torushin	to rush in
+Uyvouroll	If you roll
+pawsasz	paws as
+twould	It would
+staffwith	staff with
+oureachintoa	You reach into a
+SKILLTF	SKILL
+phenalicadd	phenolic acid
+Wyouwant	If you want
+kaket	take it
+SKILEF	SKILL
+RBoomisa	Room is a
+Youwill	You will
+dendeath	sudden death
+isjusta	is just a
+asitinches	as it inches
+therell	there'll
+putsitina	puts it in a
+Hiscves	His eyes
+Linfornumate	Unfortunate
+Codownstream	Go downstream
+butthereis	but there is
+youradven	your adventure
+spotin	spot in
+ilopen	it open
+targetasin	target as in
+Ilssawing	is sawing
+yoursalize	you realize
+ilonly	it only
+Thaveall	I have all
+tonoavall	to no avail
+sSkEILLE	SKILL
+decpinto	deep into
+whena	when a
+leaveit	leave it
+Foramomentnothing	For a moment nothing
+Thereisan	There is an
+SAMITREAT	SAMURAI
+GINSEITHERONIN	GINSEI THE RONIN
+Flomour	Honour
+Yourarmaour	Your armour
+Testyour	Test your
+willteach	will reach
+inthrough	in through
+vourlefi	your left
+Openthedoorand	Open the door and
+MUTANTORC	MUTANT ORC
+SKEILLG	SKILL
+LICHEQUEER	LICHE QUEEN
+Roperutter	Rope Cutter
+GIANTSPIDER	GIANT SPIDER
+FIRETIEMOIN	FIRE DEMON
+Hyouwish	If you wish
+ttaround	it around
+Walkinto	Walk into
+Sukumvitshakimg	Sukumvit shaking
+ataised	a raised
+COMBATBEONUS	COMBAT BONUS
+COMBATROMNUS	COMBAT BONUS
+thenreturm	then return
+STAMINATI	STAMINA if
+AETAMINATLI	STAMINA
+Atdawn	At dawn
+Youradventuree	Your adventure
+comestoanend	comes to an end
+hearmore	hear more
+yourrightis	your right is
+cotdown	cut down
+Asitnear	As it nears
+fouumlock	You unlock
+sSTamiNg	STAMINA
+Cemnicis	Cernic is
+butanswens	but answers
+Tcan'thelpit	I can't help it
+Ldon't	I don't
+odourwalfts	odour wafts
+fzlisman	Talisman
+Thopeit's	I hope it's
+pointyon	point you
+toyvimr	to your
+whatabout	what about
+tecreep	to creep
+freestump	tree stump
+Tlowever	However
+relyom	rely on
+itadopts	it adopts
+itwhereits	it where its
+Doyvou	Do you
+Thisisno	This is no
+yoursTamina	your STAMINA
+youisa	you is a
+vousee	you see
+Cigantian	Gigantian
+GROMPOLANDREOID	GROMPOL ANDROID
+pointiand	point and
+whichisfed	which is fed
+Thenitooours	Then it occurs
+
+# --- Wave 10j: rare words/names confirmed at every 600-dpi occurrence ---
+# --- corrections are independently page-confirmed; targets added to ---
+# --- the whitelist because the base wordfreq list does not contain them. ---
+selectionisjand	selection(s) and
+stakeis	stake(s)
+Avestorey	five-storey
+UtNapishtim's	Ut-Napishtim's
+halfFhuman	half-human
+Shios'il	Shios'ii
+Shios'li	Shios'ii
+Shios'fi	Shios'ii
+Shios'i	Shios'ii
+Shios'ti	Shios'ii
+K'talk	K'rllk
+Shomun's	Shogun's
+Shios'l	Shios'ii
+batfledress	battle-dress
+fricad’s	friend’s
+Diden’s	Oiden’s
+nghthand	right-hand
+Chrabal’s	Chrabat’s
+Rarzaak's	Razaak’s
+wildJooking	wild-looking
+Borers	Borri’s
+tmelock	time-lock
+toIshira's	to Ishira’s
+
+# --- Wave 10l: complete-review single-word fixes; every occurrence ---
+# --- is fresh-OCR-identical to source, correction is a trusted word/name, ---
+# --- and distance <= 1. FF24 protected tokens are excluded.               ---
+CLAWBEAS	CLAWBEAST
+GANJFES	GANJEES
+Calacomm	Calacorm
+Calacorme	Calacorms
+gloals	gloats
+Hobgablins	Hobgoblins
+Macommeonians	Macommonians
+Azeur	Azzur
+ahov	ahoy
+aLIME	SLIME
+dishigured	disfigured
+Stubhb	Stubb
+Redswilt	Redswift
+liffs	cliffs
+rashed	crashed
+canvon	canyon
+madify	modify
+manjacally	maniacally
+pilks	picks
+Cygnd	Cygni
+Cvgni	Cygni
+Sstophil	Satophil
+Salophil	Satophil
+helijef	helijet
+depaosit	deposit
+Equipmnent	Equipment
+Stufted	Stuffed
+voungsters	youngsters
+wrilhes	writhes
+aulographs	autographs
+foothall	football
+ligers	Tigers
+shaggry	shaggy
+swealy	sweaty
+parls	parts
+Fals	Fats
+digil	digit
+atlractions	attractions
+assassinaling	assassinating
+typs	type
+mipper	ripper
+PREANKSTER	PRANKSTER
+puthing	putting
+sereaming	screaming
+Fark	Park
+siweat	sweat
+eround	ground
+radic	radio
+deall	dealt
+cassetle	cassette
+zssisted	assisted
+whisp	wisp
+zage	sage
+xeeper	keeper
+molive	motive
+tound	round
+mallunctioning	malfunctioning
+shiffy	shifty
+Sune	Sure
+Cowlield	Cowfield
+Bromski	Bronski
+taneles	tangles
+gids	kids
+gadgels	gadgets
+reporler	reporter
+jabbening	jabbering
+instincl	instinct
+cigaretie	cigarette
+Yerging	Verging
+rozen	frozen
+roundabou	roundabout
+Scamoss	Seamoss
+Swiffstinger	Swiftstinger
+Glowlish	Glowfish
+Sawiish	Sawfish
+smouted	snouted
+flagslones	flagstones
+wakizachi	wakizashi
+volurminous	voluminous
+Hasskawa	Hasekawa
+Fiang	Kiang
+Kyujulsu	Kyujutsu
+scutiles	scuttles
+jesringly	jeeringly
+Boneerusher	Bonecrusher
+casterner	easterner
+splutier	splutter
+Bomecrusher	Bonecrusher
+gazhed	gashed
+MNothosaurus	Nothosaurus
+Seeke	Seeker
+whete	where
+lnmbers	lumbers
+juls	juts
+erupling	erupting
+ierminates	terminates
+promgs	prongs
+dumbrounded	dumbfounded
+prodignous	prodigious
+soneless	boneless
+Seware	Beware
+Lown	town
+carcaszes	carcasses
+Rumic	Runic
+wists	wrists
+harmiul	harmful
+Xakhar	Xakhaz
+looke	looks
+inser	insert
+sbnormally	abnormally
+fastes	tastes
+shafl	shaft
+comditions	conditions
+tounds	rounds
+shous	shouts
+mpathy	empathy
+squars	square
+alons	alone
+Tuth	truth
+clefl	cleft
+jelty	jetty
+lerrorize	terrorize
+Tocky	rocky
+unbuckls	unbuckle
+mdeed	deed
+cornder	corner
+Aakhaz	Xakhaz
+CHEABAT	CHRABAT
+ferfilizer	fertilizer
+donale	donate
+Garganfis	Gargantis
+Allansiz	Allansia
+Razazk	Razaak
+Bormi	Borri
+Svymm	Symm
+Gangantis	Gargantis
+Bodron	Budron
+ricket	ticket
+Lorgan	Lurgan
+neufronsword	neutronsword
+siress	stress
+GrombPol	GromPol
+CromPol	GromPol
+muliples	multiples
+slarm	alarm
+aser	laser
+Eodent	Rodent
+speadboard	speedboard
+extinet	extinct
+mmprinted	imprinted
+Toadblock	Roadblock
+Oreium	Orvium
+LODPSTI	LOPSTI
+neatronsword	neutronsword
+radivactivity	radioactivity
+delector	detector
+CodeMaich	CodeMatch
+remours	rumours
+GromiPol	GromPol
+learless	fearless
+ghints	glints
+Blondhawk	Bloodhawk
+sgquirms	squirms
+Telesza	Telessa
+
+# --- Wave 10m: complete-review rows where the aligned fresh 600-dpi ---
+# --- word is within one edit of the agent's dictionary-listed output. ---
+# --- All occurrences of each global key were reviewed consistently.   ---
+znather	another
+mouhls	mounts
+realioc	realise
+anjees	Ganjees
+ffurn	turn
+grevash	greyish
+szpidly	rapidly
+sirelch	stretch
+botore	before
+tkself	itself
+Llorwards	forwards
+investizgale	investigate
+Hezolve	Resolve
+rousth	rough
+cinfment	ointment
+hersclt	herself
+Ceealure	Creature
+Emnifey	Enifey
+lreball	Fireball
+Sluod	blood
+menaly	merely
+cftect	effect
+Fventuoally	Eventually
+credaled	created
+atid	and
+Hghtly	lightly
+arriiw	arrow
+Chtherwise	Otherwise
+corriflor	corridor
+fute	hate
+volee	voice
+Herce	fierce
+Letck	Luck
+noezles	nozzles
+Frerodactyl	Pterodactyl
+zlomg	along
+fomorrom	tomorrow
+Centml	Central
+Llrigger	trigger
+scuttfes	scuttles
+carcering	careening
+proclors	proctors
+misjudsme	misjudge
+Crgni	Cygni
+tratiic	traffic
+gowd	crowd
+zboul	about
+gth	9th
+Bareet	target
+Foiers	Powers
+Firelop	Firetop
+Avenuoe	Avenue
+stammuers	stammers
+liguee	figure
+commurtion	commotion
+allention	attention
+Utoshsla	Utoshski
+ismeyland	Wisneyland
+CREEATIURE	CREATURE
+PICKPOQCKET	PICKPOCKET
+onfil	until
+sraphs	graphs
+wli	will
+suother	another
+I'si	Psi
+sodety	society
+youesell	yourself
+suatd	guard
+becaunse	because
+inkp	into
+selignous	religious
+temptied	tempted
+ootball	football
+izzles	fizzles
+Siiper	Super
+PICKPOCEE	PICKPOCKET
+Pompers	Powers
+onginal	original
+sethng	setting
+minway	runway
+curaloe	curator
+llya	Illya
+Thoshski	Utoshski
+vudes	codes
+SARQOS	SAROS
+sTaMINaA	STAMINA
+denilfish	devilfish
+l'urn	Turn
+beacherous	treacherous
+Buefore	Before
+BATEFISH	BATFISH
+bamacle	barnacle
+iinproved	improved
+Glowwlish	Glowfish
+Ocopuscs	Octopuses
+thrnoush	through
+mMEICY	MERCY
+Glowfich	Glowfish
+SLOODWORMS	BLOODWORMS
+inteerupls	interrupts
+Axefich	Axefish
+PFIEATE	PIRATE
+zeuttles	scuttles
+Glowiish	Glowfish
+Ockepus	Octopus
+bronese	bronze
+fzht	fight
+flazhez	flashes
+Bokuro	Rokuro
+lomight	tonight
+Ineilable	Ineffable
+liself	itself
+Tsielzin	Tsietsin
+puonwer	power
+wnardian	guardian
+simullancously	simultaneously
+Iswetsin	Tsietsin
+Meichi	Moichi
+sroond	ground
+REokuro	Rokuro
+Grazlsch	Graalach
+switiness	swiftness
+tunthed	toothed
+siimals	signals
+Hizang	Hiang
+TTang	Hiang
+Tarewsll	Farewell
+Usietsin	Tsietsin
+moerlal	mortal
+Bdoichi	Moichi
+Furnm	Turn
+zhde	side
+Jesing	losing
+ctfect	effect
+satishring	satisfying
+Eborious	laborious
+Trialmasier	Trialmaster
+lorlunate	fortunate
+plathrm	platform
+sTadMinNa	STAMINA
+souards	guards
+stromget	stronger
+sludwee	sludge
+syEILL	SKILL
+Triatmaster	Trialmaster
+southemer	Southerner
+CENTIPEDRE	CENTIPEDE
+zps	taps
+Atkck	Attack
+rddlied	riddled
+amival	arrival
+cardes	carries
+impeoriant	important
+voorself	yourself
+oetwesn	between
+sTaMiInN	STAMINA
+neasded	needed
+hystena	hysteria
+slishiest	slightest
+Rairpin	hairpin
+ruil	fruit
+ophons	options
+fouschold	household
+wionld	would
+mwouldy	mouldy
+Swventually	Eventually
+frerthought	afterthought
+corddors	corridors
+srathe	breathe
+sbromger	stronger
+muscules	muscular
+Tholdud	Tholdur
+sxkirL	SKILL
+chuies	chute
+Tridem	Trident
+lampy	lumpy
+relurmn	return
+Secayes	decayed
+soung	young
+shallers	shatters
+Zifice	edifice
+behveen	between
+sTaMINAa	STAMINA
+Cermnic	Cernic
+SOUNG	YOUNG
+sateway	gateway
+wluch	which
+aestles	nestles
+desttoved	destroyed
+Srwards	forwards
+rocoves	recover
+RURMAN	HUMAN
+bis	his
+chaing	chains
+artated	agitated
+nosthls	nostrils
+rendship	friendship
+obstruchon	obstruction
+mghly	highly
+Bedoce	Reduce
+EEILL	SKILL
+CIHRABAT	CHRABAT
+ety	very
+witLrower	Willpower
+yuantites	quantities
+antereom	anteroom
+Yaxtromo	Yaztromo
+mrisses	misses
+Yazitromo	Yaztromo
+friovm	from
+sxiLy	SKILL
+sudderdy	suddenly
+Garpantis	Gargantis
+Uthetwise	Otherwise
+sndergrowlh	undergrowth
+moted	muted
+furches	lurches
+Siverhound	Silverhound
+phozen	photon
+trezture	creature
+sPECcTAL	SPECTRAL
+prodaims	proclaims
+strugige	struggle
+guthid	gutted
+awlo	auto
+Zelays	delays
+qust	just
+heartheal	heartbeat
+Mangulz	Mangola
+ecrusation	accusation
+Andrnmd	Android
+vonrs	yours
+neultonswords	neutronswords
+fiurn	turn
+charres	charges
+ANDEDID	ANDROID
+shthering	slithering
+surpnsingly	surprisingly
+sesches	beeches
+nddenly	suddenly
+snmediately	immediately
+Glthy	filthy
+temendoos	tremendous
+gpefls	spells
+necogniee	recognize
+
+# --- Wave 10n: repeated 'undemeath' -> 'underneath' -------------
+undemeath	underneath
+
+# --- Wave 10o: exact-join space recovery -----------------------------
+# --- source is exactly the corrected words concatenated; every       ---
+# --- occurrence was reviewed consistently and 600-dpi reads the     ---
+# --- same joined form. FF24 protected tokens are excluded.           ---
+Butadd	But add
+castintoit	cast into it
+splitin	split in
+pointinawe	point in awe
+torisk	to risk
+yourhand	your hand
+adoor	a door
+exitand	exit and
+hairand	hair and
+ononeend	on one end
+faritis	far it is
+butalso	but also
+neckona	neck on a
+thatheis	that he is
+Thereisno	There is no
+putitinto	put it into
+planetand	planet and
+youand	you and
+chaoticinhabitants	chaotic inhabitants
+liftit	lift it
+thrustitat	thrust it at
+ICEDEMON	ICE DEMON
+countasa	count as a
+toanend	to an end
+itinto	it into
+frightand	fright and
+swipeat	swipe at
+circularand	circular and
+itattach	it attach
+whoeveritis	whoever it is
+flooris	floor is
+orleave	or leave
+straightinto	straight into
+chantand	chant and
+Grossand	Gross and
+notopen	not open
+thelast	the last
+techexporter	tech exporter
+helicopteris	helicopter is
+thrustinto	thrust into
+terrorare	terror are
+appearsin	appears in
+hasbeen	has been
+dutiesas	duties as
+strollround	stroll round
+notinterested	not interested
+disappearinto	disappear into
+isonly	is only
+Butall	But all
+airportand	airport and
+Allisin	All is in
+noneed	no need
+agroup	a group
+dangeris	danger is
+offif	off if
+expertinunarmed	expert in unarmed
+togetin	to get in
+Chipsisa	Chips is a
+Butbefore	But before
+anormal	a normal
+Itisjustlike	It is just like
+isamazed	is amazed
+tridentand	trident and
+heftit	heft it
+itrumbles	it rumbles
+herneck	her neck
+Youapproach	You approach
+Theisland	The island
+throatand	throat and
+servantof	servant of
+spearjabs	spear jabs
+itsaysin	it says in
+numberinthe	number in the
+popularidea	popular idea
+onall	on all
+itbursts	it bursts
+palletin	pallet in
+thatno	that no
+thatonly	that only
+itsprang	it sprang
+airand	air and
+thinairand	thin air and
+Insideisa	Inside is a
+useit	use it
+Youreachin	You reach in
+meltaway	melt away
+notlong	not long
+tomake	to make
+isnowhere	is nowhere
+tolook	to look
+phialin	phial in
+GIANTCENTIPEDE	GIANT CENTIPEDE
+idolis	idol is
+spinand	spin and
+Painimmediately	Pain immediately
+yoursenses	your senses
+tosee	to see
+hunchbackis	hunchback is
+roomand	room and
+amagical	a magical
+getintoit	get into it
+itaway	it away
+Atthat	At that
+italso	it also
+muscularlegs	muscular legs
+allaround	all around
+revealit	reveal it
+hasled	has led
+audiencechamber	audience chamber
+toreveal	to reveal
+tolose	to lose
+butevenas	but even as
+Itlooks	It looks
+holderis	holder is
+Almostas	Almost as
+atanyone	at anyone
+inamazement	in amazement
+thismetal	this metal
+chamberis	chamber is
+anarrow	a narrow
+themetal	the metal
+Keepisabout	Keep is about
+toanother	to another
+Aboutan	About an
+acandleand	a candle and
+touseit	to use it
+sorepulsed	so repulsed
+youimmune	you immune
+arecorrect	are correct
+pressesit	presses it
+whenshuttles	when shuttles
+sitnext	sit next
+GromPolsand	GromPols and
+busin	bus in
+orapproach	or approach
+dinerand	diner and
+slipin	slip in
+shutit	shut it
+beamsa	beams a
+yourability	your ability
+doorislocked	door is locked
+tocast	to cast
+highin	high in
+Youshout	You shout
+thathe	that he

@@ -128,10 +128,16 @@ def audit_book(path: str, words: set[str], proper_nouns: set[str]) -> dict:
                     base, clitic = stem, tail
 
             if token[0].isdigit():
-                counts["number" if token.isdigit() else "junk"] += 1
-                if not token.isdigit():
-                    unknown[token] += 1
-                    examples.setdefault(token, clean[:80])
+                # Curated mixed alphanumeric names/codes (e.g. "7th Avenue",
+                # "160A") are intentional tokens, not OCR digit junk. Keep
+                # genuinely uncurated forms such as "2nd" in the junk feed.
+                if low in proper_nouns:
+                    counts["proper noun (curated)"] += 1
+                else:
+                    counts["number" if token.isdigit() else "junk"] += 1
+                    if not token.isdigit():
+                        unknown[token] += 1
+                        examples.setdefault(token, clean[:80])
                 continue
 
             if len(token) <= 1:

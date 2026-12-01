@@ -173,8 +173,14 @@ public static class ContentAnalyzer
         var note = CombatNoteRe.Match(text);
         if (note.Success) features.CombatNote = Normalize(note.Value);
 
-        clean.Clean = OcrCuratedRepair.Repair(OcrMisreadRepair.Repair(OcrTypography.Repair(
+        var repaired = OcrCuratedRepair.Repair(OcrMisreadRepair.Repair(OcrTypography.Repair(
             OcrHyphenJoin.Repair(StripAdverts(PageRangeFooterRe.Replace(StripChoiceLines(text), ""))))));
+        // Second curated pass: the length-ordered single pass cannot fire a phrase row on a
+        // span that a shorter garbage-cleaning row ("vouL" -> "vou", "LBnce" -> "lance") only
+        // unblocks later in the same pass. The table is idempotent under a second application
+        // (audited: the only chains row A's replacement -> row B's source are the intended
+        // multi-hop fixes "Ginse/Gensel -> Ginsen -> ginseng", "KMARE -> KHARE -> share").
+        clean.Clean = OcrCuratedRepair.Repair(repaired);
         return clean;
     }
 

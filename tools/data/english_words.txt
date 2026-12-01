@@ -95642,3 +95642,8 @@ zomg
 ▃
 ♭
 ⛓
+
+# Wave 10n: real English words verified in book contexts
+oaken
+piteously
+sadistically
