@@ -271,10 +271,8 @@ FF02 Citadel of Chaos	400	1eft	he table you consider Four own escape. Do you hav
 FF03 Forest of Doom	26	zoout	wers but all you find ze more books, leather-bound and dusty. You are zoout to give up searching the room when you =notice one more book on the f	NO_CANDIDATE	
 FF03 Forest of Doom	38	2o0ks	by clothes with a wrinkled face and warty nose reading one of several 2o0ks by the fireside on the far wall of the hut. A aunchbacked servant is 	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF03 Forest of Doom	38	aunchbacked	ng one of several 2o0ks by the fireside on the far wall of the hut. A aunchbacked servant is carrying more books to her tom shelves crammed with old bo	NO_CANDIDATE	
-FF03 Forest of Doom	92	Turntoy	above you. You may: Try to run to the water ahead and Stand and fight Turntoy Drink a Potion of Insect Control	NO_CANDIDATE	
 FF03 Forest of Doom	96	skrLL7y	to strike the dog it growls fiercely and leaps at you. HUNTING DOG ~~ skrLL7y STAMINA 6 If you defeat the Hunting Dog, you must now fight the other	MIXED_TOKEN	
 FF03 Forest of Doom	146	elementalist	east ever came into being - perhaps from the misused power of an evil elementalist? You will never know, If you wish to take a piece of stone that was p	NO_CANDIDATE	
-FF03 Forest of Doom	165	GREMTLIN	your hands and knees. You back up against a wall and draw your sword. GREMTLIN SKILL 5 STAMINA 3 During each Attack Round you must reduce your Attac	NO_CANDIDATE	
 FF03 Forest of Doom	191	tnar	The tnar is very nervous and jittery and shuffles from side to side as you sta	CANDIDATES: tear(30), thar(9), tna(0)	
 FF03 Forest of Doom	246	itenis	The BANDIT woman takes the itenis from you and steps back to bet you pass. You head north again and s0a	NO_CANDIDATE	
 FF03 Forest of Doom	246	s0an	nis from you and steps back to bet you pass. You head north again and s0an notice the trees beginning to thin cut on either side of the path. Ev	MIXED_TOKEN	
@@ -301,9 +299,7 @@ FF04 Starship Traveller	57	bleeper	 on the planet is likely to be able to help. 
 FF04 Starship Traveller	58	suieLps	dice. A roll equal to or lower Hut your SHIELDS score does 1 point of suieLps damage. A roll higher than your SHIELDS score does 2 points, and a do	NO_CANDIDATE	
 FF04 Starship Traveller	60	gravities	the cluster ahead you locate two planets of suitable temperatures and gravities to sustain life; one is green in colour, the other blue, Will you inv	NO_CANDIDATE	
 FF04 Starship Traveller	64	quazzen	om-mates will be armed with phasers and will try their luck against a quazzen {thirty to forty) of Cualks. Winning means both freedom and generous 	NO_CANDIDATE	
-FF04 Starship Traveller	64	Cualks	hasers and will try their luck against a quazzen {thirty to forty) of Cualks. Winning means both freedom and generous rewards of malinite. You may	CANDIDATES: chalks(0)	
 FF04 Starship Traveller	65	donks	k and smoky. A number of strange alien types are drink- ing colourful donks and they eye you suspiciously as you enter. You sit at a corner table	CANDIDATES: donk(4), monks(2), docks(1)	
-FF04 Starship Traveller	68	MUO	Conditions are very primitive. Your MUO notices that many of the aliens have a fever and tries a drug which a	CANDIDATES: mud(63), mio(17), mug(13)	
 FF04 Starship Traveller	75	Lietitly	ation, he appears to be contacting someone by telepathy. You wait pa- Lietitly. Suddenly he snaps out of his trance. ‘I cannot guarantee that this i	NO_CANDIDATE	
 FF04 Starship Traveller	83	5Sel	 the modified program. Within a few moments, the rain dies down. Bran-5Sel is de- lighted and offers to use his computer to search fora suitable	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF04 Starship Traveller	87	entwine	for a moment to see whether the plants will now desist. But the vines entwine themselves round you, pinning your arms against your body. In a panic	CANDIDATES: entwined(2)	
@@ -311,7 +307,6 @@ FF04 Starship Traveller	94	anterooms	parently valuable. The chances of escape, y
 FF04 Starship Traveller	99	Ganzi	rieks as it sees an eagle chained to a perch. You deduce that, on the Ganzi- gite's world, similar creatures are deadly enemies. Will you: Ignore	NO_CANDIDATE	
 FF04 Starship Traveller	99	gite's	s it sees an eagle chained to a perch. You deduce that, on the Ganzi- gite's world, similar creatures are deadly enemies. Will you: Ignore the inc	CANDIDATES: gate's(0), site's(0)	
 FF04 Starship Traveller	109	Ktait	tiny round mouth and flattened nose appears and introduces himself as Ktait of the Malini Mining Outpost, You introduce yourself and tell him of 	NO_CANDIDATE	
-FF04 Starship Traveller	110	dilibium	, You must decide whether to risk sending another officer out for the dilibium ore (turn to 327) or to abandon the operation and continue your voyag	NO_CANDIDATE	
 FF04 Starship Traveller	122	Malinians	 of combat, you are some distance from your opponents, so you and the Malinians must add 3 points to your dice rolls. During the second round, you ar	NO_CANDIDATE	
 FF04 Starship Traveller	128	chaice	m his stamina (toss a coin to decide which guard is hit if there is a chaice of two). If you throw 1, 2, 3 of 4, you do not have to deduct anythin	CANDIDATES: choice(142), chance(122), chalice(13)	
 FF04 Starship Traveller	131	wnards	e at in each round by throwing dice. The distance between you and the wnards is considerable, so everyone will add one point to their dice roll, b	NO_CANDIDATE	
@@ -331,7 +326,6 @@ FF04 Starship Traveller	189	to175	score with your SKILL Score. If you roll highe
 FF04 Starship Traveller	196	Dhlane	board out of harm's way (turn to 141) although you will be condemning Dhlane to	NO_CANDIDATE	
 FF04 Starship Traveller	201	ltenters	Tour crew send the plane off into space. ltenters the planet's atmosphere and hurtles down to crash on to the surface, 	NO_CANDIDATE	
 FF04 Starship Traveller	206	fingerand	r fire. Turning towards whoever fired the shat, the leader points his fingerand an electric blue ray shoots from the tip right through his aggressor.	NO_CANDIDATE	
-FF04 Starship Traveller	207	againa	 light years ahead. You set course and enter warp speed, dropping out againa short distance from this	CANDIDATES: agains(0), alaina(0)	
 FF04 Starship Traveller	212	quisitively	sizes are sitting drinking colourful drinks, They all look at you in- quisitively as you enter — you must look extremely unusual to them — and one of t	NO_CANDIDATE	
 FF04 Starship Traveller	218	skycars	 in ruins; no one walks in the streets; apart from two or three small skycars, the whole planet appears to have been devastated. The entire populat	NO_CANDIDATE	
 FF04 Starship Traveller	222	tioned	 force takes your weight. Around the walls are moving holograms, pos- tioned as an Earth executive may have works of art hanging in his office. To	CANDIDATES: tinned(0)	
@@ -352,12 +346,9 @@ FF04 Starship Traveller	287	Macommo	’s voice comes over: ‘lam sorry, Captain
 FF04 Starship Traveller	287	nians	comes over: ‘lam sorry, Captain, that this was necessary. We Macommo- nians have less than a year left before our planet is destroyed. We must ha	CANDIDATES: nian(1), niang(0)	
 FF04 Starship Traveller	287	Macommao	ce. Thank you for your sacrifice.’ You and your crew are trapped in a Macommao- nian detention cell. In a year’s time you will be destroyed with the	NO_CANDIDATE	
 FF04 Starship Traveller	291	Cliba	s quite a talkative creature and tells you that you are on the planet Cliba. On the surface of the planet there are many villages of similar crea	CANDIDATES: chiba(0)	
-FF04 Starship Traveller	317	unemofional	 population control programme. You cannot under stand why they are so unemofional about their impending death. One of the uniformed creatures calls for	CANDIDATES: unemotional(0)	
 FF04 Starship Traveller	319	Allwe	‘Allwe need,’ says Dilane, ‘are ships, and engineers to build more ships.’ Y	CANDIDATES: allee(0), allie(0)	
 FF04 Starship Traveller	319	demur	ll you assign your Engineering Officer to her (tun to 17) or will you demur, saying you cannot leave your officers on alien planets (turn to 116)	CANDIDATES: demar(0), demir(0), demure(0)	
-FF04 Starship Traveller	323	YOUF	tal, and you must deduct 3 points from either YOU WEAPONS STRENGTH OF YOUF SHIELDS score,	CANDIDATES: you(45549), your(14165), yous(32)	
 FF04 Starship Traveller	326	mspect	he smells unpleasant. You rock him backwards into his chair while you mspect the computer console. As you do so, his eyes flick open! The three of	CANDIDATES: aspect(2)	
-FF04 Starship Traveller	329	Hisimage	lf as Com- mander Domm, head of the space navy on the planet Dar-Vil. Hisimage flicks up on the screen. He is humanoid in shape although somewhat gr	NO_CANDIDATE	
 FF04 Starship Traveller	333	fernale	s a multi-coloured tunic and introduces herself - she appears to be a fernale — as Dilane, Extra-Terrestrial Communications Officer of the planet M	CANDIDATES: fernald(0), ferndale(0)	
 FF04 Starship Traveller	334	jabberings	ange you cannot miss, and the creature slumps over its table. Excited jabberings at the door indicate that you have been observed and whatever was wat	CANDIDATES: jabbering(0)	
 FF04 Starship Traveller	342	sgiLL	t you have chosen to fight against the Roll two dice, Add the alien's sgiLL score to the roll, The resulting total is the alien's Attack Strength	CANDIDATES: skill(1476), still(682), shill(22)	
@@ -374,7 +365,6 @@ FF05 City of Thieves	73	FATMOSE	is dog alone. Fight them one at a time. SKILL ST
 FF05 City of Thieves	79	ski1LLg	re still alive, you draw your sword to defend yourself. SERPENT QUEEN ski1LLg STAMINA T	MIXED_TOKEN	
 FF05 City of Thieves	82	TTI	to the entrance hole {turn to 104). —— ry mae eT = CRATE EEE am : SES TTI,	CANDIDATES: thi(8), tts(6), tit(5)	
 FF05 City of Thieves	101	Trollborn	 He is smiling at your misfortune and says, ‘Huh, can't even take Old Trollborn. And don't think [ am going to give you your money back.” If you wish	NO_CANDIDATE	
-FF05 City of Thieves	109	welet	Blacksand for the sake of 5 Gold Pieces? If Lord Azzur found out that welet you in without a pass, we would be dead men. Let's hear no more about	NO_CANDIDATE	
 FF05 City of Thieves	137	sTamMInNa	 number of arrows that will hit you and each will cause you to lose 3 sTamMInNa points. If you are still alive, lose 2	NO_CANDIDATE	
 FF05 City of Thieves	182	toocist	On the glass-panel door is painted a sign: Timmy Quicktint, Best Tat- toocist in Town’, A tiny bell rings as you push the door open and a fat man w	NO_CANDIDATE	
 FF05 City of Thieves	186	Lizardine’s	On top of the Lizardine’s table you find 4 Gold Pieces and a scorpion brooch made of copper. lf	NO_CANDIDATE	
@@ -384,7 +374,6 @@ FF05 City of Thieves	225	singlehanded	Each VAGABOND boasts that he can kill you 
 FF05 City of Thieves	237	tumstile	r opportunity and dash through their broken de- fence. You run to the tumstile clutching the lotus and make your escape into Stable Street {turn to 	NO_CANDIDATE	
 FF05 City of Thieves	243	chortling	 decide to lie still and feign death. Behind you the fat man is still chortling lo himself. You hear him walk over to you and then feel a sharp pain 	NO_CANDIDATE	
 FF05 City of Thieves	295	FMieces	nd shake. The contents make a jingling sound. Inside you find 12 Gold FMieces. Add 1 Luck point. You leave the house and continue your walk along S	NO_CANDIDATE	
-FF05 City of Thieves	307	Avzur	long the street are two huge guards wearing the black uniform of Lord Avzur. As they get closer you see that they are Trolls, brutal mercenaries 	NO_CANDIDATE	
 FF05 City of Thieves	316	tattooist’s	Once again you walk into the tattooist’s shop and are greeted by Jimmy Quicktint, He is obviously pleased that	NO_CANDIDATE	
 FF05 City of Thieves	317	28a	 to enter the shop, turn to 241. If you wish to continue east, urn to 28a.	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF05 City of Thieves	320	fishwives	The jolly fishwives' plump cheeks are as round and shiny as red apples. You ask if they o	NO_CANDIDATE	
@@ -414,9 +403,7 @@ FF07 Island of the Lizard king	13	se1LL	ou slip. Roll two dice. If the total is 
 FF07 Island of the Lizard king	29	thouszh	nd it if your Attack Strength is greater; you must just count this as thouszh you have defended yourself against its bite. Of course, if its Attack	NO_CANDIDATE	
 FF07 Island of the Lizard king	39	uncurls	 must be the dim light playing tricks on your eyes. Then suddenly one uncurls and shoots forward on tiny legs towards you, and you feel a sharp pai	NO_CANDIDATE	
 FF07 Island of the Lizard king	48	RAZORJAW	vely leaps at your threat, You have unfortunately found the nest of a RAZORJAW, a hideous creature that has evolved to kill all other species, If yo	NO_CANDIDATE	
-FF07 Island of the Lizard king	67	Gonechong	t the prison colony lies in that direction and that you must face the Gonechong without his help. You turn around and walk dow n the side of the volc	NO_CANDIDATE	
 FF07 Island of the Lizard king	90	picklock’s	ou, He sees the puzzled expression on your face and explains, ‘It's a picklock’s wire and I used it to unlock my leg irons before escaping from the mi	NO_CANDIDATE	
-FF07 Island of the Lizard king	94	runaroundina	The boots fit your feet perfectly. You runaroundina circle but nothing good or untoward happens, so you decide to leave t	NO_CANDIDATE	
 FF07 Island of the Lizard king	94	niin	ntinue your way west again across the grassy plain {turn to 222). BY, niin	CANDIDATES: nian(1), nain(0), nein(0)	
 FF07 Island of the Lizard king	95	Styraco	The mutant Lizard Man jumps off the dead Styraco- saurus and turn to 5 over to you with his halberd outstretched. MUTA	NO_CANDIDATE	
 FF07 Island of the Lizard king	101	Chwarf	el, blocking your way. A short broken skeletal body, perhaps that ofa Chwarf, lies beside it. A round bore-hole opens out into the tunnel and you 	NO_CANDIDATE	
@@ -426,11 +413,8 @@ FF07 Island of the Lizard king	113	orientate	er, you catch a brief glimpse of th
 FF07 Island of the Lizard king	132	tallen	becomes tighter and tighter and you soon lose consciousness, You have tallen prey te a carnivorous tree.	CANDIDATES: fallen(75), taller(16), callen(0)	
 FF07 Island of the Lizard king	137	gesticulate	You gesticulate to the Pygmies, to tell them that you will not give them anything. Th	NO_CANDIDATE	
 FF07 Island of the Lizard king	139	STYRACOSAUR	d is a heavily armoured reptilian. It is a mutant LIZARD MAN riding a STYRACOSAUR- US. The Lizard Man urges his mount into a trot to attack you. STYRAC	NO_CANDIDATE	
-FF07 Island of the Lizard king	139	STYRACOSAURUS	COSAUR- US. The Lizard Man urges his mount into a trot to attack you. STYRACOSAURUS syiLL 11 STAMINA 10	NO_CANDIDATE	
-FF07 Island of the Lizard king	139	syiLL	e Lizard Man urges his mount into a trot to attack you. STYRACOSAURUS syiLL 11 STAMINA 10	CANDIDATES: skill(1476), still(682), shill(22)	
-FF07 Island of the Lizard king	149	zive	licious food | will give you something really useful.” If you wish to zive him yet another portion of your Provisions, turn to 90. If you would 	CANDIDATES: give(379), five(153), dive(101)	
+FF07 Island of the Lizard king	139	STYRACOSAURUS	COSAUR- US. The Lizard Man urges his mount into a trot to attack you. STYRACOSAURUS SKILL 11 STAMINA 10	NO_CANDIDATE	
 FF07 Island of the Lizard king	152	thisisland	r flask and realize that water shortage could be a problem for you on thisisland. Looking west you see the daunting sight of the sleeping volcano stan	NO_CANDIDATE	
-FF07 Island of the Lizard king	158	S5LIME	o 394. If you do not have a spear, you must fight it with your sword. S5LIME SUCKER SKILL 10 STAMINA During each Attack Round you must reduce your	MIXED_TOKEN	
 FF07 Island of the Lizard king	188	Genchong	head and implants itself in your brain. You are now controlled by the Genchong and can only watch helplessly as the Lizard King's army annihilates y	NO_CANDIDATE	
 FF07 Island of the Lizard king	191	skiLrLio	w you must fight the Slime Sucker with your sword alone. SLIME SUCKER skiLrLio STAMINA § If you win, turn to 122,	NO_CANDIDATE	
 FF07 Island of the Lizard king	193	dumbly	The Hobgoblin stares at you dumbly and says, "Yes, that's right, “What” is the password. You may cross.’	CANDIDATES: humbly(4)	
@@ -450,10 +434,8 @@ FF07 Island of the Lizard king	318	metamorph	As you reach the old man, he starts
 FF07 Island of the Lizard king	318	sgILL	He is not a man but a SHAPE CHANGER, and you must hight SHAPE CHANGER sgILL 10 STAMINA 10	CANDIDATES: skill(1476), still(682), shill(22)	
 FF07 Island of the Lizard king	324	2ag	 you are mend? If you wish to tell him that you have lost it, main to 2ag. If you wish to tell him that you did not	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF07 Island of the Lizard king	325	rockier	ground underfoot becomes rockier and the print trail you have been following disappears. In the distan	CANDIDATES: rockies(0)	
-FF07 Island of the Lizard king	335	topofa	 dagger and tells you to throw it at an orange which he places on the topofa rock, Roll two dice. If the total is the same or less than your SKILL	NO_CANDIDATE	
 FF07 Island of the Lizard king	373	tranquillizing	The darts are tipped with a tranquillizing com- pound. You fall unconscious to the ground, and when you wake up 	NO_CANDIDATE	
 FF07 Island of the Lizard king	375	tectly	LY, ite iridescent wings beating fast, vet keeping the Dragonfly per- tectly still, Suddenly it plunges down to attack you, DRAGONFLY SKILL 8 STAM	NO_CANDIDATE	
-FF07 Island of the Lizard king	388	eatly	The night passes without incident and you wake eatly to continue your quest (turn to 212).	CANDIDATES: early(39), neatly(11)	
 FF07 Island of the Lizard king	389	loping	rsh Hopper takes flight, his treachery revealed. He runs off in great loping strides and is soon out of sight. There is nothing else to do except 	CANDIDATES: hoping(94), losing(32), sloping(5)	
 FF07 Island of the Lizard king	394	tember	enough to attack you, you throw the spear at it. Roll one die. If the tember rolled is 1 or 2, turn to 191, If the number rolled is 3, 4, 5 ord, t	CANDIDATES: member(39), temper(5), timber(3)	
 FF07 Island of the Lizard king	395	thumbscrews	torture cham- ber. It is full of terrible instruments of pain: racks, thumbscrews, iron maidens and whips, You also see some rusty knives lying on a ta	NO_CANDIDATE	
@@ -465,7 +447,6 @@ FF08 Scorpion Swamp	26	foully	You sense that the Master of Spiders is wholly and
 FF08 Scorpion Swamp	26	skiILLQ	does 1 extra point of damage to your stamina score, MASTER OF SPIDERS skiILLQ STAMINA 6	NO_CANDIDATE	
 FF08 Scorpion Swamp	38	putrefy	The Slime is dead; its remains melt and putrefy while you are watching. The smell is unbearable.	NO_CANDIDATE	
 FF08 Scorpion Swamp	40	skeletally	door swings open before you! Grimslade stands waiting. He is tall and skeletally thin. The crimson designs on his black robe seem to glow. He greets y	NO_CANDIDATE	
-FF08 Scorpion Swamp	40	hoton	his black robe seem to glow. He greets you pleasantly, but your ring, hoton your finger, continues to warn you that you are in the presence of ev	CANDIDATES: photon(3), holton(0), horton(0)	
 FF08 Scorpion Swamp	49	carouse	to you. You now have enough money to live on for several years, or to carouse wildly for a month torso. . . but you have traded it for your magic r	CANDIDATES: carousel(0)	
 FF08 Scorpion Swamp	53	bullfrogs	g, and sitting on the ground on either side of him are two huge green bullfrogs. ‘1 am the MASTER OF FROGS,” he greets you. ‘What brings you to my ho	CANDIDATES: bullfrog(0)	
 FF08 Scorpion Swamp	54	contorts	His face contorts with rage, and he screeches at you, ‘How dare you return empty-handed	CANDIDATES: consorts(0), contort(0)	
@@ -481,9 +462,7 @@ FF08 Scorpion Swamp	184	pityingly	bout your quest and the evil wizard who sent y
 FF08 Scorpion Swamp	186	Willowband	en take time to search their bodies; you sheathe your sword and leave Willowband as quickly as possible, before	NO_CANDIDATE	
 FF08 Scorpion Swamp	207	Mgrs	r each amulet. It takes a while! Finally, he sweeps them into a pouch Mgrs Fa 2 2 dC a” Tf AAT LT ING YC shh EY i%S i EE RTE + ICE Ne ie J Jp SR	CANDIDATES: mers(4), mors(3), mars(0)	
 FF08 Scorpion Swamp	215	lustily	nd spring at you. There is no time to use magic. You swing your sword lustily, and strike the first one in mid-leap and cut off its head. Its compa	NO_CANDIDATE	
-FF08 Scorpion Swamp	229	I1did	‘am sorry, Sir Giant,” you say. ‘I1did not know [ was trespassing. Please tell me, what is the matter?’ Abru	MIXED_TOKEN	
 FF08 Scorpion Swamp	230	Fastidiously	r Master is nowhere in sight. He must have hopped off into the swamp. Fastidiously, you wash the blood and slime off your blade before you search the cl	NO_CANDIDATE	
-FF08 Scorpion Swamp	236	orelse	downstairs, waving your sword, and warn the merry-makers to be quiet —orelse! They laugh at you. You walk towards them angrily . . . and the taver	NO_CANDIDATE	
 FF08 Scorpion Swamp	240	quaff	the three is an old wizard devoted to the cause of Good.” He stops to quaff a long draught from his mug. If you want to hear him out, turn to 205	CANDIDATES: quiff(0)	
 FF08 Scorpion Swamp	248	thunderously	ir. Its talons clutch you firmly around the waist, and its wings beat thunderously. Inan instant the clearing is far below you. The Eagle flies north-ea	NO_CANDIDATE	
 FF08 Scorpion Swamp	253	stockier	gned for dwarves! For the next hour, you will be somewhat shorter and stockier than usual, and your nose will be very big. After that the effects wi	NO_CANDIDATE	
@@ -509,11 +488,9 @@ FF09 Caverns of the Snow Witch	32	eanderthals	ridge {turn to 278). The followers
 FF09 Caverns of the Snow Witch	37	sEILnii	e dark domain of a NIGHT STALKER and you must fight it. MIGHT STALKER sEILnii STAMINA 8 During each round of combat, you must reduce your Attack St	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	47	arTiit	he swirling snow combine to make the going slow {turn to 337). serene arTiit!	CANDIDATES: artist(4)	
 FF09 Caverns of the Snow Witch	59	Wilch's	al with you. He is made of quartz which has been animated by the Snow Wilch's sorcery. Edged weapons will not harm the Crystal Warrior — your sword	CANDIDATES: welch's(0), witch's(0)	
-FF09 Caverns of the Snow Witch	67	Yeli's	at to do, 50 Gold Pieces await you if you return with evidence of the Yeli's death to Big Jim Sun; but the thought of a quest through the Crystal 	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	68	arnziged	Mime arnziged LL Between her screams the Banshee tells you that you are going to di	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	69	0H	sible attack on Stonebridge by the Hill Trolls (turn to 348). GN om ™ 0H on RS mG wT wl gd EE	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF09 Caverns of the Snow Witch	70	obedi	ed the sentence when he screams in pain. He tries in vain to pull the obedi- nce collar from his neck, begging forgiveness at the op of his voice	NO_CANDIDATE	
-FF09 Caverns of the Snow Witch	71	ounteract	ying you. The old man miles and says, ‘Death Spells? They are easy to ounteract. You just need a jar of my special mixed herbs, a bargain at only so 	CANDIDATES: counteract(0)	
 FF09 Caverns of the Snow Witch	72	lusionist	nds and throw it on to the floor. It shatters into any pieces and the lusionist turns and flees into the skull mouth, screaming at the top of his voi	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	84	10in	est. If your sTa- Mina total is 10 or less, turn to 44. If it exceeds 10in	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF09 Caverns of the Snow Witch	85	skive	ess than Ash's SKILL, turn to 175. If the total is greater than Ash's skive,	NO_CANDIDATE	
@@ -522,19 +499,16 @@ FF09 Caverns of the Snow Witch	106	whicha	nel, you see a gap. You walk up to it 
 FF09 Caverns of the Snow Witch	110	Nightis	Nightis approaching and you decide to camp in the shelter of some rocks and b	CANDIDATES: nightie(0)	
 FF09 Caverns of the Snow Witch	116	ipirm	ur blood. You will be her servant forever in the world of the undead. ipirm ppm Aes	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	118	sTaMi	mth, The stew is delicious and you feel your strength resuming. Add 5 sTaMi- Ha points. With renewed energy, you decide to leave the hut to conti	CANDIDATES: stamp(7), itami(0), shami(0)	
-FF09 Caverns of the Snow Witch	145	atany	ealize that you have been asleep for hours and that the sun will rise atany moment. Adjusting your sun-mask, you turn to face east, hardly daring	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	164	unbend	magnificent sword clenched in the hand of one of the dead Trolls. You unbend its fingers and take the finely crafted weapon. Its edge is keen and 	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	164	skrie	 keen and without any effort you slice through a nearby branch. Add 1 skrie point, Redswift urges you to hurry in case there are more Trolls near	CANDIDATES: serie(2)	
 FF09 Caverns of the Snow Witch	171	6oo	rry. You decide to fill your backpack with Gold Pieces, and you count 6oo in all. However, for each 50 you take, you will have to remove one it	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF09 Caverns of the Snow Witch	171	torchlit	ng behind. Walking through the illusion you find yourself in a narrow torchlit tunnel which you walk down in single file, It soon ends at a junction	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	187	iemprei	FL iemprei As you draw your sword, the Gnome yells an order to the dull-witted N	NO_CANDIDATE	
-FF09 Caverns of the Snow Witch	197	Pledding	nd- and toe-holds into the side of the crevasse and haul yourself up. Pledding your way through the thick SNOW, you continue your quest (turn to 212	CANDIDATES: pleading(3), plodding(1), pledging(0)	
 FF09 Caverns of the Snow Witch	211	libran	nd themselves since their fabled war-hammer was stolen from King Gil- libran. Stubb is concerned by their loss of morale and takes you to-the inn 	CANDIDATES: gibran(0), libra(0), libyan(0)	
 FF09 Caverns of the Snow Witch	220	fyourallat	ing happens until Stubb sneezes loudly and startles you. Roll 1 die. [fyourallat ora, turn to 94. If you roll a 3 or 4, turn to 326. If you roll a	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	221	wearitig	ging down over the entrance, bus you Can see the lower torso of a man wearitig green and purple hose and pointed red slippers. If you wish to throw 	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	225	Lsngrrampniag	2 *Lsngrrampniag pai The blizzard has affected you badly. Your sword- hand is frostbit	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	231	iyo	-hand side of the gorge. If you wish to climb up to the cave, turn to iyo. If you would rather keep on walking up the [E: ee Md were fk, ¥ ys L	CANDIDATES: iwo(3), ino(2), byo(1)	
-FF09 Caverns of the Snow Witch	237	analmost	 comes free with surprising ease, You have chosen the Sword of Speed, analmost weightless yet strong and sharp sword. Add 1 SKILL paint, If you wish	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	250	sxitr	- lease the spear; but the images remain, affecting your mind. Lose 1 sxitr point. If you wish to If you wish to walk directly through to the tun	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	252	clirly	ame of a wooden hut, almost hidden among the branches, If you wish to clirly up the ladder to the tree-house, turn to 398. If	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	256	BIED	he diving Bird-man. It veers away slightly but turns to attack again. BIED-M AN SKILL 12 STAMINA agr—asH	CANDIDATES: bird(67), tied(44), died(34)	
@@ -548,7 +522,6 @@ FF09 Caverns of the Snow Witch	294	IEE	t luckily your backpack takes the brunt o
 FF09 Caverns of the Snow Witch	299	memgeznpe	nnel, turn to 214. If you would rather draw your FEEL y- At Santa! do memgeznpe 12	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	313	Axeman	LL STAMINA 1 Knight Gg 10 2 Barbarian 8 B 3 Dwarf = & 5 Ninja fa f [3 Axeman 6 ”	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	320	5TA	is ready to eat and you enjoy a delicious and nourishing feast, Add 4 5TA- MINA points. You may now either go back across the fiver over the ro	DIGIT_JUNK (stat/reference mixed letters and digits)	
-FF09 Caverns of the Snow Witch	328	erack	You hand the Healer your silver object. He throws it through the erack and whistles loudly through his fingers. A few moments later you hear	CANDIDATES: crack(86), track(75), brack(0)	
 FF09 Caverns of the Snow Witch	340	Yourarm	er you rolled was even, the whip misses you but the dart plunges into Yourarm, Lose 3sTamima	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	340	3sTamima	was even, the whip misses you but the dart plunges into Yourarm, Lose 3sTamima	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF09 Caverns of the Snow Witch	352	Glant’s	The iron ball flies through the air but whistles past the Frost Glant’s head. You have no time to reload and must rely on your sword-arm agai	NO_CANDIDATE	
@@ -556,7 +529,6 @@ FF09 Caverns of the Snow Witch	353	rolla1orz	 boots. Let us draw lots again to d
 FF09 Caverns of the Snow Witch	365	actopus	and Stubb kneeling in submission to a horrible robed creature with an actopus-like head. Two of its tentacles are wrapped around your friends’ head	CANDIDATES: octopus(3)	
 FF09 Caverns of the Snow Witch	366	pitand	the Goblin you slew, you cut hand- and toe-holds into the side of the pitand haul yourself up. Picking up your sword, you decide which way to head	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	376	Drwarf	gether back to the junction where the Dwarf turns right. You tell the Drwarf that you intend to carry straight on to find the Snow Witch, as turni	NO_CANDIDATE	
-FF09 Caverns of the Snow Witch	382	sSKILL	ll battle-cry, pulls back his cloak and grips his sword. MOUNTAIN ELF sSKILL& STAMINA f If you win, turn to 208,	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	388	memati	why they are there, but cannot come up with an answer. Will you: - LR memati er 1 B,	NO_CANDIDATE	
 FF09 Caverns of the Snow Witch	395	Helsa	er way. He is wearing a white cloak with a hood pulled over his head. Helsa MOUNTAIN ELF, one of the Snow Witch's follow- ers. Will you: Mod your	CANDIDATES: helga(0), hella(0)	
 FF09 Caverns of the Snow Witch	397	Plisqurntinasageng	ert bowman: his arrow kills you instantly when it pierces your heart. Plisqurntinasageng sh i—	NO_CANDIDATE	
@@ -566,7 +538,6 @@ FF09 Caverns of the Snow Witch	400	Drward	ends Redswift and Stubb. You are sudde
 FF10 House of Hell	9	sxrLLy	ne at a time: First FIRE SPRITE SKILL STAMINA 4 Second FIRE SPRITE ~~ sxrLLy STAMINA 3 Each time they wound you, you risk the added danger of thei	NO_CANDIDATE	
 FF10 House of Hell	17	skIiLL8	the other advances. Resolve your fight with him: THE MASTER'S SERVANT skIiLL8 stamina If you defeat him, you may leave the room (turn to 131).	MIXED_TOKEN	
 FF10 House of Hell	30	SKILL9	nife, add 3 points to your skill during the fight: THE EARL OF DRUMER SKILL9 STAMINA 10	MIXED_TOKEN	
-FF10 House of Hell	50	skivLL	all bat. If you use this in a fight, it will count as a WEAPON (add 3 skivLL points). Now you must return to the matter of your visitor. Will you 	NO_CANDIDATE	
 FF10 House of Hell	66	lessly	y see the pentacle. But its power cannot be denied. They watch power- lessly as you back down the other passageway and	NO_CANDIDATE	
 FF10 House of Hell	67	NANKA	o longer in the room! Your body has been sucked into the flask by the NANKA - a type of Evil Genie — living inside it. Your adventure ends here.	CANDIDATES: lanka(0), nanak(0), nanda(0)	
 FF10 House of Hell	93	capfuls	d pass it to him. He gulps it down and licks his lips. After two more capfuls, he is definitely slurring his speech. You tell him that you have hea	NO_CANDIDATE	
@@ -590,7 +561,6 @@ FF11 Talisman of Death	44	1LUCK	an of Death. It is cold and heavy. At last you h
 FF11 Talisman of Death	60	accusingly	 spell. ‘It is a lie,” says the Priest. The Shieldmaiden turns to you accusingly. ‘Why are you lying to us? [ ask you again, who are you and what are 	NO_CANDIDATE	
 FF11 Talisman of Death	66	weaselly	jump aside and meet the attack of the two bruisers. As you do so, the weaselly thief mercilessly kills the jeweller. You must fight both thieves. SK	NO_CANDIDATE	
 FF11 Talisman of Death	70	doubtfully	Her eyebrows rise in surprise. All four of them look at you doubtfully. The Priest pauses, then says, ‘Itis the truth and spoken from a true	NO_CANDIDATE	
-FF11 Talisman of Death	76	sSTAM	you and her sword pierces your arm as you drop the empty vial. Lose 2 sSTAM- INA points. If you are still alive you must fight the High Priestess	NO_CANDIDATE	
 FF11 Talisman of Death	91	limned	ppears to you and seems to be giving advice. The shimmering that once limned his sword now surrounds him like a halo. He urges you to enlist the h	CANDIDATES: limbed(0), limped(0)	
 FF11 Talisman of Death	92	brusquely	‘Well if you won't trust me you must go your own way,” he says brusquely. ‘If you have lost something and wish to regain it you should contact	NO_CANDIDATE	
 FF11 Talisman of Death	110	Hoglord	The Hoglord says, ‘1 will help you, man-thing, for you may help me. An ancient Re	NO_CANDIDATE	
@@ -662,7 +632,6 @@ FF12 Space Assassin	132	foggiest	ort of sub-self of you?’ Will you tell the ro
 FF12 Space Assassin	137	neurotoxing	 read. Une is on the nervous systems of molluscs, the second is about neurotoxing and the third is an article on robotics. They are all possibly releva	CANDIDATES: neurotoxin(0), neurotoxins(0)	
 FF12 Space Assassin	137	Adoenlure	have time to peruse one of them, Which will it be? Write down on your Adoenlure Sheet which volume you choose to read. Having completed this you retu	NO_CANDIDATE	
 FF12 Space Assassin	139	outdistance	u run from the cave with the beast in hot pursuit. In your efforts to outdistance it, you lose z points of sTamina. Which way will you go now — north {	NO_CANDIDATE	
-FF12 Space Assassin	145	Molluse	ected its release, it gives you a small sachet of what it calls “Anti-Molluse Formula Four’ - evidently very popular on the planet Ti. If you haven	CANDIDATES: mollusc(2), mollusk(0)	
 FF12 Space Assassin	149	cogitates	The creature cogitates deeply, looking more disturbed and dumbfounded with every second. Its	NO_CANDIDATE	
 FF12 Space Assassin	155	Fossnik	‘Aha!’ you cry. “The cylinder from the Fossnik is a key for the door.” You push the cylinder into the hole next to t	NO_CANDIDATE	
 FF12 Space Assassin	159	WINGEDSCORPION	re is nowhere to run or hide; you will have to fight it hand to hand. WINGEDSCORPION skills STAMINA B	NO_CANDIDATE	
@@ -683,12 +652,10 @@ FF12 Space Assassin	229	tripedal	The corridor ends in a circular room occupied b
 FF12 Space Assassin	244	pensively	lucky, he'll only get ninety-nine years instead of the chair. He nods pensively and seems repentant. It is at this moment that you feel decidedly ill	NO_CANDIDATE	
 FF12 Space Assassin	267	FPORTABOT	7 2 Fifth PORTABOT 7 2 Sixth PORTABOT 7 2 Seventh PORTABOT 7 z Eighth FPORTABOT 7 2	NO_CANDIDATE	
 FF12 Space Assassin	275	sTamimas	 into the room. Roll one die and subtract the result from each of the sTamimas of the guards: First GUARD STAMINA 4 Second GUARD STAMINA 4 You use u	NO_CANDIDATE	
-FF12 Space Assassin	277	IFSTATUS	; if you want to turn on the spot bo face north, turn to 241. STATUS: IFSTATUS equals 7 or 8, turn to 123; if it equals 1 or 16, turn to 66; if it e	NO_CANDIDATE	
 FF12 Space Assassin	279	steelwork	As you have the steelwork of the gantry for cover, the machines will have some difficulty in hi	CANDIDATES: steelworks(0)	
 FF12 Space Assassin	280	distrustfully	freedom one last request, a moment of reprieve!’ You just look at him distrustfully, ‘I'm a compulsive gambler,’ he tells you. "Will you play just one ha	NO_CANDIDATE	
 FF12 Space Assassin	281	DESTRELDCTIONIN	he tunnel, tripping over the abundance of pipes, the voice continues: DESTRELDCTIONIN T MINUS FIVE MINUTES You come to another access hatch at the end of t	NO_CANDIDATE	
 FF12 Space Assassin	283	birttons	bot's feet. Looking closer you see there are three different coloured birttons to press to open it — blue, green and red. Intrigued, you decide to o	NO_CANDIDATE	
-FF12 Space Assassin	291	Vindervecken	ent to get Cyrus (turn to 363) or that you are one of the crew of the Vindervecken (turn to 12)?	NO_CANDIDATE	
 FF12 Space Assassin	303	maolished	The room, along with the Pillboxes, has been de- maolished. The only recognizable details left are the two exit doors — one is a	NO_CANDIDATE	
 FF12 Space Assassin	303	pockmarked	e other has two short black levers protruding from it. Both are a bit pockmarked, but still serviceable. Which will you take - the standard door (turn	NO_CANDIDATE	
 FF12 Space Assassin	304	decelerates	You press the buttons on the homing device. Immediately, the beast decelerates to comic slow mo- tion, the air glows orange and strange other-worldl	CANDIDATES: decelerate(1), decelerated(0)	
@@ -699,18 +666,15 @@ FF12 Space Assassin	308	aszanlt	E DEITY 1. whip i 1 z halos 0 T % spear 7 i Fl e
 FF12 Space Assassin	308	Llaslor	1. whip i 1 z halos 0 T % spear 7 i Fl electric lash i We z 5 aszanlt Llaslor [J 5 [i disanbegraior 5 instal destruction	NO_CANDIDATE	
 FF12 Space Assassin	308	disanbegraior	los 0 T % spear 7 i Fl electric lash i We z 5 aszanlt Llaslor [J 5 [i disanbegraior 5 instal destruction	NO_CANDIDATE	
 FF12 Space Assassin	309	unreassuring	et it is still within the Vandervecken. The path, looking tenuous and unreassuring, flies arrow-straight into the distance. You head across it, eventual	NO_CANDIDATE	
-FF12 Space Assassin	312	molluse	You fight them hand to hand. If you have read the book on molluse nervous systems you inflict 1 extra point of damage every time you hi	CANDIDATES: mollusc(2), mollusk(0)	
 FF12 Space Assassin	323	to115	h {turn to 121), east (turn to 359), west (turn to 27) or south (turn to115)7? You are in the middle be vast, sell lake flanked by	MIXED_TOKEN	
 FF12 Space Assassin	324	octopoid	ou from your find, especially when you turn to see that a house-sized octopoid Bivalve has a firm grip on your leg with one of its tentacles. It dra	NO_CANDIDATE	
 FF12 Space Assassin	325	prabable	totem pole, There is no movement or sign of life other than a few im- prabable-looking chickens scratching in the dust, If you haven't been here bef	CANDIDATES: probable(2)	
 FF12 Space Assassin	328	gopzles	at you might have upon your person, such as a gravity bomb, infra-red gopzles, nerve gas, ete. Failure to pay will result in your instantaneous tra	NO_CANDIDATE	
 FF12 Space Assassin	339	Mahh	‘Mahh . . ." exclaims one. ‘Don’t lie to us,’ says the other. Little panels	CANDIDATES: mah(2), mash(2), mahi(1)	
 FF12 Space Assassin	347	domeheads	le to add effect. Nobody likes a dangerous madman, least of all these domeheads, They stand very still. You make them lie down and throw away their b	NO_CANDIDATE	
-FF12 Space Assassin	356	iand	Following it for a few minutes you come across a door set in the left-iand wall. Will you open this door (turn to 5) or continue down the corrid	CANDIDATES: hand(989), land(258), sand(149)	
 FF12 Space Assassin	359	entwines	 you pass by a particularly large shrub, it sends out a creeper which entwines itself around If you are Unlucky, you must fight the plant. If you ~ 	CANDIDATES: entwined(2)	
 FF12 Space Assassin	360	TRANSTUBE	tches in the room; one is labelled accELERATOR 48 while the other has TRANSTUBE 113-24 stencilled on it. Both open into narrow access tunnels. Which 	NO_CANDIDATE	
 FF12 Space Assassin	360	transtube	els. Which will you enter: the accelerator tunnel (turn to 72) or the transtube tunnel (turn to 129)?	NO_CANDIDATE	
-FF12 Space Assassin	373	Stopl	he wall behind this unfriendly being are three large circular doors. ‘Stopl’ it says, peering at you with a pair of close-set beady eyes. To pass	CANDIDATES: stop(358), stops(132), stool(18)	
 FF12 Space Assassin	377	winched	cage-like elevator materializes around the frozen alien which is then winched away by unseen forces through the ceiling of the room, The weird ligh	CANDIDATES: winches(1), cinched(0), pinched(0)	
 FF12 Space Assassin	381	US11	awatt Phaser while your opponent will be using the lighter but faster US11 Tank Destroyer armed with a foot Bevawatt Phaser. Good luck.” The lig	MIXED_TOKEN	
 FF12 Space Assassin	381	ocou	f SHIELDS carried by a vehicle reaches zero then that vehicle and its ocou- pant are destroyed. When you fire at your opponent, roll two dice. I	NO_CANDIDATE	
@@ -733,13 +697,11 @@ FF13 Freeway Fighter	13	mitention	gs. When they are na more than fifty metres be
 FF13 Freeway Fighter	17	FIRErow	OR CYCLE FIREPOWER f ARMOUR g During this Vehicle Combat, reduce your FIRErow- ER by 2 because of your car's immobility. If you win,	NO_CANDIDATE	
 FF13 Freeway Fighter	21	asfied	e back tyres, and screw them up tight again, Add 2 ARMOUR points. Sa- asfied that everything is as well as can be expected, you set off south agai	NO_CANDIDATE	
 FF13 Freeway Fighter	23	teeters	s under, but do not see the laughing man on top of it. A stone pillar teeters on the edge of the parapet, held from falling by the man. As he sees 	CANDIDATES: teeter(2), peeters(0), testers(0)	
-FF13 Freeway Fighter	24	casuvally	overed with barbed wire and a heavily tattooed, bare-chested man sits casuvally astride it, bran- dishing a machine-gun. In a gruff voice he says, 'l	NO_CANDIDATE	
 FF13 Freeway Fighter	24	2ce	 of the moment. Never heard of them,” the man replies, *Still, we'll =2ce against anybody. Follow the road down to the burnt-out house and you'	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF13 Freeway Fighter	26	terest	ng-rooms, which have also been ransacked, After finding nothing of in terest you walk outside but are stopped in you tracks when you see a man dre	CANDIDATES: merest(1), teresa(0)	
 FF13 Freeway Fighter	26	duces	over the Interceptor Chanting incoherent words, he steps back and pro duces a box of matches, strikes a match and holds i you would rather run ov	CANDIDATES: ducks(6), duce(4), dunes(3)	
 FF13 Freeway Fighter	29	sTami	 hits you in the shoulder. Roll 1 die and deduct the number from your sTami- Na score, You wonder how long your Med-Kit is going tolastif the mis	CANDIDATES: stamp(7), itami(0), shami(0)	
 FF13 Freeway Fighter	29	tolastif	 from your sTami- Na score, You wonder how long your Med-Kit is going tolastif the mission is going to continue being = dangerous. When you are fina	NO_CANDIDATE	
-FF13 Freeway Fighter	32	foud	ne which rolls down the hill a few metres. The sound it makes is very foud in the quiet of the desert night. Test your Luck. If	CANDIDATES: four(253), food(215), found(156)	
 FF13 Freeway Fighter	34	mirigued	ing-station at the junction, named Joe's Garage. You stop, as you are mirigued by the hot-rod parked around the side, looking clean and in running c	NO_CANDIDATE	
 FF13 Freeway Fighter	34	Lhelp	fice, wearing a [-shirt and blue jeans, She smiles and says, "Hi, can Lhelp you?” If you wish to talk to her, turn to 302. If	CANDIDATES: whelp(0)	
 FF13 Freeway Fighter	35	sxill	e abreast towards the bridge. Roll one die and add the number to your sxill, making a note of the total. Roll the die again and add the number to	CANDIDATES: skill(1476), still(682), shill(22)	
@@ -755,9 +717,8 @@ FF13 Freeway Fighter	57	ehnson	dogs attacked me. Shot one of them and the others
 FF13 Freeway Fighter	57	Jehnson	 ain't got no petrol, They just rob people who stop there.” You thank Jehnson for the advice, wish him luck and walk back bo the Interceptor, [ts p	CANDIDATES: johnson(4)	
 FF13 Freeway Fighter	63	underbody	on spikes all over the road. But the Ford is equipped with a powerful underbody air-jet which blows all but one of the iron spikes off the road. The 	NO_CANDIDATE	
 FF13 Freeway Fighter	63	FIREFOWERS	oks set to determine the outcome of this duel by ramming. YELLOW FORD FIREFOWERS ARMOUR 16 A successful ram will reduce a car's ARMOUR by 2 points. If	NO_CANDIDATE	
-FF13 Freeway Fighter	83	FIREPOWERS	 at the sky bandits overhead, who return fire immediately. HELICOPTER FIREPOWERS AmrMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 	CANDIDATES: firepower(3)	
-FF13 Freeway Fighter	83	AmrMOUR	 bandits overhead, who return fire immediately. HELICOPTER FIREPOWERS AmrMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 because 	NO_CANDIDATE	
-FF13 Freeway Fighter	83	eigre	ICOPTER FIREPOWERS AmrMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 because of your car's immobility. If you	CANDIDATES: eiger(0), emigre(0), tigre(0)	
+FF13 Freeway Fighter	83	FIREPOWERS	 at the sky bandits overhead, who return fire immediately. HELICOPTER FIREPOWERS ARMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 b	CANDIDATES: firepower(3)	
+FF13 Freeway Fighter	83	eigre	LICOPTER FIREPOWERS ARMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 because of your car's immobility. If you	CANDIDATES: eiger(0), emigre(0), tigre(0)	
 FF13 Freeway Fighter	84	redback	 dark and warm environment of the outhouse is the perfect habitat for redback spiders. Your disturbed dreams make you toss and turn, and your arm b	NO_CANDIDATE	
 FF13 Freeway Fighter	84	ltinstinctively	you toss and turn, and your arm brushes against one of these spiders. ltinstinctively bites you, emptying virulent poison into your veins. Roll one die and	NO_CANDIDATE	
 FF13 Freeway Fighter	85	pipet	TAMINA is 10 or greater, turn to 107. If your current STAMINA is I ee pipet. Fm	CANDIDATES: pipe(36), pipes(10), piped(0)	
@@ -796,10 +757,7 @@ FF13 Freeway Fighter	221	orenter	ss to the reserves of petrol. It is now virtual
 FF13 Freeway Fighter	227	FITGHW	the ground only a metre away. You immediately sit up and return fire, FITGHW AYMAN SKILL 8 STAMINA 12 Resolve this combat using the Shooting rules	NO_CANDIDATE	
 FF13 Freeway Fighter	240	velloww	to the starting-line, Your opponent draws alongside you in his bright velloww Ford, You see that it is armed with two machine-guns and a grenade-la	NO_CANDIDATE	
 FF13 Freeway Fighter	240	pullsitdown	ween the two cars raises a white towel into the air and then suddenly pullsitdown to signal the start of the race. Roll two dice. I the total is the sa	NO_CANDIDATE	
-FF13 Freeway Fighter	241	rotling	ption area, where your nostrils are filled with a nauseating smell of rotling vegetation, You shine your torch around and see rubbish and filth str	CANDIDATES: rolling(68), rotting(18), roiling(0)	
-FF13 Freeway Fighter	256	sSTAMINA	6 Although bleeding badly, you manage to reach your car. Lose 1 extra sSTAMINA point. You flop down into the driver's seat and open one of the packs	NO_CANDIDATE	
 FF13 Freeway Fighter	277	5KI1LL	open and inside you find a bullet- proof vest. Add 1 Luck point and 1 5KI1LL point, You put it on under your jacket and return to your car to driv	DIGIT_JUNK (stat/reference mixed letters and digits)	
-FF13 Freeway Fighter	284	FIREPFOWER	egins firing the machine: guns mounted in its headlight compartments. FIREPFOWER ARMOUR TOYOTA o 1% E-TYPE JAGUAR 0 12 COMMODORE 8 13 Fight each car o	NO_CANDIDATE	
 FF13 Freeway Fighter	289	hghts	he advancing vehicle, but cannot see anything except for the blinding hghts. Your 290 bullets fail to hit their target, unlike the Animals machin	NO_CANDIDATE	
 FF13 Freeway Fighter	290	FIREFDOWERDG	hich starts to spit bullets at you from its machine-gun. ARMOURED CAR FIREFDOWERDG ARMOUR 20	NO_CANDIDATE	
 FF13 Freeway Fighter	291	DUELLIST	an with his pistol pointed straight at you. Both of you fire at once. DUELLIST SKILL Q stamina Carry out one Attack Round using the Shooting rules. 	NO_CANDIDATE	
@@ -810,9 +768,7 @@ FF13 Freeway Fighter	331	FIREFOWERDQ	ack, and its operator begins firing as soon
 FF13 Freeway Fighter	336	forlornly	 impossible to drive on the shredded tyre any longer. You look around forlornly at the deserted countryside and realize that nobody will come to your	NO_CANDIDATE	
 FF13 Freeway Fighter	352	FIREPOWERG	 the flash of machine-gun fire spitting from its turret. ARMOURED CAR FIREPOWERG ARMOURZO During this Vehicle Combat reduce your FIRE- POWER by 2 beca	CANDIDATES: firepower(3)	
 FF13 Freeway Fighter	352	ARMOURZO	of machine-gun fire spitting from its turret. ARMOURED CAR FIREPOWERG ARMOURZO During this Vehicle Combat reduce your FIRE- POWER by 2 because of yo	NO_CANDIDATE	
-FF13 Freeway Fighter	368	yourattacker	308 As you pull the dagger from your side, yourattacker draws a small revolver from his concealed shoulder holster. You will 	NO_CANDIDATE	
 FF13 Freeway Fighter	369	baot	nd find yourself driving along a twisting road which cuts through the baot- tom of a deep canyon (turn to 130).	CANDIDATES: boat(58), boot(23), bao(4)	
-FF13 Freeway Fighter	378	Tiunction	re, You overtake it without incident and drive on until you reach the Tiunction. You turn left to head south along the straight desert road turn to 3	NO_CANDIDATE	
 FF14 Temple of Terror	1	tromo’s	romo! After spend- ing a peaceful night in the forest, you reach Yaz- tromo’s tower by mid-morning the next day. You follow him up the spiral stair	NO_CANDIDATE	
 FF14 Temple of Terror	2	Sandworms	 in size, It depicts a scene of the lost city being attacked by Giant Sandworms. If you wish to take a closer look at the wood-carving, turn to 302. 	NO_CANDIDATE	
 FF14 Temple of Terror	6	cowrie	It is impossible to avoid stepping on some of the hundreds of cowrie shells. As you do so, all the shells suddenly cluster together and fo	CANDIDATES: comrie(0), corrie(0), lowrie(0)	
@@ -883,7 +839,6 @@ FF14 Temple of Terror	377	POMIUED	a JEL unagg FTO] TARERCLT LEC SIF STE SOOT TOT
 FF14 Temple of Terror	377	Gargois	 stretches into the distance. If left ear to the middle of his chin. “Gargois his name,’ you wish to crawl down the tunnel, turn to 95. If you says	NO_CANDIDATE	
 FF14 Temple of Terror	377	FPicce	ot come free in Fort If you win, turn to Joo. Blacksand. Another Geld FPicce and Ul introduce you to the ships make,” Once sprain yi reach into yo	NO_CANDIDATE	
 FF14 Temple of Terror	389	GIANTSANDWORM	 oval mouth, It is at least twenty metres long and you must fight it. GIANTSANDWORM SKILL 10 STAMINA 20	NO_CANDIDATE	
-FF14 Temple of Terror	398	CAVETROLL	inst the Cave Troll who has discovered you during its nocturnal hunt. CAVETROLL SKILL 3 STAMINA GQ If you win, you try to settle down again, but toss	NO_CANDIDATE	
 FF15 Rings of Kether	1	infilkra	e entering the Aleph Cygni system and, if there has been any criminal infilkra- tion into the Galactic Vice Squad, there could be a very hot recepti	NO_CANDIDATE	
 FF15 Rings of Kether	1	HYXTERSTACE	ctic Vice Squad, there could be a very hot reception. FOUR MINUTES TO HYXTERSTACE TERMINATILH Swivelling in your crash couch; you run a check through y	NO_CANDIDATE	
 FF15 Rings of Kether	1	TERMINATILH	uad, there could be a very hot reception. FOUR MINUTES TO HYXTERSTACE TERMINATILH Swivelling in your crash couch; you run a check through your spacecra	NO_CANDIDATE	
@@ -1092,7 +1047,6 @@ FF16 Seas of Blood	86	unsheathing	'Move, scum!' you say, unsheathing your scimit
 FF16 Seas of Blood	102	unimposing	town elder through the streets, arriving in a few minutes at a rather unimposing public building. As soon as he opens the door, a large number of sold	NO_CANDIDATE	
 FF16 Seas of Blood	109	sailless	As you pass the island of Trysta, a dark and sailless barge comes ploughing through the sea towards the Banshee. Its decks 	NO_CANDIDATE	
 FF16 Seas of Blood	112	unsling	roglodytes are not fooled by this attempted diversion. They spot you, unsling their spears and charge up the stairs. Drawing your sword, you dash	NO_CANDIDATE	
-FF16 Seas of Blood	121	MartuAmurru	treets of the town with the aim of escaping into the forests of Mount MartuAmurru (turn to 355)?	NO_CANDIDATE	
 FF16 Seas of Blood	125	Awkmute	Having defeated the Awkmute, you may take its staff. From now on, whenever you fight an opponent 	NO_CANDIDATE	
 FF16 Seas of Blood	133	circumnavigating	You wander around the island, completely circumnavigating it within a couple of hours. Not finding anything of any interest, yo	NO_CANDIDATE	
 FF16 Seas of Blood	151	roughhewn	usly a Roc nest. Looking inside, you discover the narrow opening to a roughhewn tunnel leading into the mountain-side. Just as you crawl in, alone, t	NO_CANDIDATE	
@@ -1101,7 +1055,6 @@ FF16 Seas of Blood	181	lethargically	s a bend in the river, you see a stately pl
 FF16 Seas of Blood	186	Kishians	end their property. As you all emerge from the cover of the corn, the Kishians charge, MILITIAMEN STRIKE8 STRENGTH 10	NO_CANDIDATE	
 FF16 Seas of Blood	186	STRIKE8	ll emerge from the cover of the corn, the Kishians charge, MILITIAMEN STRIKE8 STRENGTH 10	MIXED_TOKEN	
 FF16 Seas of Blood	194	octopedal	After just one day, a caravan of enormous ochre-coloured octopedal beasts shambles over a ridge and into sight. The heavy pack-animals a	NO_CANDIDATE	
-FF16 Seas of Blood	195	Braineaters	ly constructed by a magical being of high potency, drives the vicious Braineaters from your body before they can do any more damage. Leaving the other 	NO_CANDIDATE	
 FF16 Seas of Blood	202	Shazi	eye whistles this down to a competition between four favourites: Omar Shazi, Basilisk, Wazi Biin and el-Savak. You must place a bet of 20 Gold Pi	CANDIDATES: ghazi(0), shadi(0), shafi(0)	
 FF16 Seas of Blood	214	AXILLON	 repose upon a raised dais. The dais is inscribed with the following: AXILLON WARRIOR SAINT SLAYER OF DRAGONS The figure has a crossbow of ebony sl	NO_CANDIDATE	
 FF16 Seas of Blood	215	Revelries	castle, bedecked with banners and guarded by hundreds of men-at-arms. Revelries are in progress in the central courtyard. Leaving your crew here to p	NO_CANDIDATE	
@@ -1516,8 +1469,6 @@ FF18 Rebel Planet	192	codenames	lice headquarters. Before you die in agony, you 
 FF18 Rebel Planet	192	niission	s. Before you die in agony, you will reveal all - the codenames, your niission, your connection with SAROS. You have failed utterly.	NO_CANDIDATE	
 FF18 Rebel Planet	200	identifit	200 To your horror, you realize that there is a massive identifit hologram of you in the spaceport, with the caption: ‘ENEMY OF THE EMP	NO_CANDIDATE	
 FF18 Rebel Planet	204	inissing	asement of the former Adolpho videorama. A neon sign, with many bulbs inissing, still advertises the last feature, a classic science-fiction comedy 	NO_CANDIDATE	
-FF18 Rebel Planet	207	eyebalils	ness, you clamber to your feet Immediately, a bright light stabs your eyebalils; you instinctively cover your face with your arm. Behind the light yo	NO_CANDIDATE	
-FF18 Rebel Planet	238	Juxury	238 The ‘job’ turns out to be stealing some of the Juxury goods from your own cargo This confirms your suspicion that you are d	CANDIDATES: luxury(1)	
 FF18 Rebel Planet	238	keteer	o This confirms your suspicion that you are dealing with a black mar- keteer. The first journey is easy, since the Arcadian guards find nothing od	NO_CANDIDATE	
 FF18 Rebel Planet	239	T'mina	hen you enter, you find him just getting ready to leave fora lecture, T'mina hurry,” he says. ‘What do you want?’ You tell him that Mehita suggest	CANDIDATES: tamina(3)	
 FF18 Rebel Planet	246	glorous	. er... had no idea that the other spaceship was piloted by one of my glorous masters. My desire is only to serve: | thought it might be a pirate, 	CANDIDATES: glorious(3)	
@@ -1527,7 +1478,6 @@ FF18 Rebel Planet	249	hausted	249 You get hopelessly lost, and more and more ex 
 FF18 Rebel Planet	249	stasmma	hausted, as the heavy gravity of Halmuris takes its tall. Reduce your stasmma by 1 paint Eventually, you find yourself in the administrative part o	NO_CANDIDATE	
 FF18 Rebel Planet	260	Adoipho	 arranged to meet a friend outside the Adolpho. He tells you that the Adoipho is not far away, on North 20-East 7 Street. ‘And where are we now?’ y	NO_CANDIDATE	
 FF18 Rebel Planet	278	chirpiness	Anythin’ you say.” There are times when you find a robot's programmed chirpiness out of place! It releases you, however, and you put the Arcadian in y	NO_CANDIDATE	
-FF18 Rebel Planet	290	Arcadiansg	290 In the morning, you knock on the door of the Arcadiansg’ quarters, with the pretext of inquiring after Musca’s health. The ot	NO_CANDIDATE	
 FF18 Rebel Planet	298	ROCKBUZZARD	our precipitous arrival awakens the bird, which instinctively attacks ROCKBUZZARD SKILL 6 STAMINA 8 If you win without being wounded by its beak or tal	NO_CANDIDATE	
 FF18 Rebel Planet	313	grotesqueness	 hideous beast you have ever seen or imagined — a Laphodorm, bred for grotesqueness as well as fighting ability. It is covered in red scales; it has a re	NO_CANDIDATE	
 FF18 Rebel Planet	326	glazium	urniture. The air is thick with the smell of alcohol and the smoke of glazium, a mild legal drug One or two of the Arcadians, however, are showing 	NO_CANDIDATE	
@@ -1757,7 +1707,6 @@ FF20 Sword of the Samurai	33	ifbegins	33 Az you approach the estuary through the
 FF20 Sword of the Samurai	33	bespatterad	n, but the rainfall 15 torrential and you are soon soaked through and bespatterad with mud from head to foot. Tt rains for two days, by which time you 	NO_CANDIDATE	
 FF20 Sword of the Samurai	43	uplanders	ur standing in society is sadly missing in the behaviour of the first uplanders you meet. They are charcoal- burners, gmmed grey with the soot of the	NO_CANDIDATE	
 FF20 Sword of the Samurai	43	gmmed	ehaviour of the first uplanders you meet. They are charcoal- burners, gmmed grey with the soot of their trade. One of them, younger than the othe	CANDIDATES: gamed(0), gummed(0)	
-FF20 Sword of the Samurai	44	Tseetsin	rds you, saving, Bandit raiders! I am ending now for the fort of Lord Tseetsin.” Suddenly, as he nears you, he levels his spear and spurs his horse 	NO_CANDIDATE	
 FF20 Sword of the Samurai	44	STAMINAQG	ponds. You must fight the treacherous Samurai. SAMURAI HORSEMAN SKILL STAMINAQG If you win, turn to Fz.	NO_CANDIDATE	
 FF20 Sword of the Samurai	45	ROELURO	ew heads await you at the village's edge. You must give battle again. ROELURO-KUBI SKILL stamina	NO_CANDIDATE	
 FF20 Sword of the Samurai	47	19g	rains your vital life force: Lose 1 SKILL and 1 LUCK point. Return lo 19g and fight on.	DIGIT_JUNK (stat/reference mixed letters and digits)	
@@ -2180,7 +2129,6 @@ FF21 Trial of Champions	188	Sukumyvil	ons fir donk. Add 2 sx points and GH sram-
 FF21 Trial of Champions	188	oo0	oints. At last Baron Sukumyvil appears to make the presentation of zo.oo0 Gold Pieces. You stand up te receive the prize, but bord Carnuss clim	MIXED_TOKEN	
 FF21 Trial of Champions	188	Sukam	s up the steps of the platform to intervene. Looking surprised, Baron Sukam@il asks why his hated brother has come to Fane. Tn a voice full of co	NO_CANDIDATE	
 FF21 Trial of Champions	188	Sukumvat	 is representing me. 1 will take the prize, if you don’t mind!” Baron Sukumvat tums to you and says, This year, there is an additional gill for the 	NO_CANDIDATE	
-FF21 Trial of Champions	188	armior	 an additional gill for the victor — any one wish will be granted. Ww armior, what is your wish? Your chance has come and you answer that it is yo	NO_CANDIDATE	
 FF21 Trial of Champions	193	f2sl	Tou hold your nose and run oft down the tunnel as f2sl as you can, expecting to hear the hissing sound of escaping gas. But 	MIXED_TOKEN	
 FF21 Trial of Champions	194	abil	(urn Lo: 366. If you would rather walk on without eating, turn to 47, abil rr	CANDIDATES: bail(4), abi(2), abit(2)	
 FF21 Trial of Champions	195	Turmntozgr	 a two-handed spiked mace. Will you: defend yourself with your sword? Turmntozgr Throw a dagger at your adversary {if you have one)? Turn tof Try to t	NO_CANDIDATE	
@@ -2315,7 +2263,6 @@ FF22 Robot Commando	55	Myrmidons	sPEED Very Fast SKILL § SPECIAL ABILITIES: Non
 FF22 Robot Commando	62	unsalvageable	r herder — which is half buried in the sand. The machine proves to be unsalvageable, but within its cockpit you find two medikits, You may add these to y	NO_CANDIDATE	
 FF22 Robot Commando	65	beribboned	entry outside was the only one. The halls and rooms are littered with beribboned generals, fast asleep. Following the signs, you head for the library 	NO_CANDIDATE	
 FF22 Robot Commando	70	ewvery	ou going to do? You know that, although there are probably Karosseans ewvery- where, their base is at the Capital City. But you can't just charge 	NO_CANDIDATE	
-FF22 Robot Commando	73	trapl	ly the path forks again. To the left, a large sign reads ‘Danger! Man-trapl’ There is no sign by the right path. If you go left, turn to 128. If	CANDIDATES: trap(131), trail(115), traps(25)	
 FF22 Robot Commando	83	sweatsuit	now why you never heard of this experiment, and why the tester in the sweatsuit looked so battered! If you leave the building, turn to 206. If you wa	NO_CANDIDATE	
 FF22 Robot Commando	88	terelon	rosseans, ‘Seven!’ they reply to you. Aha! You have learned the coun- terelon to their password! And because you gave the password, you are free to	NO_CANDIDATE	
 FF22 Robot Commando	93	SKILLGQ	r. Itis lightly built, but speedy and aggressive. ARMOUR 3 speed Fast SKILLGQ SPECIAL ABILITIES: Nong If you defeat the Pteranodon, or if you Escap	NO_CANDIDATE	
@@ -2348,9 +2295,7 @@ FF22 Robot Commando	202	itisa	cklace, rather crude- ly made. But according to th
 FF22 Robot Commando	205	gaudily	tacks you! You make a creditable landing in the middle of a circle of gaudily uniformed Karosseans. You know that your only chance now is to put on	NO_CANDIDATE	
 FF22 Robot Commando	208	Fastin	hape gives it good mobility in the jungle. SERPENT VII ARMOUR § speed Fastin jungle; Medium elsewhere COMBAT BONUS +1 SPECIAL ABILITIES: Any time 	CANDIDATES: fasten(3), fasti(0), fasting(0)	
 FF22 Robot Commando	208	Rollis	here COMBAT BONUS +1 SPECIAL ABILITIES: Any time the Serpent's Attack Rollis 16 or better, it can coil around its foe. From then on, it automatica	CANDIDATES: collis(0), hollis(0), rollie(0)	
-FF22 Robot Commando	215	skiLtis	prepared to fight an invisible opponent. Normally crack troops, their skiLtis low for this fight because of their surprise. Fight them one at a ime	NO_CANDIDATE	
 FF22 Robot Commando	215	SKILL4	ise. Fight them one at a ime: First GUARD SKILLS stamina Second GUARD SKILL4 STAMINA Because of your Cloak, you can Escape, if need be, without ta	MIXED_TOKEN	
-FF22 Robot Commando	217	MIMNI	217 Fight them as a single enemy: MIMNI-ROBOTS ARMOUR SPEED Fast SKILL 10 SPECIAL ABILITIES! None If you Esca	NO_CANDIDATE	
 FF22 Robot Commando	221	eamed	In front of you, a screen is blinking ‘Advanced Game Ready!” You have eamed extra	CANDIDATES: named(16), beamed(12), famed(4)	
 FF22 Robot Commando	229	cubbyholes	On the tenth floor, you find an incredible confusion of cubbyholes, and nothing that looks like a robot or device. There are tall booksh	NO_CANDIDATE	
 FF22 Robot Commando	243	berbboned	With the uniform, you try to bluff your way in. But soon a berbboned officer calls to you, ‘Sergeant! Over here!’ You have no hope of bluf	NO_CANDIDATE	

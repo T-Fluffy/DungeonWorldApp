@@ -85,6 +85,10 @@
 
 # Wave 10j: 600-dpi-confirmed rare words and in-world terms. Targets for the corresponding curated OCR corrections.
 
+# Wave 10t: canonical FF12 spacecraft and verified in-world species names.
+
+# Wave 10u: printed FF04/FF16 in-world terms kept as names, not OCR damage.
+
 160A
 20KK
 7th
@@ -172,6 +176,7 @@ borri
 Borri’s
 borryman
 bowstring
+Braineaters
 brainscan
 Braziers
 breastplates
@@ -232,6 +237,7 @@ croaks
 crones
 crossways
 crumples
+Cualks
 culematter
 curiouser
 cutlasses
@@ -529,6 +535,7 @@ mirewater
 mist-covered
 mizar
 moichi
+Molluse
 monotonously
 moorgate
 mordana
@@ -540,6 +547,7 @@ mortphilio
 mouldering
 mukade
 Munchie
+MUO
 murderously
 musca
 musionist
@@ -596,8 +604,8 @@ plasti
 plateaux
 plexi
 poisoner
-poomchukker
 Poomchukker
+poomchukker
 portabot
 portasack
 postern
@@ -656,8 +664,8 @@ savak
 sawfish
 scabbards
 scabrok
-SCALLOPIAN
 Scallopian
+SCALLOPIAN
 scampers
 Schuter
 scimitars

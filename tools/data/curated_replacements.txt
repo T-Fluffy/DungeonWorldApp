@@ -7086,3 +7086,64 @@ Vanderiecken	Vandervecken
 Vanderpecken	Vandervecken
 VANDERYECKEN	VANDERVECKEN
 Neuburg Keep? turn Lo 28g	Neuburg Keep? turn to 280
+
+# --- Wave 10s: one-edit/merged-word fixes verified against fresh ---
+# --- page contexts; no digit, cipher, or uncertain stat guesses.  ---
+GREMTLIN	GREMLIN
+Hisimage	His image
+YOUF	YOUR
+dilibium	dilibrium
+unemofional	unemotional
+Avzur	Azzur
+welet	we let
+Gonechong	Gonchong
+S5LIME	SLIME
+eatly	early
+runaroundina	run around in a
+syiLL	SKILL
+topofa	top of a
+zive	give
+I1did	I did
+hoton	hot on
+orelse	or else
+Pledding	Plodding
+analmost	an almost
+atany	at any
+erack	crack
+ounteract	counteract
+sSKILL	SKILL
+skivLL	SKILL
+Stopl	Stop
+Tiunction	T-junction
+casuvally	casually
+foud	loud
+rotling	rotting
+sSTAMINA	STAMINA
+yourattacker	your attacker
+CAVETROLL	CAVE TROLL
+Arcadiansg	Arcadians
+Juxury	luxury
+eyebalils	eyeballs
+MIMNI	MINI
+skiLtis	SKILL is
+trapl	trap
+Tseetsin	Tsietsin
+Yeli's	Yeti's
+AmrMOUR	ARMOUR
+FIREPFOWER	FIREPOWER
+MartuAmurru	Martu-Amurru
+
+# --- Wave 10t: fresh-page choice label and canonical-name fixes ---
+# --- Turntoy destinations match section References; Vindervecken is ---
+# --- the FF12 spacecraft; status label spacing and FF21 address are ---
+# --- confirmed by section context.                               ---
+Stand and fight Turntoy	Stand and fight (turn to 100)
+IFSTATUS equals	If STATUS equals
+Vindervecken	Vandervecken
+Ww armior, what is your wish	Warrior, what is your wish
+
+# --- Wave 10u: final frequent grammar/stat fixes and printed terms ---
+# --- MUO, Cualks, Molluse and Braineaters are preserved as printed. ---
+againa	again a
+left-iand wall	left-hand wall
+sSTAM- INA points	STAMINA points
