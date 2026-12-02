@@ -709,7 +709,6 @@ FF13 Freeway Fighter	37	ceptor’s	37 4 huge boulder crashes down on top of the 
 FF13 Freeway Fighter	44	dicln't	34 ‘Liar! I dicln't think you looked like a member of a gang. Let's hear what the others 	NO_CANDIDATE	
 FF13 Freeway Fighter	45	judder	at you have done so when a puncture makes the steering-wheel start to judder. Test your Luck. If you are Lucky, turn to 9. If you are Unlucky, tur	CANDIDATES: rudder(1), mudder(0)	
 FF13 Freeway Fighter	47	arnve	are driving across the desert. A few miles further down the road, you arnve at a major junction. If you wish to turn right to head west, turn to 	CANDIDATES: arnie(0)	
-FF13 Freeway Fighter	49	lteven	a pick-up truck which has been converted to resemble a Roman chariot. lteven has scythes attached to its wheels. A huge, bare-chested man wearing 	CANDIDATES: steven(0)	
 FF13 Freeway Fighter	49	FIREPOWERQ	attle. You have no choice but 2 fight this new-age gladiator. CHARIOT FIREPOWERQ ARMOUR 15	CANDIDATES: firepower(3)	
 FF13 Freeway Fighter	52	intoa	un does not miss its target and the bike skids off the road, crashing intoa tree. But the rider does not die in vain — his crossbow bolt pierces 	CANDIDATES: intra(1)	
 FF13 Freeway Fighter	55	pletely	 some of your own rations as the light rapidly fades. When it is come pletely dark, you lie down to sleep on the bed, with your revolver under the 	NO_CANDIDATE	
@@ -720,7 +719,6 @@ FF13 Freeway Fighter	63	FIREFOWERS	oks set to determine the outcome of this duel
 FF13 Freeway Fighter	83	FIREPOWERS	 at the sky bandits overhead, who return fire immediately. HELICOPTER FIREPOWERS ARMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 b	CANDIDATES: firepower(3)	
 FF13 Freeway Fighter	83	eigre	LICOPTER FIREPOWERS ARMOUR 11 During this Vehicle Combat, reduce your eigre- rowER by 2 because of your car's immobility. If you	CANDIDATES: eiger(0), emigre(0), tigre(0)	
 FF13 Freeway Fighter	84	redback	 dark and warm environment of the outhouse is the perfect habitat for redback spiders. Your disturbed dreams make you toss and turn, and your arm b	NO_CANDIDATE	
-FF13 Freeway Fighter	84	ltinstinctively	you toss and turn, and your arm brushes against one of these spiders. ltinstinctively bites you, emptying virulent poison into your veins. Roll one die and	NO_CANDIDATE	
 FF13 Freeway Fighter	85	pipet	TAMINA is 10 or greater, turn to 107. If your current STAMINA is I ee pipet. Fm	CANDIDATES: pipe(36), pipes(10), piped(0)	
 FF13 Freeway Fighter	88	TEBE	TEBE AD It is not long before the green vegetation gives way to more barre	CANDIDATES: tube(27), tobe(18), tele(3)	
 FF13 Freeway Fighter	90	outlands	he rest of the day telling them about your adventures in the barbaric outlands. You are treated as a hero, your wounds are tended and you are given 	CANDIDATES: outland(0)	
@@ -1052,8 +1050,7 @@ FF16 Seas of Blood	133	circumnavigating	You wander around the island, completely
 FF16 Seas of Blood	151	roughhewn	usly a Roc nest. Looking inside, you discover the narrow opening to a roughhewn tunnel leading into the mountain-side. Just as you crawl in, alone, t	NO_CANDIDATE	
 FF16 Seas of Blood	181	Parine	arriving on the sixth day. You take the Banshee into the mouth of the Parine River, which flows under the very walls of the city, and head inland.	CANDIDATES: marine(2), carine(0), karine(0)	
 FF16 Seas of Blood	181	lethargically	s a bend in the river, you see a stately pleasure-barge ahead, rowing lethargically upstream. The Banshee pulls alongside and, with a cry, you send your 	NO_CANDIDATE	
-FF16 Seas of Blood	186	Kishians	end their property. As you all emerge from the cover of the corn, the Kishians charge, MILITIAMEN STRIKE8 STRENGTH 10	NO_CANDIDATE	
-FF16 Seas of Blood	186	STRIKE8	ll emerge from the cover of the corn, the Kishians charge, MILITIAMEN STRIKE8 STRENGTH 10	MIXED_TOKEN	
+FF16 Seas of Blood	186	Kishians	end their property. As you all emerge from the cover of the corn, the Kishians charge, MILITIAMEN STRIKES STRENGTH 10	NO_CANDIDATE	
 FF16 Seas of Blood	194	octopedal	After just one day, a caravan of enormous ochre-coloured octopedal beasts shambles over a ridge and into sight. The heavy pack-animals a	NO_CANDIDATE	
 FF16 Seas of Blood	202	Shazi	eye whistles this down to a competition between four favourites: Omar Shazi, Basilisk, Wazi Biin and el-Savak. You must place a bet of 20 Gold Pi	CANDIDATES: ghazi(0), shadi(0), shafi(0)	
 FF16 Seas of Blood	214	AXILLON	 repose upon a raised dais. The dais is inscribed with the following: AXILLON WARRIOR SAINT SLAYER OF DRAGONS The figure has a crossbow of ebony sl	NO_CANDIDATE	
@@ -2344,7 +2341,6 @@ FF23 Masks of Mayhem	47	Allematively	il the fire burns itself out af this natura
 FF23 Masks of Mayhem	51	onnet	You find that the onnet ares, You peep around the corner and see a monstrous silhouette again	CANDIDATES: bonnet(1), onset(0), sonnet(0)	
 FF23 Masks of Mayhem	53	Trushand’s	53 53 Trushand’s advice seems sound. Not {ar north of Arion is the vast Lake Nekros; j	NO_CANDIDATE	
 FF23 Masks of Mayhem	53	Fikestaff	s Fallow Dale. From there you could head north and slightly east over Fikestaff Plain, leaving Marsh Ale tor the west, and through the foothills and 	NO_CANDIDATE	
-FF23 Masks of Mayhem	64	MNANDIBEAR	n the tunnel mouth, where your skin will not be impaired by darkness. MNANDIBEAR SKILL STAMINA TI	NO_CANDIDATE	
 FF23 Masks of Mayhem	66	Cholumbara’s	= overjoyed at your gift. “This will more than compensate,” he says. ‘Cholumbara’s presence will increase my crops for sure.” You are pleased to have go	NO_CANDIDATE	
 FF23 Masks of Mayhem	70	Forseveral	Forseveral days you trudge west. The canyon varies m width and depth, but it is 	NO_CANDIDATE	
 FF23 Masks of Mayhem	70	gocasionally	 attracted many birds: apart from crows and normal birds of prey, you gocasionally sight larger winged creatures some way off. Eventually, one of them d	NO_CANDIDATE	

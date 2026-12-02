@@ -7147,3 +7147,9 @@ Ww armior, what is your wish	Warrior, what is your wish
 againa	again a
 left-iand wall	left-hand wall
 sSTAM- INA points	STAMINA points
+
+# --- Wave 10v: short OCR forms independently checked against 600-dpi pages ---
+lteven	It even
+ltinstinctively	It instinctively
+MNANDIBEAR	NANDIBEAR
+STRIKE8	STRIKES
