@@ -7,7 +7,6 @@ FF01 The Warlock of Firetop Mountain	109	Kaynlesh	appears. The bottle contains H
 FF01 The Warlock of Firetop Mountain	116	asaRar	ch Attack Round. SKILL STAMINA First ORC 5 4 Second ORC 5 5 BE nts om asaRar i g & If you win the battle, turn to 378. If you wish to Escape durin	NO_CANDIDATE	
 FF01 The Warlock of Firetop Mountain	140	1st	has wounded you in the normal way. SKILL STAMINA pair. SKELETON A 6 5 1st Far: skeleton B 6 6 dpa. SKELETON A 5 6 Zoe SKELETONDB. 5	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF01 The Warlock of Firetop Mountain	140	SKELETONDB	 pair. SKELETON A 6 5 1st Far: skeleton B 6 6 dpa. SKELETON A 5 6 Zoe SKELETONDB. 5	NO_CANDIDATE	
-FF01 The Warlock of Firetop Mountain	143	STAMINA7Y	s head. You must do battle with this creature. GIANT SANDWORM SKILL 7 STAMINA7Y If you win, turn to 44. If you want to Escape, after three Attack Rou	MIXED_TOKEN	
 FF01 The Warlock of Firetop Mountain	195	or2	his and that's why you tried the story. Roll one die. If you roll a 1 or2, A 3 or 4 means that they aren’t sure, and send two of their number o	MIXED_TOKEN	
 FF01 The Warlock of Firetop Mountain	207	untidily	door you enter a large room. Various bits of wooden debris are strewn untidily across the floor. Apart from your entrance door, there is also a door	NO_CANDIDATE	
 FF01 The Warlock of Firetop Mountain	213	skI1LL	 rolling two dice. If the number rolled is equal to or less than your skI1LL score, the door bursts open - turn to 36. If the number is greater th	MIXED_TOKEN	
@@ -239,7 +238,6 @@ FF02 Citadel of Chaos	339	scmifty	with green skin is complaining aboot the step 
 FF02 Citadel of Chaos	346	Wheches	As the Wheches see you draw your sword, they stop and chatter excitedly. One of them	NO_CANDIDATE	
 FF02 Citadel of Chaos	349	rephca	s Two can play al this game!” says Dire. You concentrate and will the rephca back towards Dire, Eventually it ceases ils approach and turns back a	NO_CANDIDATE	
 FF02 Citadel of Chaos	353	wvinr	the cabinet, but a blue-honed sword takes your eve. Balthus Thre sews wvinr fake this sword and flies mito a rage. ‘Do not touch that weapon!” he	NO_CANDIDATE	
-FF02 Citadel of Chaos	353	1G	, you realize, be a fight le The death. BALTHUS DIRE GRILL 12 STAMINA 1G Your new weapon is an enchanted sword which will add wo points to you	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF02 Citadel of Chaos	356	doorsare	ead. A small fire bums in one comer, under a hole in the ceiling. Two doorsare in the wall apposite you; ome on the left, the other on the right. Yo	NO_CANDIDATE	
 FF02 Citadel of Chaos	356	toray	d leave through the door on Leave through the door on the right lewin toray	CANDIDATES: today(21), tora(5), moray(2)	
 FF02 Citadel of Chaos	359	hgure	ou have just been hil by a ripe tomato! You turn to face the sleeping hgure once more. turn to 29,	NO_CANDIDATE	
@@ -643,20 +641,17 @@ FF11 Talisman of Death	383	Kyrinia	e of the warrior-women who you know are membe
 FF11 Talisman of Death	395	despoiler	drunkenly towards you, clutching its scimitar, bent on destroying the despoiler of its MUMMY SKILL 8 STAMINA 10	NO_CANDIDATE	
 FF11 Talisman of Death	399	acrobatically	s, sullenly, ‘If must,” and moves over to the safe. Suddenly he leaps acrobatically over the counter and is out of the shop like a flash, Will you try to	NO_CANDIDATE	
 FF12 Space Assassin	1	dilates	 of you. After a few deft movements on the airlock mechanism the iris dilates. You step inside, seal the entrance and fill the airlock with air. Yo	CANDIDATES: dilate(0), dilated(0), dilutes(0)	
-FF12 Space Assassin	1	Vardervecken	side, seal the entrance and fill the airlock with air. You are in the Vardervecken, Stepping out of the airlock, you find yourself at the end of a short	NO_CANDIDATE	
 FF12 Space Assassin	4	overladen	dead, but fresh, crab. Bearing in mind that you do not wish to become overladen, you may take any two of these items. If you want to try one of the t	NO_CANDIDATE	
 FF12 Space Assassin	15	OTTFF55	nswers the alien, "What is the next letter in the following sequence: OTTFF55 EY When you have decided what the next letter in the sequence should 	MIXED_TOKEN	
 FF12 Space Assassin	15	imrimber	decided what the next letter in the sequence should be, determine the imrimber of that letter (A =1,B=2,C=3,D=4, ete}, multiply that number by ten (	NO_CANDIDATE	
 FF12 Space Assassin	30	quadrupedal	 and wiring. The most noticeable thing, though, is a tiny, emaciated, quadrupedal alien cowering in the furthest corner from you. Its three eves roll a	NO_CANDIDATE	
 FF12 Space Assassin	59	airdght	is cluttered but straight, en- ding after a short distance in a small airdght hatch. Will you open this hatch {turn to 135) or return to the juncti	NO_CANDIDATE	
-FF12 Space Assassin	63	Vanderzecken	ful information, though, but he knows a little about the pilot of the Vanderzecken. "He's a canny machine, that pilot,” the old fellow cackles; “worries	NO_CANDIDATE	
 FF12 Space Assassin	67	encyc	The case contains an electronic book. It is an encyc-	NO_CANDIDATE	
 FF12 Space Assassin	70	fangball	e console, engrossed in a direct telecast from Epsilon-Indi of zero-G fangball which is showing on all ten security monitors in the room. The guards	NO_CANDIDATE	
 FF12 Space Assassin	70	TTI	her means of over- coming this obstacle (turn to 184)? ie TTT TEE TT” TTI,	CANDIDATES: thi(8), tts(6), tit(5)	
 FF12 Space Assassin	71	simulacra	To your dismay, all but two of the simulacra spring blasters from their chests, legs, from under their wings and o	NO_CANDIDATE	
 FF12 Space Assassin	91	ifsTaTus	7; if you want to turn on the spot to face east, turn to 331. sTATUS! ifsTaTus equals 4, 5, 11 or 12, burn bo 66; if it equals 3 or 10, turn to 188;	NO_CANDIDATE	
 FF12 Space Assassin	92	tightwad	 clear musical voice; ‘See that jerk standing in front of you? He's a tightwad and a dummy — I highly recommend that you blast him.’ Mot much help t	NO_CANDIDATE	
-FF12 Space Assassin	113	Vanderiecken	drives and air-conditioning. You're rather surprised to find that the Vanderiecken is controlled by something so primitive. Not even an organic memory! 	NO_CANDIDATE	
 FF12 Space Assassin	116	Vemdervecken	ut your mission to capture Cyrus was a complete failure, and when the Vemdervecken explodes, the deadly viruses meant for your home planet will be scatt	NO_CANDIDATE	
 FF12 Space Assassin	124	Microhelicopter	The Microhelicopter crashes to the floor and explodes into flames. The blaze quickly spre	NO_CANDIDATE	
 FF12 Space Assassin	128	placably	e room, reflecting off everything except the spheres which remain im- placably black. Little doors materialize in front of each sphere and swallow t	NO_CANDIDATE	
@@ -678,7 +673,6 @@ FF12 Space Assassin	174	matics	e human behaviour difficult. The food that is ava
 FF12 Space Assassin	179	direcHon	ch for some way down into the chasm {turn to 198} or go in some other direcHon (turn to 153)7	NO_CANDIDATE	
 FF12 Space Assassin	180	punji	The ground collapses, sending you into a deep pit lined with punji stakes. Lose 1 ARMOUR point. After extricating yourself from the stak	CANDIDATES: junji(0)	
 FF12 Space Assassin	182	5STAMI	while and allows you some much needed rest — restore 4 points to your 5STAMI- wa. Eventually you surface into a large room, half of which is a poo	DIGIT_JUNK (stat/reference mixed letters and digits)	
-FF12 Space Assassin	182	Vanderpecken	marine, while the other half looks strangely like the interior of the Vanderpecken. Climbing from the conning tower into the dry half of the room, you s	NO_CANDIDATE	
 FF12 Space Assassin	185	oclo	icking. Confronting you are two creatures which resemble both man and oclo- pus. Will you fight them {turn to 204) or search through your pack f	CANDIDATES: colo(1), octo(1), ocho(0)	
 FF12 Space Assassin	188	Bena	ur move, but ignore the directions to check your STATUS. i gh | re he Bena mE = Te Po ep eT SE	CANDIDATES: bend(96), bent(27), beta(5)	
 FF12 Space Assassin	191	ganshly	ome time. On the other side is a long narrow room — almost a tunnel — ganshly lit by red fluorescent tubes running along all its vertices, In the m	NO_CANDIDATE	
@@ -687,7 +681,6 @@ FF12 Space Assassin	216	z16	n to 261; if it equals 6, 13 or 14, bum to 66. {Reme
 FF12 Space Assassin	220	THARM	You fight it in hand-to-hand combat. THARM x DOPPELGANGER SKILL & STAMINA B	CANDIDATES: charm(37), thar(9), therm(8)	
 FF12 Space Assassin	229	tripedal	The corridor ends in a circular room occupied by a squat, armless, tripedal robot. This robot, which has a pair of electric lashes projecting fro	NO_CANDIDATE	
 FF12 Space Assassin	244	pensively	lucky, he'll only get ninety-nine years instead of the chair. He nods pensively and seems repentant. It is at this moment that you feel decidedly ill	NO_CANDIDATE	
-FF12 Space Assassin	245	VANDERYECKEN	UNSHIELDED TERMINAL MALFUNCTION IN T MINUS TWO MINUTES DESTRUCTION OF VANDERYECKEN WILE FOLLOW IN TMINUS 51% MINUTES Realizing that you've really done i	NO_CANDIDATE	
 FF12 Space Assassin	267	FPORTABOT	7 2 Fifth PORTABOT 7 2 Sixth PORTABOT 7 2 Seventh PORTABOT 7 z Eighth FPORTABOT 7 2	NO_CANDIDATE	
 FF12 Space Assassin	275	sTamimas	 into the room. Roll one die and subtract the result from each of the sTamimas of the guards: First GUARD STAMINA 4 Second GUARD STAMINA 4 You use u	NO_CANDIDATE	
 FF12 Space Assassin	277	IFSTATUS	; if you want to turn on the spot bo face north, turn to 241. STATUS: IFSTATUS equals 7 or 8, turn to 123; if it equals 1 or 16, turn to 66; if it e	NO_CANDIDATE	
@@ -1934,7 +1927,6 @@ FF20 Sword of the Samurai	242	2ide	rint forward and attempt to leap over the und
 FF20 Sword of the Samurai	243	partaken	oyds your beings: fora moment it is as if you were a od, for you have partaken of the Walters of Know. ledge. Add 3 to your LOCK for the knowledge o	CANDIDATES: partake(3), partakes(0)	
 FF20 Sword of the Samurai	243	Jkiru's	ck at the foot of a mountain, unmistakably one of the Shios'ii range, Jkiru's stronghold lies above, so you begin to ascend. Turn to §.	NO_CANDIDATE	
 FF20 Sword of the Samurai	244	atiaci	ou Try to escape, but anc soon spotted and are burned under a wave of atiaci- ers. Moichi is slain out of hand, but they lake you prisoner, making	NO_CANDIDATE	
-FF20 Sword of the Samurai	246	1G	ff your head. You have no choice but to fight it. GREAT serpent SKILL 1G STAMINA TO	DIGIT_JUNK (stat/reference mixed letters and digits)	
 FF20 Sword of the Samurai	247	sizfoes	‘You are without honour and no Samurai.’ You are soon nearing the fin sizfoes of the demon and the caphbive priestess. The magician appears again o	NO_CANDIDATE	
 FF20 Sword of the Samurai	247	caphbive	o Samurai.’ You are soon nearing the fin sizfoes of the demon and the caphbive priestess. The magician appears again out of thin air and the two sta	NO_CANDIDATE	
 FF20 Sword of the Samurai	247	slalue	 You make a curious counter point ta the fallen priestess whois now a slalue once metre. Not until another brave adventurer finds the scarlet pago	NO_CANDIDATE	
@@ -3265,8 +3257,7 @@ FF25 Beneath Nightmare Castle	106	scudding	ep looms like a brooding shadow, a pa
 FF25 Beneath Nightmare Castle	107	perimentally	scence exuded by the warrior, you inspect his still body. When you ex perimentally kick him through his surcoat, you find a strangely solid mass where h	NO_CANDIDATE	
 FF25 Beneath Nightmare Castle	107	protuberance	 He has no head. Instead, there is a glistening, featureless, rubbery protuberance which, as you watch, begins to distend and ooze towards you. Test you	NO_CANDIDATE	
 FF25 Beneath Nightmare Castle	107	distend	ing, featureless, rubbery protuberance which, as you watch, begins to distend and ooze towards you. Test your Will power. 1 you are successful, you	NO_CANDIDATE	
-FF25 Beneath Nightmare Castle	108	ziready	et-square, you can now =explore any part of Neuburg that you have not ziready visited. Do you choose to make for: Neuburg Keep? turn Lo 28g	NO_CANDIDATE	
-FF25 Beneath Nightmare Castle	108	28g	not ziready visited. Do you choose to make for: Neuburg Keep? turn Lo 28g	DIGIT_JUNK (stat/reference mixed letters and digits)	
+FF25 Beneath Nightmare Castle	108	ziready	et-square, you can now =explore any part of Neuburg that you have not ziready visited. Do you choose to make for: Neuburg Keep? turn to 280	NO_CANDIDATE	
 FF25 Beneath Nightmare Castle	109	vstals	rounding rock, buk =om stone that gleams in the light of the glowing =vstals. You avoid stepping on it and continue to Swe end of the stairs. Rest	CANDIDATES: vitals(0)	
 FF25 Beneath Nightmare Castle	110	emsported	r as you inspect your =w surroundings. The magical mirror has clearly emsported you a long way from Neuburg, You are — the semi-darkness of a shutter	NO_CANDIDATE	
 FF25 Beneath Nightmare Castle	112	cends	inks below the sur face of the pool. You watch as his luminosity de- =cends fo the depths; the cavern returns to deep gloom. You can now sidle ar	CANDIDATES: sends(50), bends(27), tends(7)	

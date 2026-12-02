@@ -7070,3 +7070,19 @@ thathe	that he
 
 # --- Wave 10p: punctuation-boundary fixes for curated regex rows ---
 # --- Sources stop before the non-word closing parenthesis so \b can fire.
+
+# --- Wave 10q: stat labels/values read on the fresh printed pages ---
+# --- FF01 p79 Sandworm: STAMINA 7; FF02 p99 Balthus: SKILL 12 / ---
+# --- STAMINA 15; FF20 p87 Great Serpent: SKILL 10 / STAMINA 10. ---
+GIANT SANDWORM SKILL 7 STAMINA7Y	GIANT SANDWORM SKILL 7 STAMINA 7
+BALTHUS DIRE GRILL 12 STAMINA 1G	BALTHUS DIRE SKILL 12 STAMINA 15
+GREAT serpent SKILL 1G STAMINA TO	GREAT SERPENT SKILL 10 STAMINA 10
+
+# --- Wave 10r: 600-dpi page-confirmed name variants/stat lines and ---
+# --- Neuburg Keep target cross-checked against §45's explicit 280. ---
+Vardervecken	Vandervecken
+Vanderzecken	Vandervecken
+Vanderiecken	Vandervecken
+Vanderpecken	Vandervecken
+VANDERYECKEN	VANDERVECKEN
+Neuburg Keep? turn Lo 28g	Neuburg Keep? turn to 280
