@@ -54,6 +54,18 @@ jobs:
           cp "$src"/*.json backend/Storage/Books/CleanedData/
           echo "Staged $(ls backend/Storage/Books/CleanedData | wc -l) cleaned book(s) from $src"
 
+      - name: Stage the playable books' referenced art
+        if: steps.key.outputs.has == 'true'
+        run: |
+          mkdir -p backend/Storage/GameArt
+          if [ -d data-repo/GameArt ]; then
+            cp -R data-repo/GameArt/. backend/Storage/GameArt/
+          fi
+
+      - name: Check playable art coverage
+        if: steps.key.outputs.has == 'true'
+        run: python tools/art_coverage.py
+
       - name: Graph and structure gate
         if: steps.key.outputs.has == 'true'
         run: python tools/verify_books.py --gate

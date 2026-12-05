@@ -185,17 +185,17 @@ Two notes:
 ## Book reconstruction status
 
 Per-book completion is tracked in [`PLANNING.md`](../PLANNING.md), with the audit snapshot in
-[`backend/Readme.md`](../backend/Readme.md). Current state: **28 canonical books, 11,219 of
-11,223 section bodies**, and all 28 matching their golden graph snapshots.
+[`backend/Readme.md`](../backend/Readme.md). Current state: **22 active playable books**;
+six excluded books and their graph goldens are preserved in private/archive folders.
 
-- **FF01–FF08, FF10, FF12–FF25, FF27–FF28** — complete. (FF04 prints 343 sections, FF13 380,
-  FF17 440 and FF24 460; those are the printed counts, not shortfalls.)
+- **Active:** FF01–FF16, FF18–FF19, FF22–FF23 and FF27–FF28. All 22 pass the graph and
+  structure gates. FF04 prints 343 sections and FF13 prints 380; those are physical counts,
+  not shortfalls.
 - **FF09 Caverns of the Snow Witch** — complete at 400/400 after enabling page-global manifest
   numbering and re-pinning five misplaced blocks; §67's four-page merge is resolved.
 - **FF11 Talisman of Death** — complete at 400/400; §§38 and 77 were headerless bodies after
   §37/§76, not missing pages.
 - **FF16 Seas of Blood** — complete, curated reference book (protected from batch ingest).
-- **FF26 Crypts of the Sorcerer** — 396/400; §§14–17 are absent from the PDF (the printed
-  spread is not there), so those bodies cannot be recovered locally. Their edges are known
-  from the flowchart, and the reader reports such a section explicitly instead of treating it
-  as an ending.
+- **Archived:** FF17, FF20, FF21, FF24, FF25 and FF26 are excluded from the playable database
+  and frontend. Their cleaned JSONs are preserved in the private data repo's
+  `CleanedDataExcluded/`; FF26 §§14–17 are absent from the source PDF.

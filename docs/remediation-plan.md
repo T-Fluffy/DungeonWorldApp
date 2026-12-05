@@ -8,8 +8,9 @@ new-book parsing (FF29+) is explicitly out of scope._
 
 1. **`CleanedData/*.json` stays canonical.** The database is a projection, not a second truth.
    Any plan that makes the DB authoritative would double the migration surface for no gain.
-2. **The 28 goldens are the contract.** No content change lands unless all 28 still match and
-   `verify_books.py` reports `ALL CLEAN`. When an exit genuinely changes, the golden is
+2. **Active goldens are the contract.** No content change lands unless every active golden
+   (currently 22) still matches and `verify_books.py` reports `ALL CLEAN`. Archived books and
+   snapshots stay outside the playable gate. When an exit genuinely changes, the golden is
    re-baselined in the same commit, with the evidence in the message.
 3. **No invented content.** Missing text stays missing and is reported as such; we never fill
    a gap with generated prose.
@@ -65,7 +66,7 @@ but the remaining damage is semantic: hyphen splits (`moun- tain`), collapsed sp
 **Steps**
 
 1. **Build the audit** — `tools/text_audit.py`:
-   - tokenize `Clean` across all 28 books;
+   - tokenize `Clean` across every active book;
    - classify each token: number, known word (dictionary), proper noun (capitalised, ≥3
      occurrences), or unknown;
    - report per book: unknown-token rate, top unknowns with one-line contexts, and a CSV of
@@ -86,8 +87,8 @@ but the remaining damage is semantic: hyphen splits (`moun- tain`), collapsed sp
    - the audit's unknown rate must not increase (CI step).
 6. **Target:** unknown-token rate below 3% (baseline to be measured first).
 
-**Acceptance:** all 28 goldens match; unknown rate reduced by an agreed margin; 20 random
-sections per book reviewed by eye; every replacement is reproducible from the report.
+**Acceptance:** all active goldens match; unknown rate reduced by an agreed margin; 20 random
+sections per active book reviewed by eye; every replacement is reproducible from the report.
 
 **Effort:** 2–4 days, incremental. **Risk:** over-correction. Mitigated by frequency thresholds,
 a proper-noun whitelist, and never rewriting capitalised tokens from rules alone.

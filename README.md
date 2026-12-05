@@ -70,7 +70,7 @@ Live screenshots captured from the app (logged-in session):
 ## ✨ Recent Updates
 
 - **.NET 10 + self-contained container build** — every backend project targets `net10.0` with EF Core 10, Npgsql 10 and Swashbuckle 10, and the Dockerfile builds on `sdk:10.0` / `aspnet:10.0`. Restore is scoped to the API project, so a clean checkout builds without the (git-ignored) solution file.
-- **Catalogue complete** — 28 gamebooks ingested, **11,219 of 11,223 sections carrying text**, and all 28 matching their golden graph snapshots. FF09 *Caverns of the Snow Witch* and FF11 *Talisman of Death* were finished this cycle; FF26 is the only gap left (four sections whose printed spread is absent from the scan).
+- **Playable catalogue** — 22 books remain active and match their 22 golden graph snapshots. Six books with materially incomplete or damaged text are reversibly archived in the private data repository; their exclusion reasons are documented there.
 - **Honest missing-section handling** — the reader detects `features.missingText`, says so instead of printing the parser's placeholder, and never counts such a section as an ending (it used to award a medallion for a blank page).
 - **Chronicle command language** — `LOOK`, `GO <n>`, `INVENTORY`, `SAVE`, `RESET`, `LOGOUT`, and a formatted `HELP` guide. `RESET` tears the chronicle back to section 1 and re-seals progress; `LOGOUT` plays a cinematic parting ritual before severing the session.
 - **Book switcher & grimoire slider** — switch bound adventures from the Chronicle header slider or the feed's "Switch Grimoire" dropdown (auto-saves the current run first).
@@ -122,7 +122,7 @@ clone without book data** — run them where the cleaned books are present to ge
 
 ## 🗺️ Roadmap
 
-The catalogue work is done — 28 books, every one on its golden graph. What follows is the sequenced plan from [`docs/remediation-plan.md`](docs/remediation-plan.md), ordered by user-visible impact per day. Each milestone ships on its own, and every change lands through CI: four workflows (backend suite, frontend lint+build, Docker image, data gates against the private book-data repo) must be green on `main`, which is branch-protected with all four checks required.
+The active catalogue contains 22 playable books; six books are preserved in an excluded archive for possible future recovery. What follows is the sequenced plan from [`docs/remediation-plan.md`](docs/remediation-plan.md), ordered by user-visible impact per day. Each milestone ships on its own, and every change lands through CI: four workflows (backend suite, frontend lint+build, Docker image, data gates against the private book-data repo) must be green on `main`, which is branch-protected with all four checks required.
 
 ### Completed
 
@@ -132,13 +132,13 @@ The catalogue work is done — 28 books, every one on its golden graph. What fol
 - [x] Character sheet with pack, achievements, and saved adventures
 - [x] Persist chronicle saves to the backend from the reader (`SAVE` / auto-save / book switching)
 - [x] .NET 10 service with a self-contained container build
-- [x] 28-book catalogue ingested — every book on its golden graph, structure-gated
+- [x] 22-book playable catalogue — each active book on its golden graph and structure-gated; six excluded books archived privately
 - [x] **M0 — Content freshness + CI** — the database now follows the cleaned JSON: a hash-based sync imports changed books, deletes vanished ones, and performs zero writes when nothing moved, so an ingest is readable with no restart (`GET /api/admin/content-status` reports per-book freshness). Four CI workflows gate every push, and `main` requires all four.
 
 ### The milestones ahead
 
-- [ ] **M1 — Reading quality.** The mechanical OCR damage is fixed (8,687 measured corrections: `vou`, `tum`, `sTAMINA`…); what remains is semantic — hyphen line-breaks (`moun- tain`), collapsed words (`theman`), digit/letter confusion in prose, dictionary near-misses (`lork` for `look`). Measure first (`tools/text_audit.py`: an unknown-token baseline across all 28 books), then fix in dictionary-guarded waves that can never touch an exit number — the prose is what every player reads on every screen.
-- [ ] **M2 — Illustrations.** 2,201 of 3,308 referenced illustrations are missing (66%); eighteen books have no art at all. A coverage tool plus an art-only extraction mode (`--images-only`, which reuses the processed page map and cannot move a single section) fills the gap; the FF17 slug mismatch (art on disk under `…f.e.a.r`, refs pointing at `…fear`) is a one-rename quick win.
+- [ ] **M1 — Reading quality.** The active 22-book set has a measured unknown-token rate of 0.319% (1,940 / 608,252); unreadable scan residue and uncertain spellings remain documented rather than guessed. FF24 is archived, so its intentional cipher is no longer in the playable baseline.
+- [x] **M2 — Illustrations (active catalogue).** 2,529 of 2,529 referenced raster assets are present for the 22 playable books. `tools/art_coverage.py` enforces coverage; `DungeonWorld.Ingestor --images-only` extracts only images referenced by active CleanedData without reparsing or changing sections.
 - [ ] **M3 — Gameplay depth.** Turn the reader into a game: run state survives reloads (inventory, history, flags, active combat persisted to the server), `TAKE`/`DROP` write through to the profile pack, and "if you have the X" choices appear locked with a stated reason instead of silently lying in wait.
 - [ ] **M4 — Luck, combat & hardening.** `LUCK` spends a point and routes to the printed target; an interrupted fight resumes instead of restarting; and deployment grows teeth — no committed secrets, a production compose profile, rate limiting on auth, and a `/health` probe.
 

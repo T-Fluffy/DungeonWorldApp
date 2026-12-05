@@ -4,11 +4,11 @@ Strict rule agreed with the user: **complete each book before moving to the next
 Only document a ceiling when a page is genuinely unreadable after recovery attempts
 (blank or art-only scan pages, or a spread that is absent from the PDF).
 
-## Current state (2026-11-10)
+## Current state (2026-12-05)
 
-**28 canonical books ingested; 11,219 of 11,223 section bodies present.** All 28 match
-their golden graph snapshots, no book has an empty or oversized body, `verify_books.py`
-reports `ALL CLEAN`, and the structure gate is green for the whole catalogue.
+**22 books are active and playable; six are preserved in the private excluded archive.**
+All 22 active books match their golden graph snapshots, have no empty or oversized body,
+and pass `verify_books.py` (`ALL CLEAN` and `STRUCTURE OK`).
 
 | Book | Bodies | Reachable | Notes |
 |------|--------|-----------|-------|
@@ -28,16 +28,16 @@ reports `ALL CLEAN`, and the structure gate is green for the whole catalogue.
 | FF14 Temple of Terror | 400/400 | 366 | |
 | FF15 Rings of Kether | 400/400 | 296 | |
 | FF16 Seas of Blood | 400/400 | 380 | curated reference book, protected from re-ingest |
-| FF17 Appointment With F.E.A.R. | 440/440 | 191 | 440 sections; heavily branching |
+| FF17 Appointment With F.E.A.R. | 440/440 | 191 | **Archived:** 56% unreachable and substantial OCR residue |
 | FF18 Rebel Planet | 400/400 | 400 | |
 | FF19 Demons of the Deep | 400/400 | 330 | |
-| FF20 Sword of the Samurai | 400/400 | 205 | |
-| FF21 Trial of Champions | 400/400 | 317 | |
+| FF20 Sword of the Samurai | 400/400 | 205 | **Archived:** 48% unreachable and substantial OCR residue |
+| FF21 Trial of Champions | 400/400 | 317 | **Archived:** high text damage and significant unreachable portion |
 | FF22 Robot Commando | 400/400 | 353 | |
 | FF23 Masks of Mayhem | 400/400 | 317 | |
-| FF24 Creature of Havoc | 460/460 | 341 | 460 sections |
-| FF25 Beneath Nightmare Castle | 400/400 | 317 | |
-| FF26 Crypts of the Sorcerer | **396/400** | 400 | §§14–17: that spread is absent from the scan (p17 ends at §13, p18 opens at §18) |
+| FF24 Creature of Havoc | 460/460 | 341 | **Archived:** intentional cipher, high unknown rate, many unreachable sections |
+| FF25 Beneath Nightmare Castle | 400/400 | 317 | **Archived:** highest unknown-token rate in the catalogue |
+| FF26 Crypts of the Sorcerer | **396/400** | 400 | **Archived:** §§14–17 absent from scan; four combat entries remain incomplete |
 | FF27 Star Strider | 400/400 | 400 | |
 | FF28 Phantoms of Fear | 400/400 | 400 | authoritative Outspaced flowchart, 622 edges |
 

@@ -11,12 +11,14 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Tesseract;
 using DungeonWorld.Ingestor;
+using UglyToad.PdfPig;
 
 // Batch ingestion tool: parses every PDF in a folder through the same block-based
 // pipeline the API uses, writes ProcessedBooks/<Title>.json, CleanedData/<Title>.json
 // and GameArt images, and prints a per-book quality report.
 //
 //   dotnet run --project backend/DungeonWorld.Ingestor [--dir <folder>] [--exclude <substring>...] [--no-images]
+//   dotnet run --project backend/DungeonWorld.Ingestor --images-only [--dir <folder>]
 //
 // Run from the repo root. Output never touches curated titles such as "Seas of Blood".
 
@@ -35,6 +37,7 @@ var protectedTitles = new[] { "FF16 Seas of Blood", "Seas of Blood" };
 string? dirArg = null;
 var excludes = new List<string>();
 var noImages = false;
+var imagesOnly = false;
 int ocrDpi = 250;
 
 for (int i = 0; i < args.Length; i++)
@@ -46,6 +49,9 @@ for (int i = 0; i < args.Length; i++)
             break;
         case "--no-images":
             noImages = true;
+            break;
+        case "--images-only":
+            imagesOnly = true;
             break;
         case "--dpi":
             if (i + 1 < args.Length) ocrDpi = int.Parse(args[++i]);
@@ -324,6 +330,9 @@ Console.WriteLine($"Source:  {sourceDir}");
 Console.WriteLine($"Images:  {(noImages ? "SKIPPED (temp dir)" : imagesDir)}");
 Console.WriteLine($"Books:   {pdfs.Count}");
 Console.WriteLine();
+
+if (imagesOnly)
+    return ExtractReferencedImages(sourceDir, cleanedDir, imagesDir, excludes);
 
 var results = new List<(string Title, bool Check)>();
 foreach (var pdf in pdfs)
@@ -674,6 +683,117 @@ static string? FindStorageRoot()
         dir = Directory.GetParent(dir)?.FullName;
     }
     return null;
+}
+
+static int ExtractReferencedImages(
+    string sourceDir, string cleanedDir, string outputRoot, IReadOnlyCollection<string> excludes)
+{
+    var pdfs = Directory.GetFiles(sourceDir, "*.pdf")
+        .ToDictionary(p => Path.GetFileNameWithoutExtension(p), StringComparer.OrdinalIgnoreCase);
+    var manifestPattern = new Regex(
+        @"^/assets/game-art/(?<slug>[^/]+)/p(?<page>\d+)_i(?<image>\d+)\.png$",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    int totalRefs = 0, alreadyPresent = 0, extracted = 0, unresolved = 0;
+
+    foreach (var jsonPath in Directory.GetFiles(cleanedDir, "*.json").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+    {
+        string title = Path.GetFileNameWithoutExtension(jsonPath);
+        if (excludes.Any(e => title.Contains(e, StringComparison.OrdinalIgnoreCase)))
+            continue;
+        if (!pdfs.TryGetValue(title, out var pdfPath))
+        {
+            Console.Error.WriteLine($"No source PDF matches active book {title}.");
+            unresolved++;
+            continue;
+        }
+
+        using var json = JsonDocument.Parse(File.ReadAllText(jsonPath));
+        var root = json.RootElement;
+        var urls = new HashSet<string>(StringComparer.Ordinal);
+        if (root.TryGetProperty("Meta", out var meta) &&
+            meta.TryGetProperty("MapPath", out var mapPath) &&
+            mapPath.ValueKind == JsonValueKind.String &&
+            !string.IsNullOrWhiteSpace(mapPath.GetString()))
+            urls.Add(mapPath.GetString()!);
+        if (root.TryGetProperty("Sections", out var sections))
+        {
+            foreach (var section in sections.EnumerateArray())
+            {
+                if (section.TryGetProperty("ImagePath", out var imagePath) &&
+                    imagePath.ValueKind == JsonValueKind.String &&
+                    !string.IsNullOrWhiteSpace(imagePath.GetString()))
+                    urls.Add(imagePath.GetString()!);
+            }
+        }
+
+        var targets = new Dictionary<(int Page, int Image), string>();
+        foreach (var url in urls)
+        {
+            var match = manifestPattern.Match(url);
+            if (!match.Success)
+            {
+                Console.Error.WriteLine($"Unrecognized image reference in {title}: {url}");
+                unresolved++;
+                continue;
+            }
+            int page = int.Parse(match.Groups["page"].Value);
+            int image = int.Parse(match.Groups["image"].Value);
+            string slug = match.Groups["slug"].Value;
+            string fileName = $"p{page}_i{image}.png";
+            targets[(page, image)] = Path.Combine(outputRoot, slug, fileName);
+        }
+
+        int bookTotal = targets.Count, bookExisting = 0, bookExtracted = 0, bookUnresolved = 0;
+        using (var document = PdfDocument.Open(pdfPath))
+        {
+            foreach (var (key, destination) in targets)
+            {
+                if (File.Exists(destination))
+                {
+                    bookExisting++;
+                    continue;
+                }
+
+                if (key.Page < 1 || key.Page > document.NumberOfPages)
+                {
+                    Console.Error.WriteLine($"{title}: referenced PDF page {key.Page} is out of range.");
+                    bookUnresolved++;
+                    continue;
+                }
+
+                try
+                {
+                    var page = document.GetPage(key.Page);
+                    var images = page.GetImages().ToList();
+                    if (key.Image < 0 || key.Image >= images.Count)
+                    {
+                        Console.Error.WriteLine($"{title}: page {key.Page} has {images.Count} image(s), not index {key.Image}.");
+                        bookUnresolved++;
+                        continue;
+                    }
+
+                    Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+                    File.WriteAllBytes(destination, images[key.Image].RawBytes.ToArray());
+                    bookExtracted++;
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"{title}: failed p{key.Page}_i{key.Image}: {ex.Message}");
+                    bookUnresolved++;
+                }
+            }
+        }
+
+        totalRefs += bookTotal;
+        alreadyPresent += bookExisting;
+        extracted += bookExtracted;
+        unresolved += bookUnresolved;
+        Console.WriteLine($"{title}: {bookExisting}/{bookTotal} already present, extracted {bookExtracted}, unresolved {bookUnresolved}");
+    }
+
+    Console.WriteLine($"Image-only extraction: {alreadyPresent + extracted}/{totalRefs} available, " +
+                      $"{extracted} extracted, {unresolved} unresolved.");
+    return unresolved == 0 ? 0 : 1;
 }
 
 static bool HasText(string? content) =>
