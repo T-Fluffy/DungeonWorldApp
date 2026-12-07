@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useGame } from '../Context/useGame';
 import { Item, ItemType } from '../types/game';
-import { getUser, UserResponse, AssetResponse, apiError, uploadAvatar, deleteAvatar } from '../api/client';
+import { getUser, getBookMeta, listBooks, UserResponse, AssetResponse, apiError, uploadAvatar, deleteAvatar } from '../api/client';
 
 function toItem(asset: AssetResponse): Item {
   const validTypes: ItemType[] = ['weapon', 'consumable', 'quest', 'artifact'];
@@ -41,7 +41,18 @@ export function ProfilePage() {
   const [profile, setProfile] = useState<UserResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [playableTitles, setPlayableTitles] = useState<Set<string> | null>(null);
+  const [sectionCounts, setSectionCounts] = useState<Record<string, number>>({});
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const profileAdventures = profile?.adventures;
+
+  useEffect(() => {
+    let cancelled = false;
+    listBooks()
+      .then((titles) => { if (!cancelled) setPlayableTitles(new Set(titles)); })
+      .catch(() => { if (!cancelled) setPlayableTitles(new Set()); });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -64,6 +75,23 @@ export function ProfilePage() {
 
     return () => { cancelled = true; };
   }, [user?.isLoggedIn, navigate]);
+
+  useEffect(() => {
+    if (!playableTitles || !profileAdventures) return;
+    let cancelled = false;
+    const activeTitles = [...new Set(
+      profileAdventures
+        .filter((adventure) => playableTitles.has(adventure.bookTitle))
+        .map((adventure) => adventure.bookTitle)
+    )];
+    Promise.all(activeTitles.map(async (title) => {
+      const meta = await getBookMeta(title).catch(() => null);
+      return [title, meta?.sectionCount ?? 0] as const;
+    })).then((entries) => {
+      if (!cancelled) setSectionCounts(Object.fromEntries(entries));
+    });
+    return () => { cancelled = true; };
+  }, [playableTitles, profileAdventures]);
 
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -114,10 +142,15 @@ export function ProfilePage() {
     profile && profile.assets.length > 0 ? profile.assets.map(toItem) : items;
 
   const achievements = profile?.achievements ?? [];
-  const adventures = profile?.adventures ?? [];
+  const allAdventures = profileAdventures ?? [];
+  const adventures = playableTitles
+    ? allAdventures.filter((adventure) => playableTitles.has(adventure.bookTitle))
+    : [];
+  const hiddenArchivedRuns = playableTitles !== null && adventures.length < allAdventures.length;
   const subscription = profile?.subscription ?? null;
 
   const resumeAdventure = (bookTitle: string) => {
+    if (!playableTitles?.has(bookTitle)) return;
     setCurrentBook(bookTitle);
     navigate('/log');
   };
@@ -278,21 +311,29 @@ export function ProfilePage() {
         <h3 className="text-xl font-gothic text-white mb-6 border-b border-white/10 pb-2 flex items-center gap-2">
           <BookOpen className="text-ember" size={20} /> Grimoire of Past Lives
         </h3>
-        {adventures.length === 0 && !profile && (
+        {(!profile || playableTitles === null) && (
           <div className="flex items-center justify-center gap-3 py-10 text-gray-500">
             <Loader className="w-4 h-4 animate-spin" /> Summoning the grimoire...
           </div>
         )}
-        {adventures.length === 0 && profile && (
+        {playableTitles !== null && adventures.length === 0 && profile && (
           <p className="text-gray-500 text-sm text-center py-8 italic">
             No chronicles yet. Venture forth and begin your legend.
           </p>
         )}
+        {hiddenArchivedRuns && (
+          <p className="mb-4 text-center text-[11px] text-gray-600">
+            Saved runs for archived books are preserved but hidden from the playable catalogue.
+          </p>
+        )}
         <div className="space-y-4">
           {adventures.map((adventure, index) => {
+            const sectionCount = sectionCounts[adventure.bookTitle];
             const progress = adventure.isComplete
               ? 100
-              : Math.min(100, Math.round((adventure.currentSection / 400) * 100));
+              : sectionCount
+                ? Math.min(100, Math.round((adventure.currentSection / sectionCount) * 100))
+                : null;
             return (
               <motion.div 
                 key={adventure.id} 
@@ -318,10 +359,10 @@ export function ProfilePage() {
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex justify-between text-[10px] uppercase tracking-wider text-gray-500 mb-1">
-                          <span>Progress</span><span>{progress}%</span>
+                          <span>Progress</span><span>{progress === null ? '—' : `${progress}%`}</span>
                         </div>
                         <div className="h-1.5 bg-black/50 rounded-full overflow-hidden">
-                          <div className="h-full bg-ember/70" style={{ width: `${progress}%` }} />
+                          <div className="h-full bg-ember/70" style={{ width: `${progress ?? 0}%` }} />
                         </div>
                       </div>
                       <button

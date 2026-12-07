@@ -1,0 +1,23 @@
+# Canonical active catalogue. One cleaned JSON filename per line.
+FF01 The Warlock of Firetop Mountain.json
+FF02 Citadel of Chaos.json
+FF03 Forest of Doom.json
+FF04 Starship Traveller.json
+FF05 City of Thieves.json
+FF06 Deathtrap Dungeon.json
+FF07 Island of the Lizard king.json
+FF08 Scorpion Swamp.json
+FF09 Caverns of the Snow Witch.json
+FF10 House of Hell.json
+FF11 Talisman of Death.json
+FF12 Space Assassin.json
+FF13 Freeway Fighter.json
+FF14 Temple of Terror.json
+FF15 Rings of Kether.json
+FF16 Seas of Blood.json
+FF18 Rebel Planet.json
+FF19 Demons of the Deep.json
+FF22 Robot Commando.json
+FF23 Masks of Mayhem.json
+FF27 Star Strider.json
+FF28 Phantoms Of Fear.json

@@ -54,6 +54,10 @@ jobs:
           cp "$src"/*.json backend/Storage/Books/CleanedData/
           echo "Staged $(ls backend/Storage/Books/CleanedData | wc -l) cleaned book(s) from $src"
 
+      - name: Verify the reviewed playable catalogue
+        if: steps.key.outputs.has == 'true'
+        run: python tools/verify_playable_catalog.py
+
       - name: Stage the playable books' referenced art
         if: steps.key.outputs.has == 'true'
         run: |

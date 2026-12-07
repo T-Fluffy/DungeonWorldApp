@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, ChevronRight, ChevronLeft, ChevronDown, RefreshCw, Package, Zap, CheckCircle2, BookOpen, Image as ImageIcon, Map as MapIcon, ScrollText, Sparkles } from 'lucide-react';
+import { Terminal, ChevronRight, ChevronLeft, ChevronDown, RefreshCw, Package, Zap, CheckCircle2, BookOpen, Image as ImageIcon, Map as MapIcon, ScrollText, Sparkles, Search } from 'lucide-react';
 import { useGame } from '../Context/useGame';
 import { StatusHUD } from '../components/StatusHUD';
 import { Navigation } from '../components/Navigation';
 import { useGameSession } from '../hooks/useGameSession';
 import { Section309Trial } from '../components/Section309Trial';
-import { listBooks, getAdventures, getBookMeta } from '../api/client';
+import { listBooks, getAdventures, getBookMeta, getSection } from '../api/client';
 import type { AdventureResponse, BookMetaDto } from '../api/client';
 import type { LogEntry } from '../types/game';
 
@@ -18,6 +18,7 @@ interface FeedbackNotification {
 }
 
 type LeftTab = 'art' | 'map' | 'sheet';
+type CatalogueFilter = 'all' | 'combat' | 'exploration' | 'map' | 'sheet';
 
 export function StoryLog() {
   const { user, addItem, currentBook, setCurrentBook } = useGame();
@@ -25,10 +26,13 @@ export function StoryLog() {
   const [books, setBooks] = useState<string[]>([]);
   const [adventures, setAdventures] = useState<AdventureResponse[]>([]);
   const [bookMetas, setBookMetas] = useState<Record<string, BookMetaDto>>({});
+  const [pagePreviews, setPagePreviews] = useState<Record<string, string | null>>({});
   const [booksError, setBooksError] = useState<string | null>(null);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [artFailed, setArtFailed] = useState(false);
-  const [failedCovers, setFailedCovers] = useState<Set<string>>(new Set());
+  const [failedPreviews, setFailedPreviews] = useState<Set<string>>(new Set());
+  const [catalogueQuery, setCatalogueQuery] = useState('');
+  const [catalogueFilter, setCatalogueFilter] = useState<CatalogueFilter>('all');
   const [leftTab, setLeftTab] = useState<LeftTab>('art');
   const [choicesOpen, setChoicesOpen] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -79,23 +83,51 @@ export function StoryLog() {
     }
   }, [user?.isLoggedIn]);
 
-  // Fetch each book's meta so the left showcase can render cover art
+  // Fetch existing book metadata and section-one images for honest page previews.
   useEffect(() => {
     if (books.length === 0) return;
     let cancelled = false;
     (async () => {
       const entries = await Promise.all(
-        books.map(async (title) => [title, await getBookMeta(title)] as const)
+        books.map(async (title) => {
+          const [bookMeta, openingSection] = await Promise.all([
+            getBookMeta(title).catch(() => null),
+            getSection(title, 1).catch(() => null),
+          ]);
+          return {
+            title,
+            bookMeta,
+            preview: openingSection?.imagePath ?? null,
+          };
+        })
       );
       if (!cancelled) {
-        setBookMetas(Object.fromEntries(entries));
+        setBookMetas(Object.fromEntries(
+          entries.flatMap(({ title, bookMeta }) => bookMeta ? [[title, bookMeta]] : [])
+        ));
+        setPagePreviews(Object.fromEntries(
+          entries.map(({ title, preview }) => [title, preview])
+        ));
       }
-    })().catch(() => {});
+    })();
     return () => { cancelled = true; };
   }, [books]);
 
-  const coverArtOf = (title: string): string | null =>
-    bookMetas[title]?.mapPath ?? bookMetas[title]?.adventureSheetPath ?? null;
+  const catalogueBooks = books.filter((title) => {
+    const meta = bookMetas[title];
+    const query = catalogueQuery.trim().toLowerCase();
+    const searchable = [
+      title,
+      meta?.author ?? '',
+      meta?.introduction ?? '',
+    ].join(' ').toLowerCase();
+    if (query && !searchable.includes(query)) return false;
+    if (catalogueFilter === 'combat' && !(meta?.combatSectionCount > 0)) return false;
+    if (catalogueFilter === 'exploration' && (meta?.combatSectionCount ?? 0) > 0) return false;
+    if (catalogueFilter === 'map' && !meta?.mapPath) return false;
+    if (catalogueFilter === 'sheet' && !meta?.adventureSheetPath) return false;
+    return true;
+  });
 
   const isSection309Trial = section?.number === 309 &&
     (meta?.title.toLowerCase().includes('phantom of fear') === true ||
@@ -171,32 +203,119 @@ export function StoryLog() {
               </div>
             )}
 
-            <div className="space-y-3">
-              {books.map((title) => {
-                const run = progressOf(title);
-                return (
-                  <button
-                    key={title}
-                    onClick={() => setCurrentBook(title)}
-                    className="w-full flex items-center justify-between p-4 border border-white/10 bg-white/5 hover:border-ember/40 hover:bg-ember/5 transition-all rounded-lg group"
-                  >
-                    <span className="text-sm text-gray-300 group-hover:text-white font-serif italic">{title}</span>
-                    <span className="flex items-center gap-3">
-                      {run && (
-                        <span className={`text-[11px] font-mono uppercase tracking-widest px-2 py-0.5 rounded border ${
-                          run.isComplete
-                            ? 'text-emerald-400 border-emerald-500/30'
-                            : 'text-ember/70 border-ember/20'
-                        }`}>
-                          {run.isComplete ? 'Completed' : `S${run.currentSection}`}
-                        </span>
-                      )}
-                      <ChevronRight size={16} className="text-ember" />
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="flex flex-col sm:flex-row gap-3 mb-5">
+              <label className="relative flex-1">
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                <input
+                  type="search"
+                  value={catalogueQuery}
+                  onChange={(event) => setCatalogueQuery(event.target.value)}
+                  placeholder="Search title, author, or introduction"
+                  aria-label="Search playable books"
+                  className="w-full rounded-lg border border-white/10 bg-black/40 py-3 pl-10 pr-3 text-sm text-white placeholder:text-gray-600 focus:border-ember/50 focus:outline-none"
+                />
+              </label>
+              <select
+                value={catalogueFilter}
+                onChange={(event) => setCatalogueFilter(event.target.value as CatalogueFilter)}
+                aria-label="Filter playable books"
+                className="rounded-lg border border-white/10 bg-black/60 px-3 py-3 text-sm text-gray-300 focus:border-ember/50 focus:outline-none"
+              >
+                <option value="all">All books</option>
+                <option value="combat">Combat</option>
+                <option value="exploration">No combat</option>
+                <option value="map">Map available</option>
+                <option value="sheet">Adventure sheet</option>
+              </select>
             </div>
+
+            <p className="text-[11px] text-gray-600 uppercase tracking-widest mb-3">
+              {catalogueBooks.length} of {books.length} playable books
+            </p>
+
+            {catalogueBooks.length === 0 ? (
+              <p className="text-center text-gray-500 py-10">No books match that search.</p>
+            ) : (
+              <div className="grid gap-3 md:grid-cols-2">
+                {catalogueBooks.map((title) => {
+                  const run = progressOf(title);
+                  const bookMeta = bookMetas[title];
+                  const preview = pagePreviews[title];
+                  const previewFailed = failedPreviews.has(title);
+                  const introduction = bookMeta?.introduction?.replace(/\s+/g, ' ').trim() ?? '';
+                  const excerpt = introduction.length > 170
+                    ? `${introduction.slice(0, 167).trimEnd()}…`
+                    : introduction;
+                  const actionLabel = run
+                    ? run.isComplete ? 'Review completed' : `Continue · §${run.currentSection}`
+                    : 'Start reading';
+
+                  return (
+                    <article
+                      key={title}
+                      className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.035] hover:border-ember/35 transition-colors"
+                    >
+                      <div className="flex min-h-40">
+                        <div className="relative w-24 shrink-0 overflow-hidden bg-gradient-to-br from-ember/20 via-black to-black sm:w-32">
+                          {preview && !previewFailed ? (
+                            <img
+                              src={preview}
+                              alt={`${title} opening-page preview`}
+                              onError={() => setFailedPreviews((previous) => new Set(previous).add(title))}
+                              className="absolute inset-0 h-full w-full object-cover opacity-75"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <BookOpen size={28} className="text-ember/50" />
+                            </div>
+                          )}
+                          <span className="absolute bottom-1 left-1 rounded bg-black/75 px-1.5 py-0.5 text-[8px] uppercase tracking-wider text-gray-300">
+                            Page preview
+                          </span>
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col p-4">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <h3 className="font-gothic text-base leading-tight text-white">{title}</h3>
+                              {bookMeta?.author && (
+                                <p className="mt-1 text-[11px] text-gray-500">{bookMeta.author}</p>
+                              )}
+                            </div>
+                            {run && (
+                              <span className={`shrink-0 rounded border px-2 py-0.5 text-[9px] uppercase tracking-wider ${
+                                run.isComplete
+                                  ? 'border-emerald-500/30 text-emerald-400'
+                                  : 'border-ember/20 text-ember/80'
+                              }`}>
+                                {run.isComplete ? 'Completed' : `§${run.currentSection}`}
+                              </span>
+                            )}
+                          </div>
+
+                          <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-gray-400">
+                            {excerpt || 'Introduction preview unavailable.'}
+                          </p>
+
+                          <div className="mt-3 flex flex-wrap gap-1.5 text-[9px] uppercase tracking-wider text-gray-500">
+                            {bookMeta && <span className="rounded border border-white/10 px-1.5 py-1">{bookMeta.sectionCount} sections</span>}
+                            {!!bookMeta?.combatSectionCount && <span className="rounded border border-white/10 px-1.5 py-1">Combat</span>}
+                            {bookMeta?.mapPath && <span className="rounded border border-white/10 px-1.5 py-1">Map</span>}
+                            {bookMeta?.adventureSheetPath && <span className="rounded border border-white/10 px-1.5 py-1">Sheet</span>}
+                          </div>
+
+                          <button
+                            onClick={() => setCurrentBook(title)}
+                            className="mt-auto self-start pt-3 text-[10px] font-bold uppercase tracking-widest text-ember hover:text-white transition-colors"
+                          >
+                            {actionLabel} <ChevronRight size={12} className="ml-1 inline" />
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </motion.div>
         </div>
       </div>
@@ -261,8 +380,8 @@ export function StoryLog() {
               </button>
               <div ref={sliderRef} className="flex gap-2 overflow-x-auto max-w-[340px] py-1 custom-scrollbar no-scrollbar">
                 {books.map((title) => {
-                  const cover = coverArtOf(title);
-                  const coverFailed = failedCovers.has(title);
+                  const preview = pagePreviews[title];
+                  const previewFailed = failedPreviews.has(title);
                   const isActive = title === currentBook;
                   return (
                     <button
@@ -275,11 +394,11 @@ export function StoryLog() {
                           : 'border-white/10 opacity-60 hover:opacity-100 hover:border-ember/40'
                       }`}
                     >
-                      {cover && !coverFailed ? (
+                      {preview && !previewFailed ? (
                         <img
-                          src={cover}
-                          alt={title}
-                          onError={() => setFailedCovers(prev => new Set(prev).add(title))}
+                          src={preview}
+                          alt={`${title} opening-page preview`}
+                          onError={() => setFailedPreviews(prev => new Set(prev).add(title))}
                           className="w-full h-full object-cover"
                         />
                       ) : (
