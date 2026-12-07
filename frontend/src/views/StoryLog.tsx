@@ -186,7 +186,7 @@ export function StoryLog() {
   // If no book is selected: show a picker before the terminal
   if (!currentBook) {
     return (
-      <div className="min-h-screen bg-black overflow-x-hidden">
+      <div className="min-h-screen bg-black overflow-x-hidden pb-32">
         <div className="relative z-20 w-full max-w-3xl mx-auto p-8 mt-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -338,6 +338,7 @@ export function StoryLog() {
             )}
           </motion.div>
         </div>
+        <Navigation />
       </div>
     );
   }
