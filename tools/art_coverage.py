@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 CLEANED = ROOT / "backend/Storage/Books/CleanedData"
@@ -42,11 +42,23 @@ def main() -> None:
     if not files:
         raise SystemExit("No playable CleanedData JSON files selected.")
 
-    total = available = total_bytes = 0
+    total = available = total_bytes = covers_present = 0
+    missing_covers: list[str] = []
     missing_by_book: dict[str, list[str]] = defaultdict(list)
     for path in files:
         book = json.loads(path.read_text(encoding="utf-8"))
         refs = referenced_paths(book)
+        code = path.stem[:4]
+        first_ref = next((ref for ref in refs if ref.startswith(PREFIX)), None)
+        slug = PurePosixPath(first_ref[len(PREFIX):]).parts[0] if first_ref else None
+        cover_exists = bool(slug and any(
+            (ART / slug / f"{code}{extension}").is_file()
+            for extension in (".jpg", ".jpeg", ".png")
+        ))
+        if cover_exists:
+            covers_present += 1
+        else:
+            missing_covers.append(code)
         found = 0
         for ref in refs:
             target = disk_path(ref)
@@ -62,6 +74,10 @@ def main() -> None:
     print(f"TOTAL: {available}/{total} referenced assets present "
           f"({100.0 * available / total if total else 100.0:.1f}%), "
           f"{total_bytes / (1024 * 1024):.1f} MiB")
+    cover_note = f"COVERS: {covers_present}/{len(files)} present"
+    if missing_covers:
+        cover_note += f"; page-preview fallback: {', '.join(missing_covers)}"
+    print(cover_note)
     if args.list_missing:
         for book, refs in missing_by_book.items():
             print(f"\n{book}")

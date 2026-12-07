@@ -30,6 +30,7 @@ export function StoryLog() {
   const [booksError, setBooksError] = useState<string | null>(null);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [artFailed, setArtFailed] = useState(false);
+  const [failedCovers, setFailedCovers] = useState<Set<string>>(new Set());
   const [failedPreviews, setFailedPreviews] = useState<Set<string>>(new Set());
   const [catalogueQuery, setCatalogueQuery] = useState('');
   const [catalogueFilter, setCatalogueFilter] = useState<CatalogueFilter>('all');
@@ -128,6 +129,15 @@ export function StoryLog() {
     if (catalogueFilter === 'sheet' && !meta?.adventureSheetPath) return false;
     return true;
   });
+
+  const coverImageOf = (title: string): string | null => {
+    const bookCode = title.match(/^FF\d{2}/i)?.[0]?.toUpperCase();
+    const reference = pagePreviews[title] ?? bookMetas[title]?.mapPath;
+    if (!bookCode || !reference) return null;
+    const folder = reference.replace(/\/[^/]+$/, '');
+    const extension = bookCode === 'FF27' ? 'png' : 'jpg';
+    return `${folder}/${bookCode}.${extension}`;
+  };
 
   const isSection309Trial = section?.number === 309 &&
     (meta?.title.toLowerCase().includes('phantom of fear') === true ||
@@ -241,7 +251,11 @@ export function StoryLog() {
                   const run = progressOf(title);
                   const bookMeta = bookMetas[title];
                   const preview = pagePreviews[title];
+                  const cover = coverImageOf(title);
+                  const showCover = !!cover && !failedCovers.has(title);
                   const previewFailed = failedPreviews.has(title);
+                  const imageSource = showCover ? cover : preview;
+                  const imageFailed = showCover ? false : previewFailed;
                   const introduction = bookMeta?.introduction?.replace(/\s+/g, ' ').trim() ?? '';
                   const excerpt = introduction.length > 170
                     ? `${introduction.slice(0, 167).trimEnd()}…`
@@ -257,11 +271,17 @@ export function StoryLog() {
                     >
                       <div className="flex min-h-40">
                         <div className="relative w-24 shrink-0 overflow-hidden bg-gradient-to-br from-ember/20 via-black to-black sm:w-32">
-                          {preview && !previewFailed ? (
+                          {imageSource && !imageFailed ? (
                             <img
-                              src={preview}
-                              alt={`${title} opening-page preview`}
-                              onError={() => setFailedPreviews((previous) => new Set(previous).add(title))}
+                              src={imageSource}
+                              alt={showCover ? `${title} book cover` : `${title} opening-page preview`}
+                              onError={() => {
+                                if (showCover) {
+                                  setFailedCovers((previous) => new Set(previous).add(title));
+                                } else {
+                                  setFailedPreviews((previous) => new Set(previous).add(title));
+                                }
+                              }}
                               className="absolute inset-0 h-full w-full object-cover opacity-75"
                             />
                           ) : (
@@ -270,7 +290,7 @@ export function StoryLog() {
                             </div>
                           )}
                           <span className="absolute bottom-1 left-1 rounded bg-black/75 px-1.5 py-0.5 text-[8px] uppercase tracking-wider text-gray-300">
-                            Page preview
+                            {showCover ? 'Book cover' : 'Page preview'}
                           </span>
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col p-4">
@@ -381,7 +401,11 @@ export function StoryLog() {
               <div ref={sliderRef} className="flex gap-2 overflow-x-auto max-w-[340px] py-1 custom-scrollbar no-scrollbar">
                 {books.map((title) => {
                   const preview = pagePreviews[title];
+                  const cover = coverImageOf(title);
+                  const showCover = !!cover && !failedCovers.has(title);
                   const previewFailed = failedPreviews.has(title);
+                  const imageSource = showCover ? cover : preview;
+                  const imageFailed = showCover ? false : previewFailed;
                   const isActive = title === currentBook;
                   return (
                     <button
@@ -394,11 +418,17 @@ export function StoryLog() {
                           : 'border-white/10 opacity-60 hover:opacity-100 hover:border-ember/40'
                       }`}
                     >
-                      {preview && !previewFailed ? (
+                      {imageSource && !imageFailed ? (
                         <img
-                          src={preview}
-                          alt={`${title} opening-page preview`}
-                          onError={() => setFailedPreviews(prev => new Set(prev).add(title))}
+                          src={imageSource}
+                          alt={showCover ? `${title} book cover` : `${title} opening-page preview`}
+                          onError={() => {
+                            if (showCover) {
+                              setFailedCovers(prev => new Set(prev).add(title));
+                            } else {
+                              setFailedPreviews(prev => new Set(prev).add(title));
+                            }
+                          }}
                           className="w-full h-full object-cover"
                         />
                       ) : (
