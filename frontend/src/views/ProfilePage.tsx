@@ -20,7 +20,8 @@ import {
 } from 'lucide-react';
 import { useGame } from '../Context/useGame';
 import { Item, ItemType } from '../types/game';
-import { getUser, getBookMeta, listBooks, UserResponse, AssetResponse, apiError, uploadAvatar, deleteAvatar } from '../api/client';
+import { getUser, getBookMeta, getSection, listBooks, UserResponse, AssetResponse, apiError, uploadAvatar, deleteAvatar } from '../api/client';
+import { bookCoverPath } from '../utils/bookCover';
 
 function toItem(asset: AssetResponse): Item {
   const validTypes: ItemType[] = ['weapon', 'consumable', 'quest', 'artifact'];
@@ -43,6 +44,9 @@ export function ProfilePage() {
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [playableTitles, setPlayableTitles] = useState<Set<string> | null>(null);
   const [sectionCounts, setSectionCounts] = useState<Record<string, number>>({});
+  const [bookImages, setBookImages] = useState<Record<string, { cover: string | null; preview: string | null }>>({});
+  const [failedCovers, setFailedCovers] = useState<Set<string>>(new Set());
+  const [failedPreviews, setFailedPreviews] = useState<Set<string>>(new Set());
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const profileAdventures = profile?.adventures;
 
@@ -85,10 +89,24 @@ export function ProfilePage() {
         .map((adventure) => adventure.bookTitle)
     )];
     Promise.all(activeTitles.map(async (title) => {
-      const meta = await getBookMeta(title).catch(() => null);
-      return [title, meta?.sectionCount ?? 0] as const;
+      const [meta, openingSection] = await Promise.all([
+        getBookMeta(title).catch(() => null),
+        getSection(title, 1).catch(() => null),
+      ]);
+      const preview = openingSection?.imagePath ?? null;
+      return {
+        title,
+        sectionCount: meta?.sectionCount ?? 0,
+        images: {
+          cover: bookCoverPath(title, meta?.mapPath ?? preview),
+          preview,
+        },
+      };
     })).then((entries) => {
-      if (!cancelled) setSectionCounts(Object.fromEntries(entries));
+      if (!cancelled) {
+        setSectionCounts(Object.fromEntries(entries.map(({ title, sectionCount }) => [title, sectionCount])));
+        setBookImages(Object.fromEntries(entries.map(({ title, images }) => [title, images])));
+      }
     });
     return () => { cancelled = true; };
   }, [playableTitles, profileAdventures]);
@@ -334,6 +352,12 @@ export function ProfilePage() {
               : sectionCount
                 ? Math.min(100, Math.round((adventure.currentSection / sectionCount) * 100))
                 : null;
+            const images = bookImages[adventure.bookTitle];
+            const coverFailed = failedCovers.has(adventure.bookTitle);
+            const previewFailed = failedPreviews.has(adventure.bookTitle);
+            const showCover = !!images?.cover && !coverFailed;
+            const imageSource = showCover ? images.cover : images?.preview;
+            const imageFailed = showCover ? false : previewFailed;
             return (
               <motion.div 
                 key={adventure.id} 
@@ -342,8 +366,23 @@ export function ProfilePage() {
                 className="group relative bg-white/5 border border-white/10 rounded-lg overflow-hidden hover:border-ember/50 transition-all duration-300"
               >
                 <div className="flex flex-col sm:flex-row">
-                  <div className="h-32 sm:h-auto sm:w-32 bg-gradient-to-br from-indigo-950 to-black relative flex items-center justify-center">
-                    <Save className="text-white/20 w-8 h-8 group-hover:text-ember/50 transition-colors" />
+                  <div className="h-32 sm:h-auto sm:w-32 bg-gradient-to-br from-indigo-950 to-black relative flex items-center justify-center overflow-hidden">
+                    {imageSource && !imageFailed ? (
+                      <img
+                        src={imageSource}
+                        alt={showCover ? `${adventure.bookTitle} book cover` : `${adventure.bookTitle} opening-page preview`}
+                        onError={() => {
+                          if (showCover) {
+                            setFailedCovers((previous) => new Set(previous).add(adventure.bookTitle));
+                          } else {
+                            setFailedPreviews((previous) => new Set(previous).add(adventure.bookTitle));
+                          }
+                        }}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    ) : (
+                      <Save className="text-white/20 w-8 h-8 group-hover:text-ember/50 transition-colors" />
+                    )}
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div className="flex justify-between items-start mb-1">

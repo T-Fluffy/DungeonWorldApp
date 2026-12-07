@@ -9,6 +9,7 @@ import { Section309Trial } from '../components/Section309Trial';
 import { listBooks, getAdventures, getBookMeta, getSection } from '../api/client';
 import type { AdventureResponse, BookMetaDto } from '../api/client';
 import type { LogEntry } from '../types/game';
+import { bookCoverPath } from '../utils/bookCover';
 
 type FeedbackType = 'item' | 'level' | 'success';
 interface FeedbackNotification {
@@ -130,14 +131,8 @@ export function StoryLog() {
     return true;
   });
 
-  const coverImageOf = (title: string): string | null => {
-    const bookCode = title.match(/^FF\d{2}/i)?.[0]?.toUpperCase();
-    const reference = pagePreviews[title] ?? bookMetas[title]?.mapPath;
-    if (!bookCode || !reference) return null;
-    const folder = reference.replace(/\/[^/]+$/, '');
-    const extension = bookCode === 'FF27' ? 'png' : 'jpg';
-    return `${folder}/${bookCode}.${extension}`;
-  };
+  const coverImageOf = (title: string): string | null =>
+    bookCoverPath(title, pagePreviews[title] ?? bookMetas[title]?.mapPath);
 
   const isSection309Trial = section?.number === 309 &&
     (meta?.title.toLowerCase().includes('phantom of fear') === true ||
